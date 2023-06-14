@@ -6,7 +6,7 @@ This workshop is designed for new community members or members who want to under
 
 **Important note!** This workshop **only covers syscalls** in the **context of x64**, x86 syscalls work a bit differently and are not covered here.
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a6e3ae49-d466-4a8c-ba24-3dc1c5ebfec3)
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9359fe88-f196-4ec8-953e-40d6acf75f0d)
 
 | Chapter Nr.       |Chapter Name                | Chapter Description | 
 | :---:             | :---:                      |   :---:             |
@@ -19,9 +19,9 @@ This workshop is designed for new community members or members who want to under
 | **Chapter 7**     | Indirect Syscalls | We will create a shellcode dropper based on the indirect syscalls (low Level APIs) and we will also analyse it.                      |
 | **Chapter 8**     | Call Stack Analysis | We will analyse and compare the call stacks of all droppers.                      |
 | **Chapter 9**     | Summary | Workshop summary and closing|
-| **Bonus Chapter 10**    | Dynamically Retrieving SSN GetProcAddress | We want to improve our indirect syscall dropper and retrieve SSNs dynamically via GetProcAdress                      |
-| **Bonus Chapter 11**    |Dynamically Retrieving SSN PEB      |We want to improve our indirect syscall dropper and retrieve SSNs dynamically via PEB|
-| **Bonus Chapter 12**    |  Indirect Syscalls and EDR Hooks | What if all or some of our native functions are hooked to an EDR and we are unable to dynamically retrieve the SSN directly? Again, we will have to develop our indirect syscall droppers and use Halos Gate or Freshy Calls to solve that problem.                     |
+| **Bonus Chapter 1**    | Dynamically Retrieving SSN GetProcAddress | We want to improve our indirect syscall dropper and retrieve SSNs dynamically via GetProcAdress                      |
+| **Bonus Chapter 2**    |Dynamically Retrieving SSN PEB      |We want to improve our indirect syscall dropper and retrieve SSNs dynamically via PEB|
+| **Bonus Chapter 3**    |  Indirect Syscalls and EDR Hooks | What if all or some of our native functions are hooked to an EDR and we are unable to dynamically retrieve the SSN directly? Again, we will have to develop our indirect syscall droppers and use Halos Gate or Freshy Calls to solve that problem.                     |
 
 
 
