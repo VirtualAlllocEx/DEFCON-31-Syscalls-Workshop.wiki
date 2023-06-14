@@ -21,3 +21,5 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 | 2          | Use **x64dbg** to debug or analyse the RecycledGate POC. <ul><li>What differences do you see between your dropper from Bonus Chapter 1, Bonus Chapter 3 and RecycledGate?</li></ul>                |
 
 ## Visual Studio
+
+Chapter is until now not finished!
