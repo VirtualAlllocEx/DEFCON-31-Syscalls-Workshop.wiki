@@ -20,7 +20,7 @@ This workshop is designed for new community members or members who want to under
 | **Chapter 8**     | Call Stack Analysis | We will analyse and compare the call stacks of all droppers.                      |
 | **Chapter 9**     | Summary | Workshop summary and closing|
 | **Bonus Chapter 10**    | Dynamically Retrieving SSN GetProcAddress | We want to improve our indirect syscall dropper and retrieve SSNs dynamically via GetProcAdress                      |
-| **Bonus Chapter 11**    | We want to improve our indirect syscall dropper and retrieve SSNs dynamically via PEB     |                      |
+| **Bonus Chapter 11**    |Dynamically Retrieving SSN PEB      |We want to improve our indirect syscall dropper and retrieve SSNs dynamically via PEB|
 | **Bonus Chapter 12**    |  Indirect Syscalls and EDR Hooks | What if all or some of our native functions are hooked to an EDR and we are unable to dynamically retrieve the SSN directly? Again, we will have to develop our indirect syscall droppers and use Halos Gate or Freshy Calls to solve that problem.                     |
 
 
