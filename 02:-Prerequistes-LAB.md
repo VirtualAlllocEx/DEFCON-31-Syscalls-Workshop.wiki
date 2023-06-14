@@ -2,7 +2,7 @@
 - Basics in Visual Studio
 - Basics in C und Assembly
 - Basics in x64dbg
-- More important, interested in Windows Internal, malware development and malware analysis
+- More important, interested in Windows Internals, malware development and malware analysis
 
 ***
 
