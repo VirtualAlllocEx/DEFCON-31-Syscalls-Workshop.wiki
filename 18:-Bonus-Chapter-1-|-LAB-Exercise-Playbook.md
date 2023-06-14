@@ -214,13 +214,14 @@ First, by comparing the global variables, we can observe the additional declared
 <p align="center">
 <img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9d4c3b97-d0c3-46bf-9585-db3f0d908157">
 </p>   
-</details>
 
 We can also see that the SSNs are no longer hardcoded, instead the SSNs are dynamically retrieved by getting the start address of the function using ``GetProcAddress`` and adding the necessary offset of ``4-bytes``. We also see the global variables starting with ``w*``, which hold the dynamically retrieved SSNs.
 
 <p align="center">
 <img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/751e0c14-0149-45c3-9161-8a5fb368d77c">
 </p>
+</details>
+
 
 
 
