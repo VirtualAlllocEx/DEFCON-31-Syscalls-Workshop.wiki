@@ -8,7 +8,6 @@ This was a first improvement, but depending on the EDR it could be that these tw
 - For this chapter we will use the POC from mrd0x [HellHall](https://github.com/Maldev-Academy/HellHall).
 
 ## Exercise Tasks: 
-### Improve your indirect syscall dropper to dynamically retrieve SSNs.
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 |  1         | Download and compile the HellHall POC                  |
