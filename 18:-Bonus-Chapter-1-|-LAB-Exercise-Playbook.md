@@ -202,7 +202,17 @@ Then we open x64dbg and attach to the running process, note that if you open the
 </p>    
 </details>
   
-Then we want to analyse the dropper and compare our findings with the dropper which uses hardcoded SSNs
+Now we want to analyse the dropper with x64dbg. We also want to compare the results with the dropper that uses hardcoded SSNs. What results do you expect?
+<details>
+<summary>Results</summary
+First, by comparing the global variables, we can observe the additional declared variables used to hold the dynamically retrieved SSNs.
+
+<p align="center">
+<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/317b6459-d163-41f8-8b70-add3163dcffa">
+</p>    
+</details>
+
+
   
   
   ## Summary:
