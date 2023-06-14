@@ -209,12 +209,14 @@ First, by comparing the global variables, we can observe the additional declared
 
 <p align="center">
 <img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/317b6459-d163-41f8-8b70-add3163dcffa">
-</p>    
+</p>
+<p align="center">
+<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9d4c3b97-d0c3-46bf-9585-db3f0d908157">
+</p>   
 </details>
 
 
-  
-  
+
   ## Summary:
 - Made the transition from hardcoded SSNs to dynamically retrieved SSNs.
 - Dynamically retrieved SSNs are stored in globally declared variables. 
