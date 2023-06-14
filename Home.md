@@ -7,4 +7,4 @@
 
 Welcome to the DEFCON-31-Syscalls-Workshop wiki! 
 
-In this wike you will found all the theory and playbooks which are needed for the workshop "(In)direct Syscalls: A journey from high to low".
+This wiki will provide all the theory and playbooks you need to get the most out of this workshop. We will be going through different chapters, depending on the chapter you will find the theory for that chapter and/or a playbook that you can use to practice the exercises in that chapter. The POCs for the exercises can be found on the main page of the github repo in the respective exercise folder. 
