@@ -19,9 +19,9 @@ This workshop is designed for new community members or members who want to under
 | **Chapter 7**     | Indirect Syscalls                                 |                      |
 | **Chapter 8**     | Call Stack Analysis                               |                      |
 | **Chapter 9**     | Summary                                           |                      |
-| **Chapter 10**    | Dynamically Retrieving SSN GetProcAddress         |                      |
-| **Chapter 11**    | Dynamically Retrieving SSN PEB     |                      |
-| **Chapter 12**    |  Indirect Syscalls and EDR Hooks |                      |
+| **Bonus Chapter 10**    | Dynamically Retrieving SSN GetProcAddress         |                      |
+| **Bonus Chapter 11**    | Dynamically Retrieving SSN PEB     |                      |
+| **Bonus Chapter 12**    |  Indirect Syscalls and EDR Hooks |                      |
 
 
 
