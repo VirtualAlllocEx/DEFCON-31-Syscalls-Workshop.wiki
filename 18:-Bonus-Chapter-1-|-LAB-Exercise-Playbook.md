@@ -220,13 +220,16 @@ We can also see that the SSNs are no longer hardcoded, instead the SSNs are dyna
 <p align="center">
 <img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/751e0c14-0149-45c3-9161-8a5fb368d77c">
 </p>
+<p align="center">
+<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c9215598-37b9-474c-b706-b897d210e5b4">
+</p>
+<p align="center">
+<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f61943ee-45dd-4b77-8e7b-dd647baebf8d">
+</p>
 </details>
 
 
-
-
-
   ## Summary:
-- Made the transition from hardcoded SSNs to dynamically retrieved SSNs.
+- Made the transition from hardcoded SSNs to dynamically retrieved SSNs via ``GetProcAddress``.
 - Dynamically retrieved SSNs are stored in globally declared variables. 
 - Dynamically retrieved SSNs give us more flexibility in terms of targeting different versions of Windows.
