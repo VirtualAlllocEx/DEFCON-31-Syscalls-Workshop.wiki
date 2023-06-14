@@ -204,7 +204,7 @@ Then we open x64dbg and attach to the running process, note that if you open the
   
 Now we want to analyse the dropper with x64dbg. We also want to compare the results with the dropper that uses hardcoded SSNs. What results do you expect?
 <details>
-<summary>Results</summary
+<summary>Results</summary>
 First, by comparing the global variables, we can observe the additional declared variables used to hold the dynamically retrieved SSNs.
 
 <p align="center">
