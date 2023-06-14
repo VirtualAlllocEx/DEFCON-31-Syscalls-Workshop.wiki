@@ -4,7 +4,20 @@ In the last bonus chapter we used the POC HellHall and saw how it is possible to
 
 Therefore smart people developed new techniques or POCs to solve also that problem. 
 - In context of direct syscalls HalosGate by Reenz0h from @SEKTOR7net
-- In context of direct syscalls TartarusGate by trickster0
-- In context of indirect syscalls RecycledGate by thefLink https://github.com/codewhitesec
+- In context of direct syscalls [TartarusGate](https://github.com/trickster0/TartarusGate) by trickster0
+- In context of indirect syscalls [RecycledGate](https://github.com/thefLink) by thefLink from @codewhitesec
 
-To stay by using indirect syscalls we will use the RecycledGate in this bonus chapter
+### Prerequisite
+- To stay by using indirect syscalls we will use the [RecycledGate](https://github.com/thefLink/RecycledGate).
+
+## Exercise Tasks: 
+| Task Nr.   | Task Description |
+| :---:      | ---              |
+|  1         | Download and compile the RecycledGate POC                  |
+
+### Analyse the Dropper
+| Task Nr.   | Task Description |
+| :---:      | ---              |
+| 2          | Use **x64dbg** to debug or analyse the HellHall POC. <ul><li>What differences do you see between your indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``, and the PEB technique used in HellHall?</li></ul>                |
+
+## Visual Studio
