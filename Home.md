@@ -1,6 +1,9 @@
+<p align="center">
+<img width="700" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Workshop-Syscalls/assets/50073731/7acf6efa-da5e-47fc-83fe-50f92d18a676">
+</p>
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/28487666-7379-42c1-b02f-c71d51e39a3e)
-
+# (In)direct Syscalls: A journey from high to low  
+## DEFCON 31 | Red Team Village | RedOps
 
 Welcome to the DEFCON-31-Syscalls-Workshop wiki! 
 
