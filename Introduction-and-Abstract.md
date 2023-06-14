@@ -8,9 +8,22 @@ This workshop is designed for new community members or members who want to under
 
 ![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a6e3ae49-d466-4a8c-ba24-3dc1c5ebfec3)
 
-| Chapter Nr.       |Chapter Name             | Chapter Description | 
-| :---:             | :---:                   |   :---:             |
-| **Chapter 1**     | Windows NT Basics       | We take a look at the basics of Windows NT architecture that are necessary for this workshop. |
+| Chapter Nr.       |Chapter Name                | Chapter Description | 
+| :---:             | :---:                      |   :---:             |
+| **Chapter 1**     | Windows NT Basics          | We take a look at the basics of Windows NT architecture that are necessary for this workshop. |
+| **Chapter 2**     | Windows OS System Calls    |                      |
+| **Chapter 3**     | Concept of Direct Syscalls                        |                      |
+| **Chapter 4**     | Win32-APIs                                        |                      |
+| **Chapter 5**     | Native-APIs                                       |                      |
+| **Chapter 6**     | Direct Syscalls                                   |                      |
+| **Chapter 7**     | Indirect Syscalls                                 |                      |
+| **Chapter 8**     | Call Stack Analysis                               |                      |
+| **Chapter 9**     | Summary                                           |                      |
+| **Chapter 10**    | Dynamically Retrieving SSN GetProcAddress         |                      |
+| **Chapter 11**    | Dynamically Retrieving SSN PEB     |                      |
+| **Chapter 12**    |  Indirect Syscalls and EDR Hooks |                      |
+
+
 
 
 
