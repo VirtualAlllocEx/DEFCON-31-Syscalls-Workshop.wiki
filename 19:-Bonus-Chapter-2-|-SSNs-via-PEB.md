@@ -6,3 +6,16 @@ This was a first improvement, but depending on the EDR it could be that these tw
 
 ### Prerequisite
 - For this chapter we will use the POC from mrd0x [HellHall](https://github.com/Maldev-Academy/HellHall).
+
+## ExerciseTasks: 
+### Improve your indirect syscall dropper to dynamically retrieve SSNs.
+| Task Nr.   | Task Description |
+| :---:      | ---              |
+|  1         | Download and compile the HellHall POC                  |
+
+### Analyse the Dropper
+| Task Nr.   | Task Description |
+| :---:      | ---              |
+| 2          | Use **x64dbg** to debug or analyse the HellHall POC. <ul><li>What differences do you see between your indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``, and the PEB technique used in HellHall?</li></ul>                |
+
+## Visual Studio
