@@ -233,3 +233,4 @@ We can also see that the SSNs are no longer hardcoded, instead the SSNs are dyna
 - Made the transition from hardcoded SSNs to dynamically retrieved SSNs via ``GetProcAddress``.
 - Dynamically retrieved SSNs are stored in globally declared variables. 
 - Dynamically retrieved SSNs give us more flexibility in terms of targeting different versions of Windows.
+- Depending on the EDR, this approach may or may not work if the ``GetModuleHandleA`` and ``GetProcAddress`` functions are hooked. This leads to a bit of a chicken/egg problem, because we use direct or indirect syscalls to get rid of the hooks, but the functions needed to get the SSNs dynamically are themselves hooked. We will look at this in the next chapter.
