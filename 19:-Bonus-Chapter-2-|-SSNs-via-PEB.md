@@ -18,3 +18,5 @@ This was a first improvement, but depending on the EDR it could be that these tw
 | 2          | Use **x64dbg** to debug or analyse the HellHall POC. <ul><li>What differences do you see between your indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``, and the PEB technique used in HellHall?</li></ul>                |
 
 ## Visual Studio
+
+Chapter is until now not finished!
