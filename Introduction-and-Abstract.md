@@ -11,17 +11,17 @@ This workshop is designed for new community members or members who want to under
 | Chapter Nr.       |Chapter Name                | Chapter Description | 
 | :---:             | :---:                      |   :---:             |
 | **Chapter 1**     | Windows NT Basics          | We take a look at the basics of Windows NT architecture that are necessary for this workshop. |
-| **Chapter 2**     | Windows OS System Calls    |                      |
-| **Chapter 3**     | Concept of Direct Syscalls                        |                      |
-| **Chapter 4**     | Win32-APIs                                        |                      |
-| **Chapter 5**     | Native-APIs                                       |                      |
-| **Chapter 6**     | Direct Syscalls                                   |                      |
-| **Chapter 7**     | Indirect Syscalls                                 |                      |
-| **Chapter 8**     | Call Stack Analysis                               |                      |
-| **Chapter 9**     | Summary                                           |                      |
-| **Bonus Chapter 10**    | Dynamically Retrieving SSN GetProcAddress         |                      |
-| **Bonus Chapter 11**    | Dynamically Retrieving SSN PEB     |                      |
-| **Bonus Chapter 12**    |  Indirect Syscalls and EDR Hooks |                      |
+| **Chapter 2**     | Windows OS System Calls    | What are system calls in general and why are the neccessary in Windows OS?|
+| **Chapter 3**     | Concept of Direct Syscalls |What are direct syscalls, how do they work and why have they been used by red teamers?|
+| **Chapter 4**     | Win32-APIs | We will create a shellcode dropper based on the Win32 APIs (high level APIs) and we will also analyse it.                      |
+| **Chapter 5**     | Native-APIs | We will create a shellcode dropper based on the Native APIs (medium level APIs) and we will also analyse it.|
+| **Chapter 6**     | Direct Syscalls |We will create a shellcode dropper based on the direct syscalls (low Level APIs) and we will also analyse it.|
+| **Chapter 7**     | Indirect Syscalls | We will create a shellcode dropper based on the indirect syscalls (low Level APIs) and we will also analyse it.                      |
+| **Chapter 8**     | Call Stack Analysis | We will analyse and compare the call stacks of all droppers.                      |
+| **Chapter 9**     | Summary | Workshop summary and closing|
+| **Bonus Chapter 10**    | Dynamically Retrieving SSN GetProcAddress | We want to improve our indirect syscall dropper and retrieve SSNs dynamically via GetProcAdress                      |
+| **Bonus Chapter 11**    | We want to improve our indirect syscall dropper and retrieve SSNs dynamically via PEB     |                      |
+| **Bonus Chapter 12**    |  Indirect Syscalls and EDR Hooks | What if all or some of our native functions are hooked to an EDR and we are unable to dynamically retrieve the SSN directly? Again, we will have to develop our indirect syscall droppers and use Halos Gate or Freshy Calls to solve that problem.                     |
 
 
 
