@@ -1,3 +1,3 @@
 In the first bonus chapter we improved our indirect syscall dropper by replacing the hardcoded SSNs with functionality to retrieve them dynamically at runtime from ntdll.dll. So we used ``GetModuleHandle`` to open a handle to ``ntdll.dll`` and ``GetProcAddress`` + offset of ``4 bytes`` to get the SSN of the corresponding native function. 
 
-This was a first improvement, but depending on the EDR it could be that these two functions are hooked by the EDR and our malware would be detected by the EDR. So we want to replace ``GetProcAddress`` by going through the PEB and then dynamically retrieving the SSN. 
+This was a first improvement, but depending on the EDR it could be that these two functions are hooked by the EDR and our malware would be detected by the EDR. So we want to replace ``GetProcAddress`` by going through the PEB and then dynamically retrieving the SSN. A great POC which uses this technique is Hell`s Gate which was developed by am0nsec and RtlMateusz.
