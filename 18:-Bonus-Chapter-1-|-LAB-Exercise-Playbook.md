@@ -205,6 +205,7 @@ Then we open x64dbg and attach to the running process, note that if you open the
 Now we want to analyse the dropper with x64dbg. We also want to compare the results with the dropper that uses hardcoded SSNs. What results do you expect?
 <details>
 <summary>Results</summary>
+
 First, by comparing the global variables, we can observe the additional declared variables used to hold the dynamically retrieved SSNs.
 
 <p align="center">
@@ -214,6 +215,16 @@ First, by comparing the global variables, we can observe the additional declared
 <img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9d4c3b97-d0c3-46bf-9585-db3f0d908157">
 </p>   
 </details>
+
+We can also see that the SSNs are no longer hardcoded, instead the SSNs are dynamically retrieved by getting the start address of the function using ``GetProcAddress`` and adding the necessary offset of ``4-bytes``. We also see the global variables starting with ``w*``, which hold the dynamically retrieved SSNs.
+
+<p align="center">
+<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2a6e9036-014d-40f1-b409-902955f36b92">
+</p>
+![image]()
+
+
+
 
 
 
