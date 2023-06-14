@@ -18,6 +18,6 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 ### Analyse the Dropper
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 2          | Use **x64dbg** to debug or analyse the HellHall POC. <ul><li>What differences do you see between your indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``, and the PEB technique used in HellHall?</li></ul>                |
+| 2          | Use **x64dbg** to debug or analyse the RecycledGate POC. <ul><li>What differences do you see between your dropper from Bonus Chapter 1, Bonus Chapter 3 and RecycledGate?</li></ul>                |
 
 ## Visual Studio
