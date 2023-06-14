@@ -12,3 +12,6 @@ This wiki will provide all the theory and playbooks you need to get the most out
 I hope you will enjoy the workshop and that you can use it to gain a better understanding of sycalls, direct sycalls and indirect sycalls. Have fun with it!
 
 **Happy Hacking!**
+
+
+Daniel Feichter [**@VirtualAllocEx**](https://twitter.com/VirtualAllocEx), Founder **[@RedOps](https://redops.at/en/) Information Security**
