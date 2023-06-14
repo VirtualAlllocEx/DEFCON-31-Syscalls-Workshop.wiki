@@ -5,3 +5,38 @@ In recent years, more and more **EDR vendors** have implemented the technique of
 This workshop is designed for new community members or members who want to understand and learn about **system calls** in general and the Red Teaming techniques of **direct system calls** and **indirect system calls** on **Windows OS**. All the content for this workshop, slides, exercises, playbooks etc. can be found in this repository. I hope you enjoy it and it can help you get a basic understanding of syscalls and the red teaming techniques of direct syscalls and indirect syscalls. 
 
 **Important note!** This workshop **only covers syscalls** in the **context of x64**, x86 syscalls work a bit differently and are not covered here.
+
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/04c6681a-d3bf-46ba-a0a8-dcec454f1c1d)
+
+- **Chapter 1: Windows NT Basics** 
+     - We take a look at the basics of Windows NT architecture that are necessary for this workshop.
+
+- **Chapter 2: Windows OS System Calls** 
+     - What are system calls in general and why are the neccessary in Windows OS?
+
+- **Chapter 3: Concept of Direct Syscalls**
+     -  What are direct syscalls, how do they work and why have they been used by red teamers?
+
+- **Chapter 4: Win32-APIs**
+     - We will create a shellcode dropper based on the Win32 APIs (high level APIs) and we will also analyse it.
+
+- **Chapter 5: Native-APIs**
+     - We will create a shellcode dropper based on the Native APIs (medium level APIs) and we will also analyse it.
+
+- **Chapter 6: Direct Syscalls**
+     - We will create a shellcode dropper based on the direct syscalls (low Level APIs) and we will also analyse it.
+
+- **Chapter 7: Indirect Syscalls**
+     - We will create a shellcode dropper based on the indirect syscalls (low Level APIs) and we will also analyse it.
+
+- **Chapter 8: Call Stack Analysis**
+     - We will analyse and compare the call stacks of all droppers.
+
+- **Chapter 9: Summary**
+     - Workshop summary and closing
+
+- **Chapter 10: Indirect Syscalls dynamic retrieval SSNs (Bonus Chapter)**
+     - We want to further develop our indirect syscall dropper so that the SSNs are no longer hardcoded, but are retrieved dynamically from ntdll.dll at runtime.  
+
+- **Chapter 11: Indirect Syscalls and hooks by EDRs (Bonus Chapter)**
+     - What if all or some of our native functions are hooked to an EDR and we are unable to dynamically retrieve the SSN directly? Again, we will have to develop our indirect syscall droppers and use Halos Gate or Freshy Calls to solve that problem.
