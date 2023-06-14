@@ -7,7 +7,7 @@ Remember why we use direct or indirect syscalls in the first place? Because if a
 Therefore smart people developed new techniques or POCs to solve also that problem. 
 - In context of direct syscalls HalosGate by Reenz0h from @SEKTOR7net
 - In context of direct syscalls [TartarusGate](https://github.com/trickster0/TartarusGate) by trickster0
-- In context of indirect syscalls [RecycledGate](https://github.com/thefLink) by thefLink from @codewhitesec
+- In context of indirect syscalls [RecycledGate](https://github.com/thefLink/RecycledGate) by thefLink from @codewhitesec
 
 ### Prerequisite
 - To stay by using indirect syscalls we will use the [RecycledGate](https://github.com/thefLink/RecycledGate).
