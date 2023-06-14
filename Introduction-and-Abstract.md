@@ -8,8 +8,8 @@ This workshop is designed for new community members or members who want to under
 
 ![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a6e3ae49-d466-4a8c-ba24-3dc1c5ebfec3)
 
-| Chapter                              | Chapter Description | 
-| :---                                 | :---               |
+| Chapter                                   | Chapter Description | 
+| :---:                                     | :---               |
 | **Chapter 1:** Windows NT Basics          | We take a look at the basics of Windows NT architecture that are necessary for this workshop. |
 | **Chapter 2:** Windows OS System Calls    | What are system calls in general and why are the neccessary in Windows OS? |
 | **Chapter 3:** Concept of Direct Syscalls | What are direct syscalls, how do they work and why have they been used by red teamers? |
