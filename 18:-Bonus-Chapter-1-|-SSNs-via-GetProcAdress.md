@@ -6,7 +6,7 @@ In the first bonus chapter we want to improve our indirect syscall dropper. Unti
 - Chapter 7 has been completed and you already have a working indirect syscall poc that currently uses hardcoded SSNs.
   
 
-## Exercise 6 Tasks: 
+## Exercise Tasks: 
 ### Improve your indirect syscall dropper to dynamically retrieve SSNs.
 | Task Nr.   | Task Description |
 | :---:      | ---              |
