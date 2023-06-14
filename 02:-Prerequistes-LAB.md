@@ -1,3 +1,8 @@
+- Basics in Visual Studio
+- Basics in C und Assembly
+- Basics in x64dbg
+- More important, interested in Windows Internal, malware development and malware analysis
+
 - **[Windows 10 x64 DEV/LAB machine](https://go.microsoft.com/fwlink/p/?linkid=2195587&clcid=0x407&culture=de-de&country=de)**
     - AV/EPP/EDR disabled
     - [Visual Studio Free 2019](https://visualstudio.microsoft.com/de/vs/older-downloads/)
