@@ -44,3 +44,12 @@ If we use x64dbg to look at the native functions imported from ``ntdll.dll`` or 
 
 
 In Summary and simple terms, **system calls are needed** in Windows to perform the (temporary) **transition** (CPU switch) **from user mode to kernel mode**, or to execute tasks initiated in user mode that require temporary access to kernel mode - such as saving files - as a task in kernel mode.
+
+## Summary: Windows OS System Calls
+- System calls are executed by accessing native functions in ``ntdll.dll`` or ``win32u.dll``.
+- System calls are the bridge between user mode and kernel mode 
+- System calls allow a temporary transition to kernel mode.
+- System calls are part of the syscall stub, which is part of the native function. 
+- The (x64) syscall stub structure always looks the same, only the system service number (SSN), which is placed in eax to prepare the SSN for execution, is unique. 
+- SSNs change from Windows to Windows or from version to version. 
+- The system service dispatcher and the system service dispatch table work together in kernel mode to identify which native function ``Nt*`` or ``Zw*`` should be executed based on the SSN. 
