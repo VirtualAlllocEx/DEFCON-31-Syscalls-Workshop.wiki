@@ -61,3 +61,14 @@ Native API functions are **located in ntdll.dll**. This dynamic-link library is 
 | NtWriteVirtualMemory      | These function allows for writing to the virtual memory of a process.                     |
 
 While the Native APIs provide powerful functionality, they should be used with caution. As they are not intended for public use, they can change between different versions of Windows, potentially leading to compatibility issues. They are also more complex to use than the Win32 API and have fewer protections against errors, so incorrect usage can cause system instability or other problems. For these reasons, most developers will interact with the Windows operating system primarily through the Win32 API. However, understanding the Native API can still be valuable, particularly for tasks such as system programming, debugging, and reverse engineering.
+
+## Summary: Windows NT Basics
+- Windows NT was first introduced with Windows NT 3.1. 
+- Before Windows NT, there was no split between user mode and kernel mode, just one big shared memory.
+- Before Windows NT, Windows was often unstable and security was not really an issue. 
+- Windows NT then brought the split into user mode and kernel mode. 
+- On Windows OS based on Windows NT in user mode, each user more process has its own separate memory space. 
+- On Windows OS based on Windows NT, the kernel has a large shared memory area. 
+- The basics of using Windows on Windows NT kernel build the win32 subsystem. 
+- Least common denominator in user mode builds ntdll.dll 
+- Native functions in ntdll.dll or win32u.dll can be accessed through wrapper functions that also call Windows APIs or Win32 APIs located in e.g. user32.dll, kernel32.dll etc. 
