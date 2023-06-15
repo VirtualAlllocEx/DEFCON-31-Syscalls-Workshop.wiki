@@ -25,7 +25,9 @@ As a practical example, in the context of writing a file to disk, if a usermode 
 
 In order for the save operation to be performed in the context of the user mode process notepad.exe, in the first step it accesses ``kernel32.dll`` and calls the Windows or Win32 API WriteFile. In the second step, ``kernel32.dll`` accesses ``kernelbase.dll`` in the context of the same Windows API. In the third step, the Windows API or Win32 API ``WriteFile`` calls the Native API ``NtCreateFile`` via ``ntdll.dll``. The Native API contains all the necessary technical instructions in from of the syscall stub (syscall ID (SSN), syscall, etc.) and enables the temporary transition (CPU switch) from user mode (ring 3) to kernel mode (ring 0) after execution. We also could say, that the Windows or Win32 APIs are used as wrapper functions to access the native APIs in ntdll.dll.
 
-![SSN_dispatching](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4a788088-7de2-4f88-a644-da97f12dadab)
+<p align="center">
+<img width="600" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4a788088-7de2-4f88-a644-da97f12dadab">
+</p>
 
 It then calls the System Service Dispatcher aka KiSystemCall/KiSystemCall64 in the Windows kernel, which is responsible for querying the System Service Descriptor Table (SSDT) for the appropriate function code based on the executed system call ID (index number in the eax register). Once the system service dispatcher and the SSDT have worked together to identify the function code for the system call in question, the task is executed in the Windows kernel. 
 
