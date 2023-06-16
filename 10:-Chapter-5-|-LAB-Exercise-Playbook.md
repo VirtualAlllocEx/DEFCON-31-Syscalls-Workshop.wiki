@@ -51,10 +51,7 @@ The second step is to get the memory address of each native function from ntdll.
 
 In simple words, ``NtAllocateVirtualMemory`` is declared as a function pointer of type ``PNTALLOCATEVIRTUALMEMORY`` and it holds the memory address of the ``NtAllocateVirtualMemory`` function as it is loaded into the current process from ntdll.dll. So when we call NtAllocateVirtualMemory in the native dropper code, we are actually calling the function from ntdll.dll at the memory address stored in the NtAllocateVirtualMemory function pointer.
 
-<p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
-</p> 
-
+#### Task
 This **code part is not finished** and **must be completed by the workshop attendee**. In the native dropper poc you will see, that the code for the native function ``NtAllocateVirtualMemory`` is already written and based on that schema you have to complete it for the other three native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 <details>
     
@@ -148,6 +145,7 @@ int main() {
 
     
 ## Meterpreter Shellcode
+#### Task
 Again, we will create our meterpreter shellcode with msfvenom in Kali Linux. To do this, we will use the following command and create x64 staged meterpreter shellcode.
 <details>
     
@@ -166,6 +164,7 @@ The shellcode can then be copied into the native dropper poc by replacing the pl
 
 
 ## MSF-Listener
+#### Task
 Before we test the functionality of our native dropper, we need to create a listener within msfconsole.
 <details>
     
@@ -197,7 +196,8 @@ Once the listener has been successfully started, you can run your compiled nativ
 </details>
 
 
-## Dropper Analysis: Dumpbin 
+## Dropper Analysis: Dumpbin
+#### Task 
 The Visual Studio tool dumpbin can be used to check which Windows APIs are imported via ``kernel32.dll``. The following command can be used to check the imports. Which results do you expect?
      
 <details>    
@@ -222,6 +222,7 @@ Compared to the Win32 dropper, you can see that the native dropper **no longer i
      
      
 ## Dropper Analysis: x64dbg
+#### Task
 The first step is to run your native dropper, check that the .exe is running and that a stable meterpreter C2 channel is open. 
 Then we open x64dbg and attach to the running process, note that if you open the native dropper directly in x64dbg you need to run the assembly first.
           
@@ -234,8 +235,8 @@ Then we open x64dbg and attach to the running process, note that if you open the
 </p>            
 </details>    
 
-
-First we want to check which APIs (Win32 or Native) or if the correct APIs are being imported and from which module or memory location. 
+#### Task
+Then we want to check which APIs (Win32 or Native) or if the correct APIs are being imported and from which module or memory location. 
 Remember that no direct syscalls are used in the native dropper. What results do you expect?
      
 <details>
@@ -263,6 +264,7 @@ Furthermore, if we use the symbols register in x64dbg, we can identify the manua
 </p>
 </details>         
      
+#### Task
 We also want to check, for example, for ``NtAllocateVirtualMemory``, from which module or memory location the ``syscall`` statement, ``return`` statement or native function code is executed.
      
 <details>
