@@ -432,6 +432,7 @@ We also need to set the **item type** of the **syscalls.asm** file to Microsoft 
     
 
 ## Meterpreter Shellcode
+#### Task
 Again, we will create our meterpreter shellcode with msfvenom in Kali Linux. To do this, we will use the following command and create x64 staged meterpreter shellcode.
 <details>
     
@@ -450,6 +451,7 @@ The shellcode can then be copied into the direct syscall dropper poc by replacin
 
 
 ## MSF-Listener
+#### Task
 Before we test the functionality of our direct syscall dropper, we need to create a listener within msfconsole.
 <details>
     
