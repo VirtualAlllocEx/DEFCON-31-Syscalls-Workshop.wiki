@@ -31,6 +31,7 @@ As additional information, not directly an IOC in the context of the call stack 
 
 
 ## Default Application Call Stack
+#### Task
 As a first step, we want to compare the call stack of a standard application like cmd.exe with the call stack of the Win32 dropper. So we need to run an instance of cmd.exe and the win32 dropper and take a look at the call stack, more specifically we want to take a look at the stack frames from the main function. As mentioned earlier, we want to use Process Hacker to analyse the call stack. To see how Process Hacker can be used for call stack analysis, check out the detail section below. 
 
 <details>
@@ -59,7 +60,8 @@ When analysing the win32 dropper with Process Hacker, we were **unable to identi
 These results from analysing the default application can be used as a **reference or guide** when analysing your shellcode droppers.  
 </details>
 
-## Win32 Dropper Analysis 
+## Win32 Dropper Analysis
+#### Task 
 In this step we want to analyse the call stack from the win32 dropper and compare it with the call stack from cmd.exe in the previous step. Remember that in the win32 dropper the control flow is ``dropper.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? In case of the win32 dropper we want to analyse the main thread (mainCRTStartup). By analysing the win32 dropper and comparing it to cmd.exe, the following results can be observed. 
 
 <details>
@@ -86,6 +88,7 @@ Looking at the memory regions of the win32 api dropper, things get more interest
   
   
 ## Native Dropper Analysis
+#### Task
 In this step we want to analyse the call stack from the native dropper and compare it with the call stack from the win32 dropper in the previous step. Remember that in the native dropper the control flow is ``dropper.exe`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the native dropper, the following results can be observed.  
 <details>
 <summary>Results</summary>
@@ -111,6 +114,7 @@ Also in case of the native dropper, in context of the memory regions we could id
 
 
 ## Direct Syscall Dropper Analysis
+#### Task
 In this step we want to analyse the call stack from the direct syscall dropper and compare it. Remember that in the direct syscall dropper the whole syscall stub from the used native function is directly implemented in to the dropper itself and because of this the control flow is ``dropper.exe`` -> ``syscall``. Based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall dropper, the following results can be observed.  
 
 <details>
@@ -139,6 +143,7 @@ As we also use the same x64 staged meterpreter payload for the direct syscall dr
 
 
 ## Indirect Syscall Dropper Analysis
+#### Task
 In this step we want to analyse and compare the call stack from the indirect syscall dropper. Remember that in the indirect syscall dropper only part of the syscall stub from a native function is implemented directly into the dropper itself. The ``syscall`` instruction is replaced by ``jmp qwrd ptr``, so we jump into memory from ``ntdll.dll`` and execute the syscall and return instruction from that memory region. Based on this, what should we expect or how should the order of the stack frames look like? Again, we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall dropper, the following results can be observed.
 
 <details>
