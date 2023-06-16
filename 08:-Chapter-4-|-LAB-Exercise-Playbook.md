@@ -293,7 +293,7 @@ The following illustration shows, that the ``syscall`` instruction and the ``ret
    
 ## Summary: Win32-Dropper
 - No direct system calls at all
-- Syscall execution via normal transition from high_level_dropper.exe -> kernel32.dll -> ntdll.dll -> syscall
+- Syscall execution via normal transition from high_level_dropper.exe -> kernel32.dll -> kernelbase.dll -> ntdll.dll -> syscall
 - Win32-Dropper imports Windows APIs from kernel32.dll...
 - ...then accesses or imports the native functions from ntdll.dll...
 - ...and finally executes the code of the corresponding native function, including the syscall instruction.  
