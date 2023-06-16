@@ -20,7 +20,14 @@ In this exercise we will get a feel for native functions, syscalls, syscall stub
 ## WinDbg
 In the first step we will use WinDbg and want to debug the syscall ID's for ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. So we have to use the ``x`` command to extract the memory address from the native API and then use the ``u`` command to unassemble or dissassemble the address to get the contents of the syscall stub from the native function. In this case, **Windows 10 Enterprise 22H2** was used.
 <details>
-    
+To start with debbuging, open WinDbg and open the process notepad.exe. 
+
+<p align="center">
+     <img width="800" alt="debug_NtAllocateVirtualMemory" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9df04445-d8cb-44a1-97e3-ac81ebe03447">
+</p>
+
+Then you can start with extracting information from ntdll.dll by using the following commands 
+
 **WinDbg**  
 ```
 x ntdll!NtAPI
