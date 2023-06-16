@@ -76,10 +76,7 @@ If it was not possible for you to complete this code section, don`t worry it wil
 ### Global Variables
 To store the memory address from the SSN of the respective native function, and also to be able to provide the memory address later for the assembly code in the ``syscalls.asm`` file, we declare a global variable for each SSN address, which is declared as a DWORD. 
 
-<p align="left">
-<img width="70" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
-</p>
-
+#### Task
 Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
 <details>
@@ -208,7 +205,8 @@ Then we open x64dbg and attach to the running process, note that if you open the
 <img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/3547125b-a8c2-4e17-b7ec-84434181cf36">
 </p>    
 </details>
-  
+
+#### Task  
 Now we want to analyse the dropper with x64dbg. We also want to compare the results with the dropper that uses hardcoded SSNs. What results do you expect?
 <details>
 <summary>Results</summary>
