@@ -45,7 +45,7 @@ In the next step, we want to get the effective memory address from the ``SSN`` i
 </details>   
 
 <p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
+<img width="70" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
 </p>
 
 This code is shows the concept in context for the native function ``NtAllocateVirtualMemory`` and must be completed by the workshop attendee for the other three native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
@@ -138,7 +138,7 @@ END  ; End of the module
 </details>
   
 <p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
+<img width="70" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
 </p>
 
 It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall dropper project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
