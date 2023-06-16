@@ -113,13 +113,7 @@ DWORD wNtWaitForSingleObject;
 
 
 ### Assembly Instructions
-Again, we don't want to ask ntdll for the syscall stub, we want to replace the hardcoded SSN with the variable that holds the SSN for the respective native function. 
-
-<p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
-</p>
-
-Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.  
+Again, we don't want to ask ntdll for the syscall stub, we want to replace the hardcoded SSN with the variable that holds the SSN for the respective native function. Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.  
   
 <details>
 <summary>Code</summary>
@@ -143,6 +137,10 @@ END  ; End of the module
  
 </details>
   
+<p align="left">
+<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
+</p>
+
 It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall dropper project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
 If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **direct syscall dropper poc**. 
