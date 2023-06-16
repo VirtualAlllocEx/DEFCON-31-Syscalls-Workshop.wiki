@@ -77,10 +77,7 @@ int main() {
 ### Header File
 Unlike the native dropper, we **no longer ask ntdll.dll** for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called **syscalls.h**. 
 
-<p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
-</p>
-
+#### Task
 The **syscalls.h file does not currently exist** in the syscall poc folder, **your task** is to add a new header file named syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the header ``syscalls.h`` in the main code. 
      
 Additional information if you want to check the function definition manually should be available in the Microsoft documentation, e.g. for [NtAllocateVirtualMemory](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory). 
@@ -188,10 +185,7 @@ END  ; End of the module
     
 </details>
 
-<p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
-</p>
-     
+#### Task 
 It is your task to **add** the ``syscalls.asm`` file **as a resource** (existing item) to the direct syscall dropper project and **complete** the **assembler code** or add the **syscall stub** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
 If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **direct syscall dropper poc**. **Note** that the syscalls IDs are for **Windows 10 Enterprise 22H2** and may not work for your target. You may need to replace the syscalls IDs with the correct syscalls IDs for your target Windows version.
@@ -243,10 +237,7 @@ END  ; End of the module
 ### Microsoft Macro Assembler (MASM)
 We have already implemented all the necessary assembler code in the syscalls.asm file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually. 
 
-<p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
-</p>
-
+#### Task
 First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in the Visual Studio project by enabling the option in Build Dependencies/Build Customisations.
 <details>
 <summary>Solution</summary> 
@@ -255,10 +246,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 <img width="590" alt="image" src="https://user-images.githubusercontent.com/50073731/235457782-780d2136-30d7-4e87-a022-687ed2557b33.png">
 </details>
 
-<p align="left">
-<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
-</p>
-
+#### Task
 We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall dropper. We also set Excluded from Build to no and Content to yes. 
 <details>
 <summary>Solution</summary> 
@@ -272,6 +260,7 @@ We also need to set the **item type** of the **syscalls.asm** file to Microsoft 
     
 
 ## Meterpreter Shellcode
+#### Task
 Again, we will create our meterpreter shellcode with msfvenom in Kali Linux. To do this, we will use the following command and create x64 staged meterpreter shellcode.
 <details>
     
@@ -292,6 +281,7 @@ The shellcode can then be copied into the direct syscall dropper poc by replacin
 
 
 ## MSF-Listener
+#### Task
 Before we test the functionality of our direct syscall dropper, we need to create a listener within msfconsole.
 <details>
     
@@ -324,7 +314,8 @@ Once the listener has been successfully started, you can run your compiled direc
         
 
     
-## Dropper Analysis: Dumpbin 
+## Dropper Analysis: Dumpbin
+#### Task 
 The Visual Studio tool dumpbin can be used to check which Windows APIs are imported via ``kernel32.dll``. The following command can be used to check the imports. Which results do you expect?
 <details>    
     
@@ -346,7 +337,8 @@ dumpbin /imports Path/to/Direct_Syscall_Dropper.exe
 </details>   
     
     
-## Dropper Analysis: x64dbg 
+## Dropper Analysis: x64dbg
+#### Task 
 The first step is to run your direct syscall dropper, check that the .exe is running and that a stable meterpreter C2 channel is open. 
 Then we open x64dbg and attach to the running process, note that if you open the direct syscall dropper directly in x64dbg, you need to run the assembly first.
      
@@ -359,8 +351,8 @@ Then we open x64dbg and attach to the running process, note that if you open the
 </p>    
 </details>
      
-    
-First we want to check which APIs (Win32 or Native) are being imported and from which module or memory location. Remember that in the direct syscall dropper we no longer use Win32 APIs in the code and have implemented the structure for the native functions directly in the assembly. What results do you expect?
+#### Task    
+Then we want to check which APIs (Win32 or Native) are being imported and from which module or memory location. Remember that in the direct syscall dropper we no longer use Win32 APIs in the code and have implemented the structure for the native functions directly in the assembly. What results do you expect?
 <details>
     <summary>Results</summary>
      
@@ -386,6 +378,7 @@ We can also use the "Follow in Disassembler" function to analyse the direct sysc
 </p>          
 </details>
 
+#### Task
 We also want to check in which module the syscall stub or the assembler instructions of the native functions are implemented, or more precisely, from which module or memory location the ``syscall`` and ``return`` statements are executed. This will be important later when we compare direct and indirect syscalls. 
      
 <details>
