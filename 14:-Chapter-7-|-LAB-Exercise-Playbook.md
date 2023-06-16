@@ -62,8 +62,9 @@ First, we want to use the following code which uses the function ``GetModuleHand
 Then we want to use the following code which uses the ``GetProcAddress`` function to get the start address of the respective native function in the memory of ntdll.dll and store it in a variable declared as a function pointer. 
 
 <p align="left">
-<img width="10" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
+<img width="50" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
 </p>
+
 In the indirect syscall poc, this code is implemented only for the native function ``NtAllocateVirtualMemory`` and **must be completed by the workshop attendee** based on the code scheme for ``NtAllocateVirtualMemory`` which can be seen in the code section below.
 
 <details>
