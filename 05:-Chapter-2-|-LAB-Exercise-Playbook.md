@@ -18,6 +18,7 @@ In this exercise we will get a feel for native functions, syscalls, syscall stub
 
 
 ## WinDbg
+#### Task
 In the first step we will use WinDbg and want to debug the syscall ID's for ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. So we have to use the ``x`` command to extract the memory address from the native API and then use the ``u`` command to unassemble or dissassemble the address to get the contents of the syscall stub from the native function. In this case, **Windows 10 Enterprise 22H2** was used.
 <details>
 
@@ -56,6 +57,7 @@ u 00007ff8`c318d350
 
 
 ## Procmon
+#### Task
 In the secon step we use procmon to analyse the privilege mode switching. Therfore we open notepad.exe, write the file to disk by saving the file and then use Procmon to search for the WriteFile operation in context of notepad.exe
 <details>
 <summary>Solution</summary>  
