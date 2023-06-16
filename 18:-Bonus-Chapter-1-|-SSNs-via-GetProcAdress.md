@@ -44,6 +44,9 @@ In the next step, we want to get the effective memory address from the ``SSN`` i
     </p>
 </details>   
 
+<p align="left">
+<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
+</p>
 
 This code is shows the concept in context for the native function ``NtAllocateVirtualMemory`` and must be completed by the workshop attendee for the other three native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 <details>
@@ -74,7 +77,13 @@ If it was not possible for you to complete this code section, don`t worry it wil
 </details>
 
 ### Global Variables
-To store the memory address from the SSN of the respective native function, and also to be able to provide the memory address later for the assembly code in the ``syscalls.asm`` file, we declare a global variable for each SSN address, which is declared as a DWORD. Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
+To store the memory address from the SSN of the respective native function, and also to be able to provide the memory address later for the assembly code in the ``syscalls.asm`` file, we declare a global variable for each SSN address, which is declared as a DWORD. 
+
+<p align="left">
+<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
+</p>
+
+Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
 <details>
 <summary>Code</summary>
@@ -104,7 +113,13 @@ DWORD wNtWaitForSingleObject;
 
 
 ### Assembly Instructions
-Again, we don't want to ask ntdll for the syscall stub, we want to replace the hardcoded SSN with the variable that holds the SSN for the respective native function. Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.  
+Again, we don't want to ask ntdll for the syscall stub, we want to replace the hardcoded SSN with the variable that holds the SSN for the respective native function. 
+
+<p align="left">
+<img width="100" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2158e5e0-71da-4bc4-8ef6-9596f0ac5f84"> 
+</p>
+
+Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.  
   
 <details>
 <summary>Code</summary>
