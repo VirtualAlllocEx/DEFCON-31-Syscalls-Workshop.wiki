@@ -6,7 +6,8 @@ This workshop is designed for new community members or members who want to under
 
 **Important note!** This workshop **only covers syscalls** in the **context of x64**, x86 syscalls work a bit differently and are not covered here.
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9359fe88-f196-4ec8-953e-40d6acf75f0d)
+![Timeline](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/cfbf505b-ffc9-4667-a152-a0ac33868550)
+
 
 | Chapter Nr.       |Chapter Name                | Chapter Description | 
 | :---:             | :---:                      |   :---:             |
