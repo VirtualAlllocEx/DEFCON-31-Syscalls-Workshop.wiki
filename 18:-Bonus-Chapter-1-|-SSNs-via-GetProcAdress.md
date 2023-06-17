@@ -39,9 +39,9 @@ In order to be able to dynamically retrieve the SSN for each of the native funct
 In the next step, we want to get the effective memory address from the ``SSN`` in the ``syscall stub`` of the native function by adding the necessary offset to the start address of the native function that we retrieved in the previous step. To get the memory address from the syscall instruction, we need to add ``4-bytes``. Why ``4-bytes``? Because this is the offset calculated from the start address of the native function.
 
 <details>
-    <p align="center">
-<img width="1000" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1b6bd7f1-1323-48d1-bcb2-83d4395c49bb.png"> 
-    </p>
+
+![01](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9a4c021f-e5ef-4861-93f7-ee8275902057)
+
 </details>   
 
 #### Task 
