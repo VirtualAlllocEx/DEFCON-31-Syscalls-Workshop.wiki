@@ -24,9 +24,7 @@ In the first step we will use WinDbg and want to debug the syscall ID's for ``Nt
 
 To start with debbuging, open WinDbg and open the process notepad.exe. 
 
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9df04445-d8cb-44a1-97e3-ac81ebe03447.png" width="800">
-</p>
+![001](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/430cdb37-a9aa-4ad9-8db4-f4ef0ae7906c)
 
 Then you can start with extracting information from ntdll.dll by using the following commands.  
 
@@ -39,9 +37,7 @@ x ntdll!NtAllocateVirtualMemory
 u 00007ff8`c318d350
 ```
 
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/211d7e9d-bfc0-46b1-b34f-c94f1f245992.png" width="800">
-</p>
+![001](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c1956c80-133f-4c42-8e5a-d960fc1b5827)
 
 
 </details>
