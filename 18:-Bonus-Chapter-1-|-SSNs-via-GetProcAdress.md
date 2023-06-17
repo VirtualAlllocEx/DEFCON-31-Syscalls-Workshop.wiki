@@ -199,11 +199,11 @@ Then we open x64dbg and attach to the running process, note that if you open the
      
 <details>
 <p align="center">
-<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a8509e63-ddea-4dee-894f-b2266bb3e504.png">
+<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/91fdb608-8ae0-4f8a-add7-0b848f0790b2">
 </p>
-<p align="center">
-<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/3547125b-a8c2-4e17-b7ec-84434181cf36.png">
-</p>    
+
+![03](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/62d42492-73ca-4124-91a1-2cc64567cce3)
+
 </details>
 
 #### Task  
@@ -213,24 +213,19 @@ Now we want to analyse the dropper with x64dbg. We also want to compare the resu
 
 First, by comparing the global variables, we can observe the additional declared variables used to hold the dynamically retrieved SSNs.
 
-<p align="center">
-<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/317b6459-d163-41f8-8b70-add3163dcffa.png">
-</p>
-<p align="center">
-<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9d4c3b97-d0c3-46bf-9585-db3f0d908157.png">
-</p>   
+![04](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/999a536e-91e8-4f3f-9556-c3dbcf3dd622)
+
+![05](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/29b73700-6bec-4c40-8592-43c0a37e9a59)
+
 
 We can also see that the SSNs are no longer hardcoded, instead the SSNs are dynamically retrieved by getting the start address of the function using ``GetProcAddress`` and adding the necessary offset of ``4-bytes``. We also see the global variables starting with ``w*``, which hold the dynamically retrieved SSNs.
 
-<p align="center">
-<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/751e0c14-0149-45c3-9161-8a5fb368d77c.png">
-</p>
-<p align="center">
-<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c9215598-37b9-474c-b706-b897d210e5b4.png">
-</p>
-<p align="center">
-<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f61943ee-45dd-4b77-8e7b-dd647baebf8d.png">
-</p>
+![06](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/17bf5bce-eabb-42c1-937a-5c987a3c7d1e)
+
+![07](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2da627cb-5ed5-4835-b44d-55bedb71de09)
+
+![08](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6e8e8a33-7326-4a8c-95bb-4af2e4c3a5ff)
+
 </details>
 
 
