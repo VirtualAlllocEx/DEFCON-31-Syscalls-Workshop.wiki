@@ -2,6 +2,9 @@
 <img width="700" alt="image" src="./assets/50073731/7acf6efa-da5e-47fc-83fe-50f92d18a676.PNG">
 </p>
 
+![title](./DEFCON-31-Syscalls-Workshop/assets/50073731/c46a3c03-354b-4a8a-8e0b-a35d9fc06048)
+
+
 
 # (In)direct Syscalls: A journey from high to low  
 ## DEFCON 31 | Red Team Village | RedOps
