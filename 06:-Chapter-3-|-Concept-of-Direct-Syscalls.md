@@ -4,7 +4,8 @@ This is a technique that allows an attacker (red team) to execute malicious code
 But in this course we will deliberately not use them, or use them less, because I want to keep all the C and assembler code used as simple as possible, and concentrate on teaching you the concept of direct and indirect syscalls in a proper way. The code examples provided definitely do not use the most stealthy code, but I found it the best way to teach the concept of direct and indirect sycalls in the best and most practical way. All the POCs needed for this course can be found in the relevant chapter as a Visual Studio project. 
 
 Compared to the previous illustration in the system calls chapter, the following illustration shows the principle of direct system calls on Windows in a simplified way. You can see that the user mode process malware.exe does not get the system call, or more precisely the instructions from the sycall stub, from the native API NtCreateFile via ntdll.dll, as would normally be the case, but instead has implemented the necessary instructions for the system call itself.
-![Prinicipal_direct_syscalls](https://github.com/VirtualAlllocEx/DEFCON-31-Workshop-Syscalls/assets/50073731/16e74b5c-f470-48d8-b674-3740e695c621)
+
+![01](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/42b8df96-218e-4d2c-9b85-cf5f5d635ea5)
 
 
 ## Why Direct System Calls?
@@ -14,7 +15,9 @@ Both anti-virus (AV) and endpoint detection and response (EDR) products rely on 
 - SSDT Hooking (Windows Kernel)
 
 Before the introduction of Kernel Patch Protection (KPP) aka Patch Guard, it was possible for antivirus products to implement their hooks in the Windows kernel, e.g. using SSDT hooking. With Patch Guard, this was prevented by Microsoft for reasons of operating system stability. Most of the EDRs I have analysed rely primarily on inline API hooking. Technically, an inline hook is a ``5-byte`` assembly instruction (also called a jump or trampoline) that causes a redirection to the EDR's hooking.dll before the system call is executed in the context of the respective native API. The return from the memory of the EDR's hooking.dll back to the memory of the respective native function in ntdll.dll for the final execution of the sycall instruction only occurs if the code executed in the context of the function was determined by the EDR to be harmless, otherwise the execution of the corresponding system call is prevented by the Endpoint Protection (EPP) component of an EPP/EDR combination. The following diagram provides a simplified illustration of how user-mode API hooking works with EDR.
-![Prinicipal_usermode_hooking](https://github.com/VirtualAlllocEx/DEFCON-31-Workshop-Syscalls/assets/50073731/84f0ca7c-5c8c-48b9-a215-36d20fc7e2a6)
+
+![02](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/7c69fc4f-3f8d-4110-9deb-5cc6d66182a0)
+
 
 Important note! Because ntdll.dll is more or less a common denominator in user space before the transition to kernel mode, many EDRs set their user mode hooks in ntdll.dll. But depending on the EDR, they also set their hooks in other important DLLs in user space. Based on my research by analysing different EDRs, here are some examples where they set their user mode hooks in different DLLs in user space. 
 
