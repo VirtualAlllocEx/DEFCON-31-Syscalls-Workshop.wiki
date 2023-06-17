@@ -11,7 +11,7 @@ What are some key facts about the syscall stub from native functions?
 
 In the following screenshot we can see that the ``syscall ID 18`` is related to the native API (NTAPI) ``NtAllocateVirtualMemory``, but as already mentioned, the System Service Number (SSN) can change. Additional information, these alterations occur not solely because Microsoft intermittently adds or removes system services, but also due to the frequent randomization and reshuffling of the table, a strategy aimed at thwarting attacks that rely on hardcoded system call numbers (Windows Internals 7th, Part 2). 
 
-![syscall_stub](https://github.com/VirtualAlllocEx/DEFCON-31-Workshop-Syscalls/assets/50073731/982234b9-2b33-4b6f-aa34-9689067175d0)
+![syscallstub](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/150951a9-1ab7-40bd-ba00-9cc5d9b36b2b)
 
 ## Why do we need system calls at all?
 Because a modern operating system like Windows 10 is divided into user mode and kernel mode, syscalls are necessary or responsible for initialising the transition from user mode to kernel mode. For example, system calls in Windows are needed to
@@ -21,17 +21,17 @@ Because a modern operating system like Windows 10 is divided into user mode and 
 
 As a practical example, in the context of writing a file to disk, if a usermode process such as notepad.exe wants to save content to disk in the form of a file, the process needs temporary 'access' to kernel mode. Why is this necessary? Because the components that need to be accessed or that need to perform the task in kernel mode, such as the file system and the appropriate device drivers, are located in the Windows kernel. The following figure shows the principle and interaction between ``notepad.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscalls`` to write a file to disk.
 
-![Prinicipal_syscalls_transition_notepad](https://github.com/VirtualAlllocEx/DEFCON-31-Workshop-Syscalls/assets/50073731/78da40aa-1ac5-4b59-b1ab-951ea9bbd481)
+![transition user mode kernel mode ntdll](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/3fed308e-5dce-43d5-b1f4-0392ee65f620)
 
 In order for the save operation to be performed in the context of the user mode process notepad.exe, in the first step it accesses ``kernel32.dll`` and calls the Windows or Win32 API WriteFile. In the second step, ``kernel32.dll`` accesses ``kernelbase.dll`` in the context of the same Windows API. In the third step, the Windows API or Win32 API ``WriteFile`` calls the Native API ``NtCreateFile`` via ``ntdll.dll``. The Native API contains all the necessary technical instructions in from of the syscall stub (syscall ID (SSN), syscall, etc.) and enables the temporary transition (CPU switch) from user mode (ring 3) to kernel mode (ring 0) after execution. We also could say, that the Windows or Win32 APIs are used as wrapper functions to access the native APIs in ntdll.dll.
 
-![SSN_dispatching](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8ec55b96-07d2-4a12-9e5e-61415cc02b5d)
+![system service dispatching](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/be3443c6-a232-41cd-9d3b-ca486b21976a)
 
 It then calls the System Service Dispatcher aka KiSystemCall/KiSystemCall64 in the Windows kernel, which is responsible for querying the System Service Descriptor Table (SSDT) for the appropriate function code based on the executed system call ID (index number in the eax register). Once the system service dispatcher and the SSDT have worked together to identify the function code for the system call in question, the task is executed in the Windows kernel. 
 
 It is important to note that ntdll.dll is not the only module in Windows user mode that is used to call native functions, furthermore to execute the appropriate system call. To interact with the Windows GUI Windows APIs (wrapper functions) in e.g. ``user32.dll`` or ``gdi32.dll`` are used to access or execute the correlated native functions in ``win32u.dll``. Why is this important, because later we will see that EDRs set their hooks not only in ntdll.dll, but depending on the EDR they set (different) hooks in different modules (DLLs) in user mode. 
 
-![Prinicipal_syscalls_transition_notepad_win32dll](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/36d74bc2-604b-4908-bf53-b1964b33ede6)
+![transition user mode kernel mode win32u](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e2e4f260-2a7c-4a33-a430-6f6bd0deee81)
 
 If we use x64dbg to look at the native functions imported from ``ntdll.dll`` or ``win32u.dll``, we will see that ``Nt*`` and ``Zw*`` functions are found in ``ntdll.dll`` and ``NtUser*`` and ``NtGdi*`` functions are found in ``win32u.dll``. Just to check, by comparing the syscall stub of the native functions from ``ntdll.dll`` and ``win32u.dll``, we can see that, as expected, the syscall stub is exactly the same, only the SSN differs from function to function. 
 
