@@ -4,9 +4,9 @@ Related to the Win32 dropper, in this exercise we will make the third modificati
 The main difference between the direct syscall dropper and the indirect syscall dropper is that **only part of the syscall stub** from a native function is **implemented directly** into the indirect syscall dropper itself. This means that we implement and execute ``mov r10, rcx``, ``mov eax, SSN`` and ``jmp qword ptr`` in the direct syscall dropper, but unlike the direct syscall dropper, we do not execute the syscall and return from the indirect syscall dropper's memory. Instead, we use ``jmp qword ptr`` to jump to the syscall address of the native function in ntdll.dll and **execute the syscall and return** from the **memory location of ntdll.dll**. Why this has an advantage over the direct syscall dropper is discussed in the next chapter, where we compare the direct syscall and indirect syscall techniques in the context of EDR evasion.
 That means, our goal is  and implement the required syscalls or syscall stubs from each of the four native functions directly into the assembly (dropper). 
 <details>
-     <p align="center">
-<img width="900" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/3343820f-1dbe-4519-b63e-9647df5d1e52.png">
-</p>
+
+     ![01](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a501db33-f6d4-429f-947f-4ceefeb91393)
+
 </details>
 
 ## Exercise 5 Tasks: 
@@ -93,9 +93,7 @@ If it was not possible for you to complete this code section, don`t worry it wil
 In the next step, we want to get the effective memory address from the ``syscall`` instruction in the ``syscall stub`` of the native function by adding the necessary offset to the start address of the native function that we retrieved in the previous step. To get the memory address from the syscall instruction, we need to add ``12-bytes``. Why 12-bytes? Because this is the offset calculated from the start address of the native function.
 
 <details>
-    <p align="center">
-<img width="900" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ba7fa1f5-be69-46d7-b564-6546089c0ad0.png"> 
-    </p>
+    ![02](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6916f4df-c74b-4eb6-b9a1-4ddd601a0882)
 </details>  
 
 #### Task
