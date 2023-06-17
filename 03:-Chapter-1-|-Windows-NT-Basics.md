@@ -13,7 +13,7 @@ One of the major changes to the Windows NT architecture was to split the operati
 <img width="400" alt="image" src="https://raw.githubusercontent.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/main/assets/50073731/ccf34725-1268-4acd-877b-e4867a83f4e4.png">
 </p>
 <p align="center">
-<img width="550" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Workshop-Syscalls/assets/50073731/2c9c1d23-1917-487f-9b6e-4194c430dbf3.png">
+<img width="550" alt="image" src="https://raw.githubusercontent.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/main/assets/50073731/2c9c1d23-1917-487f-9b6e-4194c430dbf3.png">
 </p>
 
 1. **Stability**: By separating user mode from kernel mode, any bugs, crashes, or malfunctions that occur in user mode programs will not directly affect the kernel or other system components. In other words, a crashing user-mode application won't bring down the entire system because the kernel remains isolated and protected.
