@@ -25,7 +25,7 @@ In the first step we will use WinDbg and want to debug the syscall ID's for ``Nt
 To start with debbuging, open WinDbg and open the process notepad.exe. 
 
 <p align="center">
-     <img width="800" alt="debug_NtAllocateVirtualMemory" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9df04445-d8cb-44a1-97e3-ac81ebe03447">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/9df04445-d8cb-44a1-97e3-ac81ebe03447.png" width="800">
 </p>
 
 Then you can start with extracting information from ntdll.dll by using the following commands.  
@@ -40,19 +40,20 @@ u 00007ff8`c318d350
 ```
 
 <p align="center">
-     <img width="800" alt="debug_NtAllocateVirtualMemory" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/211d7e9d-bfc0-46b1-b34f-c94f1f245992">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/211d7e9d-bfc0-46b1-b34f-c94f1f245992.png" width="800">
 </p>
+
 
 </details>
     
 <details>
     <summary>Solution</summary>  
-     <p align="center">
-     <img width="800" alt="debug_NtAllocateVirtualMemory" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/db453543-9c25-44d1-bbb8-ec63bb5bf7f8">
-     <img width="800" alt="debug_NtWriteVirtualMemory" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c4040925-a8de-4347-b93d-fff22d1c4d88">
-<img width="800" alt="debug_NtCreateThreadEx" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8da839bc-656a-4d71-943e-308521e59c77">
-<img width="800" alt="debug_NtWaitForSingleObject" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e590c6af-9d3f-413d-acea-b074704ea09c">
-     </p>
+<p align="center">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/db453543-9c25-44d1-bbb8-ec63bb5bf7f8.png" width="800">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c4040925-a8de-4347-b93d-fff22d1c4d88.png" width="800">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8da839bc-656a-4d71-943e-308521e59c77.png" width="800">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e590c6af-9d3f-413d-acea-b074704ea09c.png" width="800">
+</p>
 </details>
 
 
