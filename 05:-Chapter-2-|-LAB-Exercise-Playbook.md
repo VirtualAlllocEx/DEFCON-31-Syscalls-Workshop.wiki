@@ -48,6 +48,7 @@ u 00007ff8`c318d350
     
 <details>
     <summary>Solution</summary>  
+
 <p align="center">
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/db453543-9c25-44d1-bbb8-ec63bb5bf7f8.png" width="800">
 </p>
@@ -68,6 +69,7 @@ u 00007ff8`c318d350
 In the secon step we use procmon to analyse the privilege mode switching. Therfore we open notepad.exe, write the file to disk by saving the file and then use Procmon to search for the WriteFile operation in context of notepad.exe
 <details>
 <summary>Solution</summary>  
+
 We can use two filters in procmon to make it easier
      
 - process is notepad.exe
