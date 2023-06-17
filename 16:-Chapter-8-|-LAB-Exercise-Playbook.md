@@ -36,17 +36,17 @@ As a first step, we want to compare the call stack of a standard application lik
 
 <details>
 <p align="center">
-<img width="353" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ef4ab142-7548-4c52-a5a5-5ffbc10b04f9">
+<img width="450" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ef4ab142-7548-4c52-a5a5-5ffbc10b04f9">
 </p>
   
 You can double-click cmd.exe or right-click and select Properties.
 <p align="center"> 
-<img width="440" alt="03" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4ef059c0-71c0-437e-b9ec-6845d7213d58">
+<img width="500" alt="03" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4ef059c0-71c0-437e-b9ec-6845d7213d58">
 </p>
   
 Then we select a thread, again we can double click or right click and select Inspect.
 <p align="center">
-<img width="339" alt="04" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/bd4280cb-9517-41cc-8583-6577da4e18e0">
+<img width="500" alt="04" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/bd4280cb-9517-41cc-8583-6577da4e18e0">
 </p>
 Next we can see the stack frames of the thread. At the top of the stack we can see the last element, and at the bottom the first element. When we say that the stack "grows down", it's important to understand that we're talking about the direction in memory addresses, not a physical direction. On most systems, including Windows, the stack grows from higher to lower memory addresses. This is often described as "down" because if you think of memory addresses laid out from lowest to highest (as in a memory map), then the stack grows from the bottom of this diagram to the top.To be clear, the stack in Windows grows from higher to lower memory addresses. This can be described as the stack growing "down" in memory. However, the "top" of the stack is the current end where operations are taking place, which is at a lower memory address than the "bottom" of the stack.
 
