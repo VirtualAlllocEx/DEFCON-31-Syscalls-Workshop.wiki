@@ -24,7 +24,7 @@ In the first step we will use WinDbg and want to debug the syscall ID's for ``Nt
 
 To start with debbuging, open WinDbg and open the process notepad.exe. 
 
-![001](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/430cdb37-a9aa-4ad9-8db4-f4ef0ae7906c)
+![00](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f83b1466-12f2-4209-ab3f-c7fc8bcb1094)
 
 Then you can start with extracting information from ntdll.dll by using the following commands.  
 
@@ -44,19 +44,11 @@ u 00007ff8`c318d350
     
 <details>
     <summary>Solution</summary>  
+<img width="560" alt="01" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a9418df2-123a-4725-9782-bf2cff226ce0">
+<img width="563" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2576b339-b62e-4812-b0d1-8f9197d355b3">
+<img width="559" alt="03" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1a8ac64d-bfe7-401f-a40e-5f5b5416bba6">
+<img width="560" alt="04" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e2319f82-19b3-4ef1-a40d-5e8c5107ad70">
 
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/db453543-9c25-44d1-bbb8-ec63bb5bf7f8.png" width="800">
-</p>
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c4040925-a8de-4347-b93d-fff22d1c4d88.png" width="800">
-</p>
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8da839bc-656a-4d71-943e-308521e59c77.png" width="800">
-</p>
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e590c6af-9d3f-413d-acea-b074704ea09c.png" width="800">
-</p>
 </details>
 
 
@@ -71,15 +63,11 @@ We can use two filters in procmon to make it easier
 - process is notepad.exe
 - operation is WriteFile
  
-<p align="center">
-     <img width="900" alt="debug_NtAllocateVirtualMemory" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/20a4d040-13f0-41c9-a0ab-4b6065717061"> 
-</p>
+![05](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4fe25366-b4a4-4619-b0b7-48c4c2eb94a5)
       
 In the following diagram we can clearly see the transition from user mode to kernel mode in the context of saving the file to disk using notepad.exe. First the **Win32 API** ``WriteFile`` is called, then the **native function** ``NtWriteFile`` is called, which includes the syscall stub consisting of syscall ID, syscall etc, and finally the ``syscall`` command itself is executed. The kernel, in turn, needs to interact with the appropriate device driver to actually perform the disk write. This is where IofCallDriver comes in. 
 
-<p align="center">
-<img width="1100" alt="debug_NtAllocateVirtualMemory" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/3ca550ed-8b7f-43c0-8c3b-4d3b3dec2bd2"> 
-</p>
+![06](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/720a3e0a-0850-4c59-9bf5-d7ab9cbe92e5)
 </details>
 
     
