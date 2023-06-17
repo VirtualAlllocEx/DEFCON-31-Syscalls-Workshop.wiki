@@ -44,10 +44,18 @@ u 00007ff8`c318d350
     
 <details>
     <summary>Solution</summary>  
-<img width="560" alt="01" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a9418df2-123a-4725-9782-bf2cff226ce0">
-<img width="563" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2576b339-b62e-4812-b0d1-8f9197d355b3">
-<img width="559" alt="03" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1a8ac64d-bfe7-401f-a40e-5f5b5416bba6">
-<img width="560" alt="04" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e2319f82-19b3-4ef1-a40d-5e8c5107ad70">
+<p align="center">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a9418df2-123a-4725-9782-bf2cff226ce0" width="800">
+</p>
+<p align="center">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2576b339-b62e-4812-b0d1-8f9197d355b3" width="800">
+</p>
+<p align="center">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1a8ac64d-bfe7-401f-a40e-5f5b5416bba6" width="800">
+</p>
+<p align="center">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e2319f82-19b3-4ef1-a40d-5e8c5107ad70" width="800">
+</p>
 
 </details>
 
