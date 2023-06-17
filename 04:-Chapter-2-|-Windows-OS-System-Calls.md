@@ -37,6 +37,8 @@ If we use x64dbg to look at the native functions imported from ``ntdll.dll`` or 
 
 <p align="center">
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ba48a2d7-4073-400a-bcdc-76932e23c931.png" width="1000">
+</p>
+<p align="center">
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2a39fc31-63ef-45d9-8891-2ca8b1dc5c24.png" width="1000">
 </p>
 
