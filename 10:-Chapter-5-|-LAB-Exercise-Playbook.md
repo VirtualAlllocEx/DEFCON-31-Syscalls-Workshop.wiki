@@ -216,7 +216,8 @@ dumpbin /imports medium_level.exe
 Compared to the Win32 dropper, you can see that the native dropper **no longer imports** the Windows APIs ``VirtualAlloc``, ``WriteProcessMemory``, ``CreateThread``, and ``WaitForSingleObject`` from ``kernel32.dll``. This was expected and is correct.
      
 <p align="center">
-<img width="729" alt="06" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1faed112-5c1f-4edf-a4d3-2ba5a7d2c43e"></p>
+<img width="729" alt="06" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1faed112-5c1f-4edf-a4d3-2ba5a7d2c43e">
+</p>
 </details>    
 
      
@@ -227,12 +228,12 @@ The first step is to run your native dropper, check that the .exe is running and
 Then we open x64dbg and attach to the running process, note that if you open the native dropper directly in x64dbg you need to run the assembly first.
           
 <details>
-
+<p align="center">
 ![07](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4e817f9e-c9e8-4f08-a0ff-fe3c4a315bf0)
-
+</p>
+<p align="center">
 ![08](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d54ea8e3-f468-44a6-8992-cd28a8680a9b)
-
-        
+</p>      
 </details>    
 
 #### Task
