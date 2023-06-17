@@ -35,12 +35,9 @@ It is important to note that ntdll.dll is not the only module in Windows user mo
 
 If we use x64dbg to look at the native functions imported from ``ntdll.dll`` or ``win32u.dll``, we will see that ``Nt*`` and ``Zw*`` functions are found in ``ntdll.dll`` and ``NtUser*`` and ``NtGdi*`` functions are found in ``win32u.dll``. Just to check, by comparing the syscall stub of the native functions from ``ntdll.dll`` and ``win32u.dll``, we can see that, as expected, the syscall stub is exactly the same, only the SSN differs from function to function. 
 
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ba48a2d7-4073-400a-bcdc-76932e23c931.png" width="1000">
-</p>
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2a39fc31-63ef-45d9-8891-2ca8b1dc5c24.png" width="1000">
-</p>
+![x64dbg ntdll](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8ddea963-64d6-4d51-8ce9-8f6f98fc45de)
+
+![x64dbg win32u](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d0ff8e2b-5933-4617-8189-3da5234d2e55)
 
 In Summary and simple terms, **system calls are needed** in Windows to perform the (temporary) **transition** (CPU switch) **from user mode to kernel mode**, or to execute tasks initiated in user mode that require temporary access to kernel mode - such as saving files - as a task in kernel mode.
 
