@@ -11,7 +11,7 @@ One of the major changes to the Windows NT architecture was to split the operati
 
 <p align="center">
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/10560562-1cb7-4bb7-97dd-bf56290edbd5.png" width="400">
-  <img src="https://raw.githubusercontent.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/main/assets/50073731/2c9c1d23-1917-487f-9b6e-4194c430dbf3.png" width="550">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2c9c1d23-1917-487f-9b6e-4194c430dbf3.png" width="550">
 
 </p>
 
