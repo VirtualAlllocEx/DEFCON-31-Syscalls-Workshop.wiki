@@ -346,9 +346,9 @@ Then we open x64dbg and attach to the running process, note that if you open the
 <p align="center">
 <img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/094de883-8ef6-47f2-8119-b27ae0c1e07e">
 </p>
-
-![16](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f0ac6ada-4855-4172-b527-19988c07c41d)
-
+<p align="center">
+<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f0ac6ada-4855-4172-b527-19988c07c41d">
+</p>
 </details>
      
 #### Task    
