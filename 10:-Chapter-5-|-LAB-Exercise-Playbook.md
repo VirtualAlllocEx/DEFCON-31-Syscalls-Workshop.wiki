@@ -229,10 +229,10 @@ Then we open x64dbg and attach to the running process, note that if you open the
           
 <details>
 <p align="center">
-![07](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4e817f9e-c9e8-4f08-a0ff-fe3c4a315bf0)
+<img width="729" alt="06" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4e817f9e-c9e8-4f08-a0ff-fe3c4a315bf0">
 </p>
 <p align="center">
-![08](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d54ea8e3-f468-44a6-8992-cd28a8680a9b)
+<img width="729" alt="06" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d54ea8e3-f468-44a6-8992-cd28a8680a9b">
 </p>      
 </details>    
 
