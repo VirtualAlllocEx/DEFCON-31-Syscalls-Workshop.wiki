@@ -152,6 +152,7 @@ extern "C" {         // This is to ensure that the names of the functions are no
 </details>
     
 <details>
+
 <summary>Solution</summary>   
     <p align="center">
 <img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c2db48fc-e58b-4b28-8c7c-a9d937bb1acc"> 
@@ -159,9 +160,9 @@ extern "C" {         // This is to ensure that the names of the functions are no
     <p align="center">   
     <img width="800" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ed427600-a379-405c-93bf-44d4767bce67">
     </p>
-    <p align="center">
-    <img width="800" alt="image" src="hhttps://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/970270ec-71bc-4f64-9943-8d31f6c0eb03">
-    </p>
+
+![04](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/afcf7a88-eccd-4924-aa16-bf0674c9bca7)
+
 </details>     
     
 
