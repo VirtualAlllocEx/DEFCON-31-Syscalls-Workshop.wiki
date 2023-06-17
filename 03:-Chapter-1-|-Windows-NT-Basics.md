@@ -10,7 +10,7 @@ Windows NT, released in 1993 with Windows NT 3.1 brought a paradigm shift with i
 One of the major changes to the Windows NT architecture was to split the operating system into a user mode (ring 3) and kernel mode (ring 0). The decision to split Windows into user mode and kernel mode was primarily driven by the need to increase system stability, reliability and security.
 
 <p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/10560562-1cb7-4bb7-97dd-bf56290edbd5.png" width="400">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/869bd5dc-33df-48df-9791-d3b28fe92d28" width="300">
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2c9c1d23-1917-487f-9b6e-4194c430dbf3.png" width="550">
 </p>
 
