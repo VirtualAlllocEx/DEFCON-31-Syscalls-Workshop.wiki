@@ -179,6 +179,8 @@ typedef struct _LDR_DATA_TABLE_ENTRY {
 ``` 
 </details>
 
-Finally the DllBase address is then calculated by adding an offset ```0x30``` calculated from  `ntdll.dll` ```LDR_DATA_TABLE_ENTRY```.
+
+### Export Address Table (EAT) parsing 
+Finally the `DllBase` address from ntdll.dll can be calculated by adding an offset of ```0x30``` calculated from the  `ntdll.dll` ```LDR_DATA_TABLE_ENTRY```. In case of Hell's Gate the following line of code is used to access or the get the base address from ntdll.dll    
 
 
