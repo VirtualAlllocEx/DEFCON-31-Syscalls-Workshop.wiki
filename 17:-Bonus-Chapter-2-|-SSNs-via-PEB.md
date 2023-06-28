@@ -67,9 +67,8 @@ With the next line of code Hell's Gate gets a pointer to the ```LDR_DATA_TABLE_E
 ```C
 PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10);
 ``` 
-</details> 
 
-A bit more in detail explained.
+A bit more detailed.
 1. `pCurrentPeb->LoaderData`: This is accessing the LoaderData member of the Process Environment Block (PEB) structure. The LoaderData member points to a PEB_LDR_DATA structure that contains information about the modules (DLLs) that have been loaded into the process.
 
 2. `pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink`: The InMemoryOrderModuleList member is a doubly linked list that holds LDR_DATA_TABLE_ENTRY structures for each module, sorted in the order they were loaded into memory. The Flink (forward link) member is a pointer to the next entry in the linked list. In this case, it's pointing to the entry for the main executable module of the process.
@@ -83,3 +82,6 @@ A bit more in detail explained.
 6. `PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)`: Finally, we are storing this pointer in the pLdrDataEntry variable. After this line of code, pLdrDataEntry points to the LDR_DATA_TABLE_ENTRY structure for ntdll.dll.
 
 Again, in a nutshell, this line of code essentially gets the LDR_DATA_TABLE_ENTRY for the ntdll.dll module.
+</details> 
+
+
