@@ -395,4 +395,5 @@ We also want to check in which module the syscall stub or the assembler instruct
 - User mode hooks in ntdll.dll and EDR can be bypassed 
 
 ## Limitations
+- System Service Numbers (SSNs) are hard-coded into the POC.
 - Direct syscalls can be detected when an EDR uses ETW to check the return address of a function.
