@@ -8,7 +8,8 @@ So instead of getting the SSNs dynamically via ``GetModuleHandle`` and ``GetProc
 A few years later, in the context of indirect syscalls, mrd0x released a combination of Hell's Gate and indirect syscalls called [HellHall](https://github.com/Maldev-Academy/HellHall).
 
 ### Prerequisite
-- For this chapter we will use the POC from mrd0x [HellHall](https://github.com/Maldev-Academy/HellHall).
+- For direct syscalls we can use the [Hell's Gate](https://github.com/am0nsec/HellsGate) POC
+- For indirect syscalls we can use the [HellHall](https://github.com/Maldev-Academy/HellHall)
 
 ## Exercise Tasks: 
 | Task Nr.   | Task Description |
