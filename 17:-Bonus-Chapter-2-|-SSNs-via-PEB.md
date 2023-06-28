@@ -24,4 +24,4 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 
 ## Visual Studio
 
-Chapter is until now not finished!
+In this LAB, you don't need to complete the POCs because they're already done. More importantly in this case, we want to understand the main difference between our direct and indirect syscall droppers and Hell's Gate and Hell's Hale. Therefore we take a short look at the Hell's Gate POC and how it does dynamically retrieve the SSNs.  
