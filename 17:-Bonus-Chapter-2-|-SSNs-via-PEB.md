@@ -28,7 +28,7 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 ### PEB Walk 
 In this case, we don't want to make any changes to Hell's Gate because it's already done. More importantly in this case, we want to understand how it dynamically retrieves SSNs via PEB walking/EAT parsing. So let us take a look at the Hell's Gate POC and how the code works to dynamically retrieve SSNs via PEB walking/EAT parsing. First, Hell's Gate needs to get the base address from ntdll.dll by performing the following steps. 
 
-First, it gets the address from the Thread Environment Block (TEB) of the current thread. 
+First, it gets the [Thread Environment Block (TEB)](https://learn.microsoft.com/en-us/windows/win32/api/winternl/ns-winternl-teb) of the current thread. 
 
 <details>
 <summary>Code</summary>
@@ -37,6 +37,27 @@ First, it gets the address from the Thread Environment Block (TEB) of the curren
 PTEB pCurrentTeb = RtlGetThreadEnvironmentBlock();     
 ```
 </details>
+
+<details>
+<summary>MSDN Syntax</summary>
+    
+```C
+typedef struct _TEB {
+  PVOID Reserved1[12];
+  PPEB  ProcessEnvironmentBlock;
+  PVOID Reserved2[399];
+  BYTE  Reserved3[1952];
+  PVOID TlsSlots[64];
+  BYTE  Reserved4[8];
+  PVOID Reserved5[26];
+  PVOID ReservedForOle;
+  PVOID Reserved6[4];
+  PVOID TlsExpansionSlots;
+} TEB, *PTEB;     
+```
+</details>
+
+
 
 Based on the step before, retrieve the memory address from the Process Environment Block (PEB) for the process of the current thread from the TEB.
 
