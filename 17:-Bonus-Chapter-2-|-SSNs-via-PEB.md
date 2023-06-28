@@ -108,7 +108,7 @@ if (!pCurrentPeb || !pCurrentTeb || pCurrentPeb->OSMajorVersion != 0xA)
 </details>
 
 
-With the next line of code Hell's Gate gets a pointer `PLDR_DATA_TABLE_ENTRY` to the ```LDR_DATA_TABLE_ENTRY``` structure and holds the address to the second entry within ```LDR_DATA_TABLE_ENTRY``` for ```ntdll.dll``` in the variable `pLdrDataEntry`.  The DllBase is at offset ```0x30``` calculated from ```LDR_DATA_TABLE_ENTRY```.
+With the next line of code Hell's Gate gets a pointer `PLDR_DATA_TABLE_ENTRY` to the ```LDR_DATA_TABLE_ENTRY``` structure and holds the address to the second entry ```ntdll.dll``` within ```LDR_DATA_TABLE_ENTRY``` in the variable `pLdrDataEntry`.
  
 <details>
 <summary>Code</summary>
@@ -132,5 +132,7 @@ A bit more detailed.
 
 Again, in a nutshell, this line of code essentially gets the `LDR_DATA_TABLE_ENTRY` for the `ntdll.dll` module.
 </details> 
+
+Finally the DllBase address is then calculated by adding an offset ```0x30``` calculated from  `ntdll.dll` ```LDR_DATA_TABLE_ENTRY```.
 
 
