@@ -19,9 +19,10 @@ In short, Hell's Gate and Hell's Hall go through the Process Environment Block (
 |  1         | Download the Hell's Gate POC, get it up and running  |
 |  2         | Download the Hell's Hale POC, get it up and running  |
 
-### Analyse Hell's Gate and Hell's Hall
+## Analyse Hell's Gate and Hell's Hall
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 | 3          | Use **x64dbg** to debug or analyse the Hell's Gate and the Hell's Hale POC. <ul><li>What differences do you see between your direct- and indirect syscall dropper?</li></ul>                |
 
 ## Limitations
+Retrieving SSNs dynamically by combining walking the PEB and EAT parsing helps in the case of the EDR using user mode hooks on `GetModuleHandleA` and `GetProcAddress`, but in the case of the EDR hooks also e.g. `NtAllocateVirtualMemory`, `NtWriteVirtualMemory` etc. it runs into a limitation and the SSNs can't be retrieved any longer using this method. To solve this problem, in the next chapter we will take a look at Halos Gate, which is an evolution of Hell's Gate.
