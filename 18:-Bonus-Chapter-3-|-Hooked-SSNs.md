@@ -9,8 +9,11 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 - In context of direct syscalls [TartarusGate](https://github.com/trickster0/TartarusGate) by trickster0
 - In context of indirect syscalls [RecycledGate](https://github.com/thefLink/RecycledGate) by thefLink from @codewhitesec
 
+If you want to learn more about this, I suggest you take a look at the [RED TEAM Operator: Windows Evasion course](https://institute.sektor7.net/rto-win-evasion) from Sektor 7, where the approach to Halo's Gate is discussed in detail.
+
 ### Prerequisite
-- To stay by using indirect syscalls we will use the [RecycledGate](https://github.com/thefLink/RecycledGate).
+- For direct syscalls we can use the [TartarusGate](https://github.com/trickster0/TartarusGate)
+- For indirect syscalls we can use the [RecycledGate](https://github.com/thefLink/RecycledGate)
 
 ## Exercise Tasks: 
 | Task Nr.   | Task Description |
@@ -22,6 +25,4 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 ### Analyse POCs
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 2          | Use **x64dbg** to debug or analyse the RecycledGate POC. <ul><li>What differences do you see between your dropper from Bonus Chapter 1, Bonus Chapter 3 and RecycledGate?</li></ul>                |
-
-## Visual Studio
+| 3          | Use **x64dbg** to debug or analyse the RecycledGate POC. <ul><li>What differences do you see between your dropper from Bonus Chapter 1, Bonus Chapter 3 and RecycledGate?</li></ul>                |
