@@ -14,17 +14,28 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 ## Exercise Tasks: 
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-|  1         | Download the Hell's Gate POC and get it up and running  |
-|  2         | Download the Hell's Hale POC and get it up and running  |
+|  1         | Use WinDbg to walk the PEB and get the base address from ntdll.dll  |
+|  2         | Download the Hell's Gate POC and get it up and running  |
+|  3         | Download the Hell's Hale POC and get it up and running  |
 
 ### Analyse the Dropper
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 3          | Use **x64dbg** to debug or analyse the Hell's Gate and the Hell's Hale POC. <ul><li>What differences do you see between your direct- and indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``?</li></ul>                |
+| 4          | Use **x64dbg** to debug or analyse the Hell's Gate and the Hell's Hale POC. <ul><li>What differences do you see between your direct- and indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``?</li></ul>                |
 
-## Visual Studio
+## Hell's Gate 
+In this case, we don't want to make any changes to Hell's Gate because it's already done. More importantly in this case, we want to understand how it dynamically retrieves SSNs via PEB walking/EAT parsing. So let us take a look at the Hell's Gate POC. First, Hell's Gate needs to get the base address from ntdll.dll by performing the following steps. First it gets the address from the Thread Environment Block (TEB) of the current thread. 
 
-In this LAB you don't need to complete the POCs because they're already done. More importantly in this case, we want to understand the main difference between our direct and indirect syscall droppers and Hell's Gate and Hell's Hale. Therefore, we will take a quick look at the Hell's Gate POC and how it dynamically retrieves SSNs. In the first step, Hell's Gate wants to get the base address from ntdll.dll through the Process Environment Block (PEB). Therfore, it has to go trough different data structures like the Thread Environment Block (TEB) and the PEB. In a nutshell, the following steps are necessary to get the base address of ntdll.dll.
+<details>
+<summary>Code</summary>
+    
+```C
+PTEB pCurrentTeb = RtlGetThreadEnvironmentBlock();     
+```
+
+ 
+
+In this case you don't need to complete the POCs because they're already done. More importantly in this case, we want to understand the main difference between our direct and indirect syscall droppers and Hell's Gate and Hell's Hale. Therefore, we will take a quick look at the Hell's Gate POC and how it dynamically retrieves SSNs. In the first step, Hell's Gate wants to get the base address from ntdll.dll through the Process Environment Block (PEB). Therfore, it has to go trough different data structures like the Thread Environment Block (TEB) and the PEB. In a nutshell, the following steps are necessary to get the base address of ntdll.dll.
 
 - Get the address from the current Thread Environment Block (TEB) 
 - Based on TEB address get the address from the the current Process Environment Block (PEB) 
