@@ -24,4 +24,9 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 
 ## Visual Studio
 
-In this LAB, you don't need to complete the POCs because they're already done. More importantly in this case, we want to understand the main difference between our direct and indirect syscall droppers and Hell's Gate and Hell's Hale. Therefore we take a short look at the Hell's Gate POC and how it does dynamically retrieve the SSNs.  
+In this LAB you don't need to complete the POCs because they're already done. More importantly in this case, we want to understand the main difference between our direct and indirect syscall droppers and Hell's Gate and Hell's Hale. Therefore, we will take a quick look at the Hell's Gate POC and how it dynamically retrieves SSNs. In the first step, Hell's Gate wants to get the base address from ntdll.dll through the Process Environment Block (PEB). Therfore, it has to go trough different data structures like the Thread Environment Block (TEB) and the PEB. In a nutshell, the following steps are necessary to get the base address of ntdll.dll.
+
+- Get the address from the current Thread Environment Block (TEB) 
+- Based on TEB address get the address from the the current Process Environment Block (PEB) 
+- Access the PEB_LDR_DATA structure within PEB
+- Access the List Entry InMemoryOrderModuleList within the PEB_LDR_DATA structure
