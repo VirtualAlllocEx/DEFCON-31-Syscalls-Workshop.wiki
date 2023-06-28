@@ -14,12 +14,13 @@ In short, Hell's Gate and Hell's Hall go through the Process Environment Block (
 - For indirect syscalls we use the [Hell`s Hall](https://github.com/Maldev-Academy/HellHall) POC
 
 ## Exercise Tasks: 
+### Build POCs
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 |  1         | Download the Hell's Gate POC, get it up and running  |
 |  2         | Download the Hell's Hale POC, get it up and running  |
 
-## Analyse Hell's Gate and Hell's Hall
+### Analyse Hell's Gate and Hell's Hall
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 | 3          | Use **x64dbg** to debug or analyse the Hell's Gate and the Hell's Hale POC. <ul><li>What differences do you see between your direct- and indirect syscall dropper?</li></ul>                |
