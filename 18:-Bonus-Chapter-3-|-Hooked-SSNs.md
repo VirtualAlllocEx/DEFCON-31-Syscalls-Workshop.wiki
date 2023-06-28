@@ -9,7 +9,7 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 - In context of direct syscalls [TartarusGate](https://github.com/trickster0/TartarusGate) by trickster0
 - In context of indirect syscalls [RecycledGate](https://github.com/thefLink/RecycledGate) by thefLink from @codewhitesec
 
-If you want to learn more about this, I suggest you take a look at the [RED TEAM Operator: Windows Evasion course](https://institute.sektor7.net/rto-win-evasion) from Sektor 7, where the approach to Halo's Gate is discussed in detail.
+If you want to learn more about this, you can take a look at the [short description](https://blog.sektor7.net/#!res/2021/halosgate.md) from Halo's Gate. Additionally, I suggest you take a look at the [RED TEAM Operator: Windows Evasion course](https://institute.sektor7.net/rto-win-evasion) from Sektor 7, where the approach to Halo's Gate is discussed in detail.
 
 ### Prerequisite
 - For direct syscalls we can use the [TartarusGate](https://github.com/trickster0/TartarusGate)
