@@ -69,19 +69,19 @@ PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb
 ``` 
 
 A bit more detailed.
-1. `pCurrentPeb->LoaderData`: This is accessing the LoaderData member of the Process Environment Block (PEB) structure. The LoaderData member points to a PEB_LDR_DATA structure that contains information about the modules (DLLs) that have been loaded into the process.
+1. `pCurrentPeb->LoaderData`: This is accessing the `LoaderData` member of the Process Environment Block (PEB) structure. The `LoaderData` member points to a `PEB_LDR_DATA` structure that contains information about the modules (DLLs) that have been loaded into the process.
 
-2. `pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink`: The InMemoryOrderModuleList member is a doubly linked list that holds LDR_DATA_TABLE_ENTRY structures for each module, sorted in the order they were loaded into memory. The Flink (forward link) member is a pointer to the next entry in the linked list. In this case, it's pointing to the entry for the main executable module of the process.
+2. `pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink`: The `InMemoryOrderModuleList` member is a doubly linked list that holds `LDR_DATA_TABLE_ENTRY` structures for each module, sorted in the order they were loaded into memory. The `Flink` (forward link) member is a pointer to the next entry in the linked list. In this case, it's pointing to the entry for the main executable module of the process. Additional information: A doubly linked list is a type of linked list in which each node contains a reference to both the next node and the previous node in the sequence.
 
-3. `pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink`: By following the Flink member twice, we are now pointing to the second entry in the InMemoryOrderModuleList, which typically is the ntdll.dll module.
+3. `pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink`: By following the `Flink` member **twice**, we are now pointing to the **second entry** in the `InMemoryOrderModuleList`, which typically is the `ntdll.dll` module.
 
-4. `(PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10`: This is doing pointer arithmetic to subtract 0x10 (16 in decimal) from the address of the ntdll.dll entry in the InMemoryOrderModuleList. This is because the InMemoryOrderLinks field (which Flink is part of) is not the first field in the LDR_DATA_TABLE_ENTRY structure. This step is necessary because the InMemoryOrderModuleList is part of a larger structure (LDR_DATA_TABLE_ENTRY), and Flink is not the first member of that structure. So, subtracting 0x10 brings us to the start of the LDR_DATA_TABLE_ENTRY structure for ntdll.dll.
+4. `(PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10`: This is doing pointer arithmetic to subtract `0x10` (16 in decimal) from the address of the `ntdll.dll` entry in the `InMemoryOrderModuleList`. This is because the `InMemoryOrderLinks` field (which Flink is part of) is not the first field in the `LDR_DATA_TABLE_ENTRY` structure. This step is necessary because the `InMemoryOrderModuleList` is part of a larger structure (`LDR_DATA_TABLE_ENTRY`), and `Flink` is not the first member of that structure. So, subtracting `0x10` brings us to the start of the `LDR_DATA_TABLE_ENTRY` structure for `ntdll.dll`.
 
-5. `(PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)`: Here, we're casting the resulting address to a PLDR_DATA_TABLE_ENTRY pointer. This gives us a pointer to the LDR_DATA_TABLE_ENTRY structure for ntdll.dll.
+5. `(PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)`: Here, we're casting the resulting address to a `PLDR_DATA_TABLE_ENTRY` pointer. This gives us a pointer to the `LDR_DATA_TABLE_ENTRY` structure for `ntdll.dll`.
 
-6. ```PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)```: Finally, we are storing this pointer in the pLdrDataEntry variable. After this line of code, pLdrDataEntry points to the LDR_DATA_TABLE_ENTRY structure for ntdll.dll.
+6. ```PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)```: Finally, we are storing this pointer in the `pLdrDataEntry` variable. After this line of code, `pLdrDataEntry` points to the `LDR_DATA_TABLE_ENTRY` structure for `ntdll.dll`.
 
-Again, in a nutshell, this line of code essentially gets the LDR_DATA_TABLE_ENTRY for the ntdll.dll module.
+Again, in a nutshell, this line of code essentially gets the `LDR_DATA_TABLE_ENTRY` for the `ntdll.dll` module.
 </details> 
 
 
