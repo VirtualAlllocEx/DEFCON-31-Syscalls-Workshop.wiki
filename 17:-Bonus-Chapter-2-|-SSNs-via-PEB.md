@@ -9,7 +9,7 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 
 ### Prerequisite
 - For direct syscalls we can use the [Hell's Gate](https://github.com/am0nsec/HellsGate) POC
-- For indirect syscalls we can use the [Hell`s Hall](https://github.com/Maldev-Academy/HellHall)
+- For indirect syscalls we can use the [Hell`s Hall](https://github.com/Maldev-Academy/HellHall) POC
 
 ## Exercise Tasks: 
 | Task Nr.   | Task Description |
@@ -22,6 +22,6 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 | :---:      | ---              |
 | 3          | Use **x64dbg** to debug or analyse the Hell's Gate and the Hell's Hale POC. <ul><li>What differences do you see between your direct- and indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``?</li></ul>                |
 
-In short, Hell's Gate and Hell's Hall use a combination of walking the PEB and EAT parsing to dynamically retrieve system service numbers (SSNs) from ntdll.dll without using `GetModuleHandleA` and `GetProcAddress`. This allows us to avoid getting caught by the EDR in case of `GetModuleHandleA` and `GetProcAddress`. Despite this approach it has its limitations in case of native functions we use e.g. `NtAllocateVirtualMemory` is hooked by the EDR. If you want to read more about this, I suggest you take a look at the Hell's Gate paper and the blog post by Alice Clemment-Pommeret.
-* https://github.com/am0nsec/HellsGate/blob/master/hells-gate.pdf
-* https://alice.climent-pommeret.red/posts/direct-syscalls-hells-halos-syswhispers2/
+In short, Hell's Gate and Hell's Hall use a combination of walking the PEB and EAT parsing to dynamically retrieve system service numbers (SSNs) from ntdll.dll without using `GetModuleHandleA` and `GetProcAddress`. This allows us to avoid getting caught by the EDR in case of `GetModuleHandleA` and `GetProcAddress`. Despite this approach it has its limitations in case of native functions we use e.g. `NtAllocateVirtualMemory` is hooked by the EDR. 
+
+If you want to read more about this, I suggest you take a look at the [Hell's Gater paper](https://github.com/am0nsec/HellsGate/blob/master/hells-gate.pdf) and the [blog post](https://alice.climent-pommeret.red/posts/direct-syscalls-hells-halos-syswhispers2/) by Alice Clemment-Pommeret.
