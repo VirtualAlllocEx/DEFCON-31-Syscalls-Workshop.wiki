@@ -58,8 +58,9 @@ if (!pCurrentPeb || !pCurrentTeb || pCurrentPeb->OSMajorVersion != 0xA)
 ``` 
 </details>
 
-Access the ```PEB_LDR_DATA``` structure within the PEB, then access the List Entry ```InMemoryOrderModuleList``` within the ```PEB_LDR_DATA``` structure.
 
+With the next line of code Hell's Gate gets a pointer to the ```LDR_DATA_TABLE_ENTRY``` structure  and holds the address to the second entry within ```LDR_DATA_TABLE_ENTRY``` for ```ntdll.dll```. 
+ 
 <details>
 <summary>Code</summary>
     
