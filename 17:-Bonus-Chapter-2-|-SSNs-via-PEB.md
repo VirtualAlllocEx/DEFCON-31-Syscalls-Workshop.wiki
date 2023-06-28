@@ -32,6 +32,7 @@ In this case, we don't want to make any changes to Hell's Gate because it's alre
 ```C
 PTEB pCurrentTeb = RtlGetThreadEnvironmentBlock();     
 ```
+</details>
 
 Based on the step before, retrieve the memory address from the Process Environment Block (PEB) for the process of the current thread from the TEB.
 
@@ -41,6 +42,8 @@ Based on the step before, retrieve the memory address from the Process Environme
 ```C
 PPEB pCurrentPeb = pCurrentTeb->ProcessEnvironmentBlock;     
 ```
+</details>
+
 
 Check if the PEB and TEB were successfully retrieved and if the operating system's major version is 10 (0xA in hexadecimal).
 
@@ -51,6 +54,7 @@ Check if the PEB and TEB were successfully retrieved and if the operating system
 if (!pCurrentPeb || !pCurrentTeb || pCurrentPeb->OSMajorVersion != 0xA)
     return 0x1;
 ``` 
+</details>
 
 Access the ```PEB_LDR_DATA``` structure within the PEB, then access the List Entry ```InMemoryOrderModuleList``` within the ```PEB_LDR_DATA``` structure 
 
