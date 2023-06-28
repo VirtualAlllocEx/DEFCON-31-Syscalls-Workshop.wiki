@@ -96,7 +96,7 @@ typedef struct _PEB {
 </details>
 
 
-Check if the PEB and TEB were successfully retrieved and if the operating system's major version is 10 (0xA in hexadecimal).
+Additionally, Hell's Gate checks that the PEB and TEB have been successfully retrieved and that the major version of the operating system is 10 (0xA in hexadecimal).
 
 <details>
 <summary>Code</summary>
@@ -108,7 +108,7 @@ if (!pCurrentPeb || !pCurrentTeb || pCurrentPeb->OSMajorVersion != 0xA)
 </details>
 
 
-With the next line of code Hell's Gate gets a pointer to the ```LDR_DATA_TABLE_ENTRY``` structure  and holds the address to the second entry within ```LDR_DATA_TABLE_ENTRY``` for ```ntdll.dll```.  The DllBase is at offset ```0x30``` calculated from ```LDR_DATA_TABLE_ENTRY```.
+With the next line of code Hell's Gate gets a pointer `PLDR_DATA_TABLE_ENTRY` to the ```LDR_DATA_TABLE_ENTRY``` structure and holds the address to the second entry within ```LDR_DATA_TABLE_ENTRY``` for ```ntdll.dll``` in the variable `pLdrDataEntry`.  The DllBase is at offset ```0x30``` calculated from ```LDR_DATA_TABLE_ENTRY```.
  
 <details>
 <summary>Code</summary>
