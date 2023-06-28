@@ -157,7 +157,7 @@ typedef struct _LIST_ENTRY {
 </details>
 
 <details>
-<summary>MSDN Syntax LDR_DATA_TABLE_ENTRY</summary>
+<summary>MSDN Syntax</summary>
     
 ```C
 typedef struct _LDR_DATA_TABLE_ENTRY {
