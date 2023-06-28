@@ -59,7 +59,7 @@ if (!pCurrentPeb || !pCurrentTeb || pCurrentPeb->OSMajorVersion != 0xA)
 </details>
 
 
-With the next line of code Hell's Gate gets a pointer to the ```LDR_DATA_TABLE_ENTRY``` structure  and holds the address to the second entry within ```LDR_DATA_TABLE_ENTRY``` for ```ntdll.dll```. 
+With the next line of code Hell's Gate gets a pointer to the ```LDR_DATA_TABLE_ENTRY``` structure  and holds the address to the second entry within ```LDR_DATA_TABLE_ENTRY``` for ```ntdll.dll```.  
  
 <details>
 <summary>Code</summary>
@@ -68,4 +68,7 @@ With the next line of code Hell's Gate gets a pointer to the ```LDR_DATA_TABLE_E
 PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10);
 ``` 
 </details> 
+
+A bit more in detail explained.
+* `pCurrentPeb->LoaderData`
 
