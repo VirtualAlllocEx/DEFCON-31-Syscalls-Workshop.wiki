@@ -9,17 +9,18 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 
 ### Prerequisite
 - For direct syscalls we can use the [Hell's Gate](https://github.com/am0nsec/HellsGate) POC
-- For indirect syscalls we can use the [HellHall](https://github.com/Maldev-Academy/HellHall)
+- For indirect syscalls we can use the [Hell`s Hall](https://github.com/Maldev-Academy/HellHall)
 
 ## Exercise Tasks: 
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-|  1         | Download and compile the HellHall POC                  |
+|  1         | Download the Hell's Gate POC and get it up and running  |
+|  2         | Download the Hell's Hale POC and get it up and running  |
 
 ### Analyse the Dropper
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 2          | Use **x64dbg** to debug or analyse the HellHall POC. <ul><li>What differences do you see between your indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``, and the PEB technique used in HellHall?</li></ul>                |
+| 3          | Use **x64dbg** to debug or analyse the Hell's Gate and the Hell's Hale POC. <ul><li>What differences do you see between your direct- and indirect syscall dropper, which retrieves SSNs via ``GetProcAddress``?</li></ul>                |
 
 ## Visual Studio
 
