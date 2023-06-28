@@ -15,13 +15,13 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 ## Exercise Tasks: 
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-|  1         | Download and compile the RecycledGate POC                  |
+|  1         | Download and compile the Tartarus Gate POC                  |
+|  2         | Download and compile the Recycled Gate POC                  |
 
-### Analyse the Dropper
+
+### Analyse POCs
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 | 2          | Use **x64dbg** to debug or analyse the RecycledGate POC. <ul><li>What differences do you see between your dropper from Bonus Chapter 1, Bonus Chapter 3 and RecycledGate?</li></ul>                |
 
 ## Visual Studio
-
-Chapter is until now not finished!
