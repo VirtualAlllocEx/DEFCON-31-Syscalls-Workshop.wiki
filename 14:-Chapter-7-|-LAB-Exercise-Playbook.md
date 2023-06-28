@@ -9,7 +9,7 @@ That means, our goal is  and implement the required syscalls or syscall stubs fr
 
 </details>
 
-## Exercise 5 Tasks: 
+## Exercise Tasks: 
 ### Build Indirect Syscall Dropper
 | Task Nr.   | Task Description |
 | :---:      | ---              |
