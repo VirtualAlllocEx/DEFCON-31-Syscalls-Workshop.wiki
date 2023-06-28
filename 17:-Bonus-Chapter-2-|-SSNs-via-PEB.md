@@ -39,7 +39,7 @@ PTEB pCurrentTeb = RtlGetThreadEnvironmentBlock();
 </details>
 
 <details>
-<summary>MSDN Syntax _TEB</summary>
+<summary>MSDN Syntax</summary>
     
 ```C
 typedef struct _TEB {
@@ -68,7 +68,7 @@ PPEB pCurrentPeb = pCurrentTeb->ProcessEnvironmentBlock;
 </details>
 
 <details>
-<summary>MSDN Syntax _PEB</summary>
+<summary>MSDN Syntax</summary>
     
 ```C
 typedef struct _PEB {
@@ -134,7 +134,7 @@ Again, in a nutshell, this line of code essentially gets the `LDR_DATA_TABLE_ENT
 </details> 
 
 <details>
-<summary>MSDN Syntax PEB_LDR_DATA</summary>
+<summary>MSDN Syntax </summary>
     
 ```C
 typedef struct _PEB_LDR_DATA {
@@ -143,9 +143,10 @@ typedef struct _PEB_LDR_DATA {
   LIST_ENTRY InMemoryOrderModuleList;
 } PEB_LDR_DATA, *PPEB_LDR_DATA;
 ``` 
+</details>
 
 <details>
-<summary>MSDN Syntax LIST_ENTRY</summary>
+<summary>MSDN Syntax</summary>
     
 ```C
 typedef struct _LIST_ENTRY {
@@ -153,6 +154,7 @@ typedef struct _LIST_ENTRY {
    struct _LIST_ENTRY *Blink;
 } LIST_ENTRY, *PLIST_ENTRY, *RESTRICTED_POINTER PRLIST_ENTRY;
 ```
+</details>
 
 <details>
 <summary>MSDN Syntax LDR_DATA_TABLE_ENTRY</summary>
@@ -175,6 +177,7 @@ typedef struct _LDR_DATA_TABLE_ENTRY {
     ULONG TimeDateStamp;
 } LDR_DATA_TABLE_ENTRY, *PLDR_DATA_TABLE_ENTRY;
 ``` 
+</details>
 
 Finally the DllBase address is then calculated by adding an offset ```0x30``` calculated from  `ntdll.dll` ```LDR_DATA_TABLE_ENTRY```.
 
