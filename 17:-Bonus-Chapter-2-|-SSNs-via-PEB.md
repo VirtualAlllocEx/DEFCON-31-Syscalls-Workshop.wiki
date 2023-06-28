@@ -28,7 +28,7 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 ### PEB Walk 
 In this case, we don't want to make any changes to Hell's Gate because it's already done. More importantly in this case, we want to understand how it dynamically retrieves SSNs via PEB walking/EAT parsing. So let us take a look at the Hell's Gate POC and how the code works to dynamically retrieve SSNs via PEB walking/EAT parsing. First, Hell's Gate needs to get the base address from ntdll.dll by performing the following steps. 
 
-First, it gets the [Thread Environment Block (TEB)](https://learn.microsoft.com/en-us/windows/win32/api/winternl/ns-winternl-teb) of the current thread. 
+In the first step, Hell's Gate gets the [Thread Environment Block (TEB)](https://learn.microsoft.com/en-us/windows/win32/api/winternl/ns-winternl-teb) of the current thread. 
 
 <details>
 <summary>Code</summary>
@@ -57,15 +57,41 @@ typedef struct _TEB {
 ```
 </details>
 
-
-
-Based on the step before, retrieve the memory address from the Process Environment Block (PEB) for the process of the current thread from the TEB.
+Based on the previous step, in the next step Hell's Gate gets the [Process Environment Block (PEB)](https://learn.microsoft.com/en-us/windows/win32/api/winternl/ns-winternl-peb) for the current thread's process from the TEB.
 
 <details>
 <summary>Code</summary>
     
 ```C
 PPEB pCurrentPeb = pCurrentTeb->ProcessEnvironmentBlock;     
+```
+</details>
+
+<details>
+<summary>MSDN Syntax</summary>
+    
+```C
+typedef struct _PEB {
+  BYTE                          Reserved1[2];
+  BYTE                          BeingDebugged;
+  BYTE                          Reserved2[1];
+  PVOID                         Reserved3[2];
+  PPEB_LDR_DATA                 Ldr;
+  PRTL_USER_PROCESS_PARAMETERS  ProcessParameters;
+  PVOID                         Reserved4[3];
+  PVOID                         AtlThunkSListPtr;
+  PVOID                         Reserved5;
+  ULONG                         Reserved6;
+  PVOID                         Reserved7;
+  ULONG                         Reserved8;
+  ULONG                         AtlThunkSListPtr32;
+  PVOID                         Reserved9[45];
+  BYTE                          Reserved10[96];
+  PPS_POST_PROCESS_INIT_ROUTINE PostProcessInitRoutine;
+  BYTE                          Reserved11[128];
+  PVOID                         Reserved12[1];
+  ULONG                         SessionId;
+} PEB, *PPEB;     
 ```
 </details>
 
