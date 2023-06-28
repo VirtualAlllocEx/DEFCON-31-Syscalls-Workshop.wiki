@@ -79,7 +79,7 @@ A bit more detailed.
 
 5. `(PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)`: Here, we're casting the resulting address to a PLDR_DATA_TABLE_ENTRY pointer. This gives us a pointer to the LDR_DATA_TABLE_ENTRY structure for ntdll.dll.
 
-6. `PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)`: Finally, we are storing this pointer in the pLdrDataEntry variable. After this line of code, pLdrDataEntry points to the LDR_DATA_TABLE_ENTRY structure for ntdll.dll.
+6. ```PLDR_DATA_TABLE_ENTRY pLdrDataEntry = (PLDR_DATA_TABLE_ENTRY)((PBYTE)pCurrentPeb->LoaderData->InMemoryOrderModuleList.Flink->Flink - 0x10)```: Finally, we are storing this pointer in the pLdrDataEntry variable. After this line of code, pLdrDataEntry points to the LDR_DATA_TABLE_ENTRY structure for ntdll.dll.
 
 Again, in a nutshell, this line of code essentially gets the LDR_DATA_TABLE_ENTRY for the ntdll.dll module.
 </details> 
