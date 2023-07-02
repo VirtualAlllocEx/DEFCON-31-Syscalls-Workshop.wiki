@@ -64,7 +64,7 @@ This **code part is not finished** and **must be completed by the workshop atten
 </details>    
 
 <details>
-    <summary>Results</summary>
+    <summary>Solution</summary>
 If it was at this time not possible for you to complete the code for the three missing native functions, you can use the following code and copy it into the native dropper poc. 
 
 ```C
