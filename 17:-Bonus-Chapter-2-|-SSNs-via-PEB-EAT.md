@@ -70,7 +70,7 @@ static DWORD calcHashModule(LDR_MODULE* mdll) {
 
 
 #### Task 
-Furthermore, to be able to find the correct function name based on the hash comparison, we need to use the following Python script to generate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. Your first task is to use the following Python script and calculate the hash values for the for functions.
+Furthermore, to be able to find the correct function name based on the hash comparison, we need to use the following Python script to generate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. Your first task is to use the following Python script and calculate the hash values for the for functions. After calculating them, note or keep all four hashes because we will need them later for the main function task.
 <details>
 <summary>Code</summary>
     
@@ -126,10 +126,8 @@ NtWaitForSingleObject = 2060238558140
 </details>
 
 
-
-
-### Base Address NTDLL
-In the first step we want to dynamically retrieve the base address for `ntdll.dll` without using `GetModuleHandleA`. Therefore in this code template the following code is used. Furtheremore you can see, that based on the `calcHashModule` function the respective hash value is calculated and compared with the hash value which we comp
+### PEB Walk
+The next step is to go through the `PEB` to get the base address of `ntdll.dll`. To do this we use the following code or function `GetModule`, which is already fully implemented in the code template from this chapter. If you take a closer look at this section of code, you can see that the `calcHashModule' is also used to do the first hash comparison to make sure that we have the base address from `ntdll.dll`. 
 <details>
 <summary>Code</summary>
     
@@ -161,15 +159,8 @@ static HMODULE GetModule(DWORD myHash) {
 
 
 
-
-
-
-### Walking the PEB and EAT parsing
-To dynamically get the (absolute) address of all the native functions we use in this code snippet, we first need to go through the Process Environment Block (PEB) and get the base address from ntdll.dll. This is done by the following code or function `GetModule`, which is already implemented in the code template.
-
-     
-
-Based on the fact that we now have the base address from ntdll.dll in memory, we need a function called `GetFunctionAddr` which is able to access the export directory from ntdll.dll within the data directory within the optional header from ntdll.dll This function is able to extract the relative virtual address (RVA) of all native functions and by adding the base address from ntdll.dll we get the (absolute) address of the respective native function. Additional information: For faster comparison and to get the correct functions from EAT, all native function names are converted to a hash which is then compared to EAT. In case of a match, the process to dynamically retrieve the SSN from a function could continue. This part of the code is also fully implemented in the code template.
+### Export Address Table Parsing
+Based on the fact that we now have the base address from ntdll.dll in memory, we use the following code or function called `GetFunctionAddr' which is able to access the export directory from ntdll.dll within the data directory within the optional header from ntdll.dll. By looping through the `AddressOfFunctions` in the export directory this function is able to extract the relative virtual address (RVA) of all native functions and by adding the base address from ntdll.dll we get the (absolute) address of the respective native function. Again, the `calcHashModule` is used to calculate the hashes from the exported function names and later compare them with the hash values we calculated in the previous task. This code is also fully implemented in the template.
 <details>
 <summary>Code</summary>
     
