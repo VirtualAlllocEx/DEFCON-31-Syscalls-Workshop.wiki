@@ -61,7 +61,7 @@ static HMODULE GetModule(DWORD myHash) {
      
 </details>
 
-Based on the fact that we now have the base address from ntdll.dll in memory, we need a function called `GetFunctionAddr` which is able to access the export directory from ntdll.dll within the data directory within the optional header from ntdll.dll This function is able to extract the relative virtual address (RVA) of all native functions and by adding the base address from ntdll.dll we get the (absolute) address of the respective native function. Additional information: For faster comparison and to get the correct functions from EAT, all native function names are converted to a hash which is then compared to EAT. In case of a match, the process to dynamically retrieve the SSN from a function could continue. 
+Based on the fact that we now have the base address from ntdll.dll in memory, we need a function called `GetFunctionAddr` which is able to access the export directory from ntdll.dll within the data directory within the optional header from ntdll.dll This function is able to extract the relative virtual address (RVA) of all native functions and by adding the base address from ntdll.dll we get the (absolute) address of the respective native function. Additional information: For faster comparison and to get the correct functions from EAT, all native function names are converted to a hash which is then compared to EAT. In case of a match, the process to dynamically retrieve the SSN from a function could continue. This part of the code is also fully implemented in the code template.
 <details>
 <summary>Code</summary>
     
