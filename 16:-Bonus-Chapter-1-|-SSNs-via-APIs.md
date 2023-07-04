@@ -2,6 +2,8 @@
 
 In the first bonus chapter we want to improve our indirect syscall dropper. Until now, we had the limitation that our dropper would only work in the context of the Windows version that was used to debug the system service numbers (SSNs) for the used native functions ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. Why? Because to get the basics for direct and indirect syscalls, we have implemented the SSNs as hardcoded values in our assembly resource file. But normally, when we are preparing for a red team engagement, we do not know the Windows version of our target client. So we want to make our indirect syscall dropper a bit more flexible and instead of hardcoding the SSNs, we want to retrieve them dynamically at runtime from ntdll.dll. 
 
+In this tutorial the dynamic retrieval of SSNs is done using the Windows APIs `GetModuleHandleA` and `GetProcAddress`. We have already used both APIs for the first time in the indirect syscall dropper with hardcoded SSNs to dynamically retrieve the address from the syscall instruction in the syscall stub from a function. In this case, we will use it to additionally dynamically retrieve the SSN for each native function we use in the code.
+
 ### Prerequisite 
 - Chapter 7 has been completed and you already have a working indirect syscall poc that currently uses hardcoded SSNs.
   
