@@ -293,6 +293,49 @@ int main() {
 
 
 ### SSN Retrieval  
+#### Task 
+To finally retrieve the correct SSN for each native function from the memory of ntdll.dll, the address of a function is used to search for it in the memory of ntdll.dll. Then a simple pattern matching is done to check if we are reading the correct or corresponding syscall stub from the corresponding native function, and if so, to finally extract the SSN and store it in the `SSN` variable. Your task in this code section is to use x64dbg to look at a clean, unhooked syscall stub from a native function, e.g. NtAllocateVirtualMemory, and identify and complete the missing bytes for the opcode comparison. Important note, to get the right opcodes for comparison you need to check the first, second, third, sixth and seventh bytes starting from `0x4c`, which is the start of each syscall stub of a native function.
+
+
+If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section.
+<details>
+<summary>Solution</summary>
+    
+```C++
+
+WORD GetsyscallNum(LPVOID addr) {
+
+    WORD SSN = NULL;
+
+    while (TRUE) {
+        // Check if the current bytes represent a syscall; if so, we've gone too far.
+        if (*((PBYTE)addr) == 0x0f && *((PBYTE)addr + 1) == 0x05)
+            return FALSE;
+        // Check if the current byte is a return opcode; if so, we've gone too far.
+        if (*((PBYTE)addr) == 0xc3)
+            return FALSE;
+        // Check if the current bytes match the pattern from an unhooked clean syscall stub from a native function e.g. NtAllocateVirtualMemory; if so, return the syscall number.
+        if (*((PBYTE)addr) == 0x4c
+            && *((PBYTE)addr + 1) == 0x8b
+            && *((PBYTE)addr + 2) == 0xd1
+            && *((PBYTE)addr + 3) == 0xb8
+            && *((PBYTE)addr + 6) == 0x00
+            && *((PBYTE)addr + 7) == 0x00) {
+
+            BYTE high = *((PBYTE)addr + 5);
+            BYTE low = *((PBYTE)addr + 4);
+            SSN = (high << 8) | low;
+
+            return SSN;
+        }
+    }
+}
+
+
+
+```
+     
+</details>
 
 
 
