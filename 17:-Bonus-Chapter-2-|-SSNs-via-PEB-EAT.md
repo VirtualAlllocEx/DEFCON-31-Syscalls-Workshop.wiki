@@ -98,13 +98,29 @@ Based on this script, the idea is to create a file called hash.py and then calcu
 <details>
 <summary>Example</summary>
     
-```  
-python hash.py NtAllocateVirtualMemory
+```Bash  
+> python hash.py NtAllocateVirtualMemory
 
 ```
 </details>
 
+If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the calculated hashes in the following solution section.
+<details>
+<summary>Solution</summary>
+    
+```C++  
 
+NtAllocateVirtualMemory = 18479814906352
+NtProtectVirtualMemory = 6180333595348
+NtCreateThreadEx = 8454456120
+NtWaitForSingleObject = 2060238558140
+
+```
+
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/eddcf53a-38ef-4f35-8cc0-0e54f413e4b3)
+
+
+</details>
 
 
 
