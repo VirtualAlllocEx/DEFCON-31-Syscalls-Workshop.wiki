@@ -338,6 +338,25 @@ WORD GetsyscallNum(LPVOID addr) {
 </details>
 
 
+## Dropper Analysis: x64dbg 
+The first step is to run your direct syscall dropper, check that the .exe is running and that a stable meterpreter C2 channel is open. 
+Then we open x64dbg and attach to the running process, note that if you open the indirect syscall dropper directly in x64dbg, you need to run the assembly first.
+     
+<details>
+<p align="center">
+<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/91fdb608-8ae0-4f8a-add7-0b848f0790b2">
+</p>
+<p align="center">
+<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/62d42492-73ca-4124-91a1-2cc64567cce3">
+</p>
+</details>
+
+
+
+## Summary:
+- Made the transition from dynamically retrieving SSNs via APIs to retrieving them via walking the PEB and EAT parsing of ntdll.dll. 
+- Better chance of avoiding EDRs, as we do not rely on APIs like `GetModuleHandleA` or `GetProcAddress` that can be hooked by EDRs. 
+
 
 ## Limitations
 Retrieving SSNs dynamically by combining walking the PEB and EAT parsing helps in the case of the EDR using user mode hooks on `GetModuleHandleA` and `GetProcAddress`, but in the case of the EDR hooks also e.g. `NtAllocateVirtualMemory`, `NtWriteVirtualMemory` etc. it runs into a limitation and the SSNs can't be retrieved any longer using this method. To solve this problem, in the next chapter we will take a look at Halos Gate, which is an evolution of Hell's Gate.
