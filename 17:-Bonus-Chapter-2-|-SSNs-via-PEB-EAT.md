@@ -68,6 +68,7 @@ static DWORD calcHashModule(LDR_MODULE* mdll) {
 ```
 </details>
 
+
 #### Task 
 Furthermore, to be able to find the correct function name based on the hash comparison, we need to use the following Python script to generate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. Your first task is to use the following Python script and calculate the hash values for the for functions.
 <details>
@@ -92,6 +93,21 @@ if __name__ == "__main__":
 
 ```
 </details>
+
+Based on this script, the idea is to create a file called hash.py and then calculate the hash value based on the following example.
+<details>
+<summary>Example</summary>
+    
+```  
+python hash.py NtAllocateVirtualMemory
+
+```
+</details>
+
+
+
+
+
 
 ### Base Address NTDLL
 In the first step we want to dynamically retrieve the base address for `ntdll.dll` without using `GetModuleHandleA`. Therefore in this code template the following code is used. Furtheremore you can see, that based on the `calcHashModule` function the respective hash value is calculated and compared with the hash value which we comp
