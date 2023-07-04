@@ -127,7 +127,7 @@ NtWaitForSingleObject = 2060238558140
 
 
 ### PEB Walk
-The next step is to go through the `PEB` to get the base address of `ntdll.dll`. To do this we use the following code or function `GetModule`, which is already fully implemented in the code template from this chapter. If you take a closer look at this section of code, you can see that the `calcHashModule' is also used to do the first hash comparison to make sure that we have the base address from `ntdll.dll`. 
+The next step is to go through the `PEB` to get the base address of `ntdll.dll`. To do this we use the following code or function `GetModule`, which is already fully implemented in the code template from this chapter. If you take a closer look at this section of code, you can see that the `calcHashModule` is also used to do the first hash comparison to make sure that we have the base address from `ntdll.dll`. 
 <details>
 <summary>Code</summary>
     
@@ -160,7 +160,7 @@ static HMODULE GetModule(DWORD myHash) {
 
 
 ### Export Address Table Parsing
-Based on the fact that we now have the base address from ntdll.dll in memory, we use the following code or function called `GetFunctionAddr' which is able to access the export directory from ntdll.dll within the data directory within the optional header from ntdll.dll. By looping through the `AddressOfFunctions` in the export directory this function is able to extract the relative virtual address (RVA) of all native functions and by adding the base address from ntdll.dll we get the (absolute) address of the respective native function. Again, the `calcHashModule` is used to calculate the hashes from the exported function names and later compare them with the hash values we calculated in the previous task. This code is also fully implemented in the template.
+Based on the fact that we now have the base address from `ntdll.dll` in memory, we use the following code or function called `GetFunctionAddr` which is able to access the export directory from `ntdll.dll` within the data directory within the optional header from `ntdll.dll`. By looping through the `AddressOfFunctions` in the export directory this function is able to extract the relative virtual address (`RVA`) of all native functions and by adding the base address from `ntdll.dll` we get the (absolute) address of the respective native function. Again, the `calcHashModule` is used to calculate the hashes from the exported function names and later compare them with the hash values we calculated in the previous task. This code is also fully implemented in the template.
 <details>
 <summary>Code</summary>
     
