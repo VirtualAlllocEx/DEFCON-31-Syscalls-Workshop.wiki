@@ -102,6 +102,9 @@ Based on this script, the idea is to create a file called hash.py and then calcu
 > python hash.py NtAllocateVirtualMemory
 
 ```
+
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d99c76f5-67de-4774-a941-50f39b02416f)
+
 </details>
 
 If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the calculated hashes in the following solution section.
