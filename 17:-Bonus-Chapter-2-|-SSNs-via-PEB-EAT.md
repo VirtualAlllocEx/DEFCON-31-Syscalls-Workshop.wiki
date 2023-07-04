@@ -30,44 +30,85 @@ In this tutorial the dynamic retrieval of SSNs will not be done via the Windows 
 | 2          | Use **x64dbg** to debug or analyse the dropper. <ul><li>What differences can you see between a dropper with hardcoded SSNs and a dropper that dynamically retrieves SSNs at runtime?</li></ul>                   |
 
 
-##Visual Studio
+## Visual Studio
 To get a better understanding of the code template, let's go through it step by step. If you need to complete a section of code, it will be marked as a task.
 
-### 
+### NTAPI Name to Hash
+Later in the code, we will see that to get the SSNs from the export directory of ntdll.dll, we need to go through the whole directory and get 
+the names of the functions. To make this quicker, the following hash function is used in the code to convert the function names to hashes later.
+<details>
+<summary>Code</summary>
+    
+```C++
+
+// Function to calculate a simple hash for a given string
+DWORD calcHash(char* data) {
+    DWORD hash = 0x99; // initial hash value
+    for (int i = 0; i < strlen(data); i++) { // for each character in the string
+        hash += data[i] + (hash << 1); // calculate hash
+    }
+    return hash;
+}
+
+// Function to calculate the hash of a module
+static DWORD calcHashModule(LDR_MODULE* mdll) {
+    char name[64]; // buffer to store the module name
+    size_t i = 0;
+
+    // copying the module name into the local buffer
+    while (mdll->dllname.Buffer[i] && i < sizeof(name) - 1) {
+        name[i] = (char)mdll->dllname.Buffer[i];
+        i++;
+    }
+    name[i] = 0; // null-terminating the string
+    return calcHash((char*)CharLowerA(name)); // converting the name to lower case and calculating hash
+}
+
+
+```
+</details>
+
+
+### Base Address NTDLL
+In the first step we want to dynamically retrieve the base address for `ntdll.dll` without using `GetModuleHandleA`. Therefore in this code template the following code is used. Furtheremore you can see, that based on the `calcHashModule` function the respective hash value is calculated and compared with the hash value which we comp
+<details>
+<summary>Code</summary>
+    
+```C++
+// Function to get the base address of a module (dll) by hash
+static HMODULE GetModule(DWORD myHash) {
+    HMODULE module;
+    INT_PTR peb = __readgsqword(0x60); // getting a pointer to the PEB (Process Environment Block)
+    auto ldr = 0x18; // offset to the PEB_LDR_DATA structure from the PEB
+    auto flink = 0x10; // offset to the first entry in the InMemoryOrderModuleList linked list
+
+    auto Mldr = *(INT_PTR*)(peb + ldr); // pointer to the PEB_LDR_DATA structure
+    auto M1flink = *(INT_PTR*)(Mldr + flink); // pointer to the first LDR_MODULE structure in the list
+    auto Mdl = (LDR_MODULE*)M1flink; // type casting the pointer to LDR_MODULE structure
+    do {
+        Mdl = (LDR_MODULE*)Mdl->e[0].Flink; // moving to the next module in the list
+        if (Mdl->base != NULL) { // if the module is loaded
+            if (calcHashModule(Mdl) == myHash) { // if the module's hash matches our target hash
+                break;
+            }
+        }
+    } while (M1flink != (INT_PTR)Mdl); // loop until we looped through the whole list
+
+    module = (HMODULE)Mdl->base; // type casting the base address of the module to HMODULE
+    return module;
+}
+```
+</details>
+
+
+
 
 
 
 ### Walking the PEB and EAT parsing
 To dynamically get the (absolute) address of all the native functions we use in this code snippet, we first need to go through the Process Environment Block (PEB) and get the base address from ntdll.dll. This is done by the following code or function `GetModule`, which is already implemented in the code template.
-<details>
-<summary>Code</summary>
-    
-```C++
-static HMODULE GetModule(DWORD myHash) {
-    HMODULE module;
-    INT_PTR peb = __readgsqword(0x60);
-    auto ldr = 0x18;
-    auto flink = 0x10;
 
-    auto Mldr = *(INT_PTR*)(peb + ldr);
-    auto M1flink = *(INT_PTR*)(Mldr + flink);
-    auto Mdl = (LDR_MODULE*)M1flink;
-    do {
-        Mdl = (LDR_MODULE*)Mdl->e[0].Flink;
-        if (Mdl->base != NULL) {
-
-            if (calcHashModule(Mdl) == myHash) {
-                break;
-            }
-        }
-    } while (M1flink != (INT_PTR)Mdl);
-
-    module = (HMODULE)Mdl->base;
-    return module;
-}     
-```
      
-</details>
 
 Based on the fact that we now have the base address from ntdll.dll in memory, we need a function called `GetFunctionAddr` which is able to access the export directory from ntdll.dll within the data directory within the optional header from ntdll.dll This function is able to extract the relative virtual address (RVA) of all native functions and by adding the base address from ntdll.dll we get the (absolute) address of the respective native function. Additional information: For faster comparison and to get the correct functions from EAT, all native function names are converted to a hash which is then compared to EAT. In case of a match, the process to dynamically retrieve the SSN from a function could continue. This part of the code is also fully implemented in the code template.
 <details>
