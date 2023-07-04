@@ -30,11 +30,11 @@ In this tutorial the dynamic retrieval of SSNs will not be done via the Windows 
 ##Visual Studio
 
 ### Walking the PEB and EAT parsing
-To dynamically get the (absolute) address of all the native functions we use in this code snippet, we first need to go through the Process Environment Block (PEB) and get the base address from ntdll.dll. This is done by the following code, which is already implemented in the code template.
+To dynamically get the (absolute) address of all the native functions we use in this code snippet, we first need to go through the Process Environment Block (PEB) and get the base address from ntdll.dll. This is done by the following code or function `GetModule`, which is already implemented in the code template.
 <details>
 <summary>Code</summary>
     
-```C
+```C++
 static HMODULE GetModule(DWORD myHash) {
     HMODULE module;
     INT_PTR peb = __readgsqword(0x60);
@@ -61,6 +61,34 @@ static HMODULE GetModule(DWORD myHash) {
      
 </details>
 
+Based on the fact that we now have the base address from ntdll.dll in memory, we need a function called `GetFunctionAddr` which is able to access the export directory from ntdll.dll within the data directory within the optional header from ntdll.dll This function is able to extract the relative virtual address (RVA) of all native functions and by adding the base address from ntdll.dll we get the (absolute) address of the respective native function. Additional information: For faster comparison and to get the correct functions from EAT, all native function names are converted to a hash which is then compared to EAT. In case of a match, the process to dynamically retrieve the SSN from a function could continue. 
+<details>
+<summary>Code</summary>
+    
+```C++
+
+static LPVOID GetFunctionAddr(HMODULE module, DWORD myHash) {
+
+    PIMAGE_DOS_HEADER DOSheader = (PIMAGE_DOS_HEADER)module;
+    PIMAGE_NT_HEADERS NTheader = (PIMAGE_NT_HEADERS)((LPBYTE)module + DOSheader->e_lfanew);
+    PIMAGE_EXPORT_DIRECTORY EXdir = (PIMAGE_EXPORT_DIRECTORY)(
+        (LPBYTE)module + NTheader->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXPORT].VirtualAddress);
+    PDWORD fAddr = (PDWORD)((LPBYTE)module + EXdir->AddressOfFunctions);
+    PDWORD fNames = (PDWORD)((LPBYTE)module + EXdir->AddressOfNames);
+    PWORD  fOrdinals = (PWORD)((LPBYTE)module + EXdir->AddressOfNameOrdinals);
+
+    for (DWORD i = 0; i < EXdir->AddressOfFunctions; i++) {
+        LPSTR pFuncName = (LPSTR)((LPBYTE)module + fNames[i]);
+        if (calcHash(pFuncName) == myHash) {
+            return (LPVOID)((LPBYTE)module + fAddr[fOrdinals[i]]);
+        }
+    }
+    return NULL;
+}
+
+```
+     
+</details>
 
 
 
