@@ -12,7 +12,7 @@ In short, Hell's Gate and Hell's Hall go through the Process Environment Block (
 In this tutorial the dynamic retrieval of SSNs will not be done via the Windows APIs `GetModuleHandleA` and `GetProcAddress`, instead we will use a combination of going through the Process Environment Block (PEB) and parsing the function addresses from the export directory of ntdll.dll. The same principle is used in Hell's Gate, but for the execution of direct syscalls, we will stay with indirect syscalls and build or complete the code for our own indirect syscall dropper. 
 
 ### Prerequisite
-- The code template to be completed by the entrant can be found here. 
+- The code template for this tutorial to be completed by the student can be found here.
 
 ## Exercise Tasks: 
 ### Improve your indirect syscall dropper to dynamically retrieve SSNs via PEB/EAT
