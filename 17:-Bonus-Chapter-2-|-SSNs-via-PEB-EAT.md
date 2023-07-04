@@ -1,5 +1,7 @@
 ## LAB Exercise: Dynamically Retrieving SSNs via PEB
 
+Section is still in progress and must be finished.
+
 In the first bonus chapter we improved our indirect syscall dropper by replacing the hardcoded SSNs with functionality to retrieve them dynamically at runtime from ntdll.dll. So we used ``GetModuleHandle`` to open a handle to ``ntdll.dll`` and ``GetProcAddress`` + offset of ``4 bytes`` to get the SSN of the corresponding native function. 
 
 This was a first improvement, but depending on the EDR it could be that these two functions are hooked by the EDR and our malware would be detected. 
@@ -13,6 +15,8 @@ In this tutorial the dynamic retrieval of SSNs will not be done via the Windows 
 
 ### Prerequisite
 - The code template for this tutorial to be completed by the student can be found here.
+
+
 
 ## Exercise Tasks: 
 ### Improve your indirect syscall dropper to dynamically retrieve SSNs via PEB/EAT
@@ -28,6 +32,11 @@ In this tutorial the dynamic retrieval of SSNs will not be done via the Windows 
 
 
 ##Visual Studio
+To get a better understanding of the code template, let's go through it step by step. If you need to complete a section of code, it will be marked as a task.
+
+### 
+
+
 
 ### Walking the PEB and EAT parsing
 To dynamically get the (absolute) address of all the native functions we use in this code snippet, we first need to go through the Process Environment Block (PEB) and get the base address from ntdll.dll. This is done by the following code or function `GetModule`, which is already implemented in the code template.
