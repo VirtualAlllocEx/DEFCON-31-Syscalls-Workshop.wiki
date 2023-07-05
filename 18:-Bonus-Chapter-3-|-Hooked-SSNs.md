@@ -13,24 +13,32 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 
 In short, compared to Hell's Gate, Halo's Gate makes it possible to dynamically retrieve SSNs from native functions in ntdll.dll, even if the native functions are hooked by the EDR. Therefore, Halo's Gate first checks if a SSN is hooked or not. If the SSN is hooked, it checks if the up or down neighboring SSNs are also hooked or not. Based on this and the fact that SSNs follow a linear incrementation/decrementation, it is possible to calculate the correct SSN for the needed native function, even if the function is hooked by an EDR. In detail, the code of Halos Gate is a bit more complex. If you want to learn more about Halos Gate, you can take a look at the [short description](https://blog.sektor7.net/#!res/2021/halosgate.md) of Halo's Gate. In addition, I suggest you take a look at the [RED TEAM Operator: Windows Evasion course](https://institute.sektor7.net/rto-win-evasion) from Sector 7, where the approach to Halo's Gate is discussed in detail. 
 
-The Halos Gate POC is currently not freely available, but there are other POCs that use the same concept to dynamically retrieve SSNs from ntdll.dll, even if the native functions are hooked to an EDR. In the context of direct syscalls we can use the **Tartarus Gate** POC by **trickster0**, which is largely the same as the Halos Gate POC, and in the context of indirect syscalls we can use the **Recyled Gate** POC by **theflink**.
+The Halos Gate POC is currently not freely available, but there are other POCs that use the same concept to dynamically retrieve SSNs from ntdll.dll, even if the native functions are hooked to an EDR. In the context of direct syscalls we can use the **Tartarus Gate** POC by **trickster0**, which is largely the same as the Halos Gate POC, and in the context of indirect syscalls we can use the **Recyled Gate** POC by **theflink**. 
+
+However, for this tutorial, we will create our own indirect syscall dropper that is able to execute indirect syscalls even if the native functions `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject` are hooked. The **code template** for this tutorial which must be completed by the student can be found **[here](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/Bonus%20Chapter%203%20-%20POC/IDSC_PEB_EAT_HOOKED_SSN)**.
 
 ### Prerequisite
 - For a direct syscalls POC [TartarusGate](https://github.com/trickster0/TartarusGate)
 - For an indirect syscalls POC [RecycledGate](https://github.com/thefLink/RecycledGate)
 
 ## Exercise Tasks: 
-### Build POCs
+### Improve your indirect syscall dropper to dynamically retrieve SSNs via PEB/EAT even if the native functions are hooked by an EDR.
+
+### Build Indirect Syscall Dropper
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-|  1         | Download and compile the Tartarus Gate POC                  |
-|  2         | Download and compile the Recycled Gate POC                  |
+| 1          | Download the indirect syscall dropper poc from the code section of this chapter.                 |
+| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall dropper by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li><li>Fill in the correct byth length for the `UP' and `DOWN' definitions at the top of the code.</ul>                |
+| 3          | Create a staged x64 meterpreter shellcode with msfvenom, copy it to the poc and compile the poc.                |
+| 4          | Create and run a staged x64 meterpreter listener using msfconsole.                 |
+| 5          | Run your compiled .exe and check that a stable command and control channel opens.                 |
 
-
-### Analyse POCs
+### Analyse the Dropper
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 3          | Use **x64dbg** to debug or analyse the RecycledGate POC. <ul><li>What differences do you see between your dropper from Bonus Chapter 1, Bonus Chapter 3 and RecycledGate?</li></ul>                |
+| 6          | Use **x64dbg** to debug or analyse the dropper. <ul><li>What differences can you see between this dropper which dynamicall retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the dropper from the chapter before which uses `GetModuleHandleA` and `GetProcAddress` ?</li></ul>                   |
+
+
 
 ## Limitations
 I think Halos Gate's concept of using direct or indirect syscalls to execute shellcode is still the way to go at this point. 
