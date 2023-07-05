@@ -308,7 +308,7 @@ Based on this script, the idea is to create a file called hash.py and then calcu
 
 ```
 
-p align="center">
+<p align="center">
 <img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e65c0b18-4ca7-4b8c-a477-298333a3d2c4"> 
     </p>
 </details>
