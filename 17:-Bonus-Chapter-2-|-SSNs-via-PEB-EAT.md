@@ -179,8 +179,8 @@ If you are unable to complete the assembly code at this time, you can use the as
 	PrepareSSN endp
 
 	PrepareSyscallInst proc
-			mov syscallInstr, rcx
-			ret
+			                mov syscallInstr, rcx
+			                ret
 	PrepareSyscallInst endp
 
 	NtAllocateVirtualMemory proc
@@ -218,9 +218,33 @@ end
 
 
 
+### Microsoft Macro Assembler (MASM)
+We have already implemented all the necessary assembler code in the syscalls.asm file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually. 
+
+#### Task
+First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in the Visual Studio project by enabling the option in Build Dependencies/Build Customisations.
+     
+<details>
+<summary>Solution</summary> 
+<p align="center">
+<img width="1278" alt="06" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/eb83bd3a-be00-45f7-8c7b-e84870c46d1a">
+<img width="590" alt="07" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/18afbe2a-543d-45f1-9cfd-0e108f8e6c94"></details>
+
+#### Task
+We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall dropper. We also set Excluded from Build to no and Content to yes. 
+     
+<details>
+<summary>Solution</summary> 
+    <p align="center">
+<img width="950" alt="08" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/616cd17b-6e6b-4fcd-b82f-37aaddf8d951">
+<img width="1237" alt="09" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/0fc3a48b-c973-48a8-9a48-77db12cc08cb">
+<img width="778" alt="10" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2e5e7bba-f090-4922-9b20-15e2a40dcfe2">    </p>
+</details>    
+
+
+
 ### NTAPI Name to Hash
-Later in the code, we will see that to get the SSNs from the export directory of ntdll.dll, we need to go through the whole directory and get 
-the names of the functions. To make this quicker, the following hash function is used in the code to convert the function names to hashes later.
+Later in the code, we will see that to get the SSNs from the export directory of ntdll.dll, we have to go through the whole directory and get the names of the functions. To make this quicker or more efficient, the following hash function is used in the code to convert the function names to hashes later.
 <details>
 <summary>Code</summary>
     
@@ -255,7 +279,7 @@ static DWORD calcHashModule(LDR_MODULE* mdll) {
 
 
 #### Task 
-Furthermore, to be able to find the correct function name based on the hash comparison, we need to use the following Python script to generate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. Your first task is to use the following Python script and calculate the hash values for the for functions. After calculating them, note or keep all four hashes because we will need them later for the main function task.
+Furthermore, to be able to find the correct function name based on the hash comparison, we need to use the following Python script to generate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. The students' task is to use the following Python script and calculate the hash values for the for functions. After calculating them, note or keep all four hashes as we will need them later for the main function task.
 <details>
 <summary>Code</summary>
     
@@ -288,7 +312,9 @@ Based on this script, the idea is to create a file called hash.py and then calcu
 
 ```
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d99c76f5-67de-4774-a941-50f39b02416f)
+p align="center">
+<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d99c76f5-67de-4774-a941-50f39b02416f"> 
+    </p>
 
 </details>
 
@@ -305,7 +331,9 @@ NtWaitForSingleObject = 2060238558140
 
 ```
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/eddcf53a-38ef-4f35-8cc0-0e54f413e4b3)
+p align="center">
+<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/eddcf53a-38ef-4f35-8cc0-0e54f413e4b3"> 
+    </p>
 
 
 </details>
@@ -345,7 +373,7 @@ static HMODULE GetModule(DWORD myHash) {
 
 
 ### Export Address Table Parsing
-Based on the fact that we now have the base address from `ntdll.dll` in memory, we use the following code or function called `GetFunctionAddr` which is able to access the export directory from `ntdll.dll` within the data directory within the optional header from `ntdll.dll`. By looping through the `AddressOfFunctions` in the export directory this function is able to extract the relative virtual address (`RVA`) of all native functions and by adding the base address from `ntdll.dll` we get the (absolute) address of the respective native function. Again, the `calcHashModule` is used to calculate the hashes from the exported function names and later compare them with the hash values we calculated in the previous task. This code is also fully implemented in the template.
+Based on the fact that we now have the base address from `ntdll.dll` in memory, we use the following code or function called `GetFunctionAddr` which is able to access the export directory from `ntdll.dll` within the data directory within the optional header from `ntdll.dll`. By looping through the `AddressOfFunctions` in the export directory this function is able to extract the relative virtual address (`RVA`) of all native functions and by adding the base address from `ntdll.dll` we get the (absolute) address of the respective native function. Again, the `calcHashModule` is used to calculate the hashes from the exported function names and compare them with the hash values we calculated in the previous task. This code is also fully implemented in the template.
 <details>
 <summary>Code</summary>
     
@@ -477,9 +505,11 @@ int main() {
 </details>
 
 
-### SSN Retrieval  
-#### Task 
-To finally retrieve the correct SSN for each native function from the memory of ntdll.dll, the address of a function is used to search for it in the memory of ntdll.dll. Then a simple pattern matching is done to check if we are reading the correct or corresponding syscall stub from the corresponding native function, and if so, to finally extract the SSN and store it in the `SSN` variable. Your task in this code section is to use x64dbg to look at a clean, unhooked syscall stub from a native function, e.g. NtAllocateVirtualMemory, and identify and complete the missing bytes for the opcode comparison. Important note, to get the right opcodes for comparison you need to check the first, second, third, sixth and seventh bytes starting from `0x4c`, which is the start of each syscall stub of a native function.
+### SSN Retrieval   
+To finally retrieve the correct SSN for each native function from the memory of ntdll.dll, the dynamicall retrieved address of a function is used to search for it in the memory of ntdll.dll. Then a simple pattern matching is done to check if we are reading the correct or corresponding `syscall stub` from the corresponding native function, and if so, to finally extract the `system service number` (SSN) and store it in the `SSN` variable. 
+
+#### Task
+Your task in this code section is to use x64dbg to look at a clean, unhooked syscall stub from a native function, e.g. NtAllocateVirtualMemory, and identify and complete the missing bytes for the opcode comparison. Important note, to get the right opcodes for comparison you need to check the `1, 2, 3, 6 and 7 byte` starting from `0x4c`, which is the start of each syscall stub of a native function.
 
 
 If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section.
