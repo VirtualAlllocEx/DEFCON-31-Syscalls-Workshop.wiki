@@ -585,6 +585,7 @@ Try to analyse the disassembled code with x64dbg, what parts of the code can you
 For each native function used in the main function, we can identify the code where `GetFunctionAddr` is called to calculate the (absolute) address of the corresponding function in memory of ntdll.dll. Furthermore, we can observe the section where the functions `PrepareSSN` and `PrepareSyscallInst` are called.  
 
 ![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/b82ece83-4673-4c34-9531-3bce4f3dd928)
+</details>
 
 
 <summary>Results</summary>
