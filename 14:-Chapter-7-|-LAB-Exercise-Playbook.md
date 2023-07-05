@@ -307,7 +307,7 @@ extern "C" {         // This is to ensure that the names of the functions are no
 </details>
     
 <details>
-<summary>Results</summary>   
+<summary>Solution</summary>   
     <p align="center">
 <img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f64aaed2-aea6-4999-88ce-875520f435dc"> 
     </p>
@@ -414,7 +414,9 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 <summary>Solution</summary> 
 <p align="center">
 <img width="1278" alt="06" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/eb83bd3a-be00-45f7-8c7b-e84870c46d1a">
-<img width="590" alt="07" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/18afbe2a-543d-45f1-9cfd-0e108f8e6c94"></details>
+<img width="590" alt="07" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/18afbe2a-543d-45f1-9cfd-0e108f8e6c94">
+</p>
+</details>
 
 #### Task
 We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall dropper. We also set Excluded from Build to no and Content to yes. 
