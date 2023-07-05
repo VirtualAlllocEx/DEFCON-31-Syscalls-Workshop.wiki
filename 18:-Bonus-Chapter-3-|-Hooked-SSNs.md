@@ -626,7 +626,7 @@ INT_PTR GetsyscallInstr(LPVOID addr) {
 </details>
 
 #### Task
-You will also need to use x64dbg to find out how long the x64 syscall stub is from a native function like `NtProtectVirtualMemory` in ntdll.dll.
+You will also need to use x64dbg to find out the length of the `x64 syscall stub` from a native function, e.g. `NtProtectVirtualMemory` in `ntdll.dll`. You can use the Windows calculator in programmer mode to calculate the hex value and the corresponding decimal value. The correct decimal value must then be entered into the two definitions `UP` and `DOWN` at the top of this POC.
 <details>
 <summary>Solution</summary>
     
@@ -644,6 +644,9 @@ You will also need to use x64dbg to find out how long the x64 syscall stub is fr
 
 ![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f11644a5-a7ad-4f31-b508-2d23fad20370)
 </details>
+
+## Summary 
+- Based on the Halos Gate approach, the POC dynamically retrieves SSNs from ntdll.dll as in bonus chapter 2 via walking PEB and parsing EAT. But the pattern matching section in `GetsyscallNum` `GetsyscallInstr` has been extended in a way that this POC will work even if an EDR would hook the native functions we use in this code.
 
 ## Limitations
 I think Halos Gate's concept of using direct or indirect syscalls to execute shellcode is still the way to go at this point. 
