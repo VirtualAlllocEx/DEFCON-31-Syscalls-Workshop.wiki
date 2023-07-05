@@ -513,6 +513,7 @@ If it was not possible for you to complete this code section, don`t worry it wil
     
 ```C++
 
+// Function to retrieve syscall number given an address.
 WORD GetsyscallNum(LPVOID addr) {
 
     WORD SSN = NULL;
@@ -527,9 +528,9 @@ WORD GetsyscallNum(LPVOID addr) {
         // Check if the current bytes match the pattern from an unhooked clean syscall stub from a native function e.g. NtAllocateVirtualMemory; if so, return the syscall number.
         if (*((PBYTE)addr) == 0x4c
             && *((PBYTE)addr + 1) == 0x8b
-            && *((PBYTE)addr + 2) == 0xd1
-            && *((PBYTE)addr + 3) == 0xb8
-            && *((PBYTE)addr + 6) == 0x00
+            && *((PBYTE)addr + 2) == // something is missing here
+            && *((PBYTE)addr + 3) == // something is missing here
+            && *((PBYTE)addr + 6) == // something is missing here
             && *((PBYTE)addr + 7) == 0x00) {
 
             BYTE high = *((PBYTE)addr + 5);
@@ -538,6 +539,20 @@ WORD GetsyscallNum(LPVOID addr) {
 
             return SSN;
         }
+    }
+}
+
+// Function to retrieve address of syscall instruction given an address.
+INT_PTR GetsyscallInstr(LPVOID addr) {
+    // Check if the current bytes match the pattern from an unhooked clean syscall stub from a native function e.g. NtAllocateVirtualMemory; if so, return the syscall number.
+    if (*((PBYTE)addr) == 0x4c
+        && *((PBYTE)addr + 1) == 0x8b
+        && *((PBYTE)addr + 2) == // something is missing here
+        && *((PBYTE)addr + 3) == // something is missing here
+        && *((PBYTE)addr + 6) == // something is missing here
+        && *((PBYTE)addr + 7) == 0x00) {
+
+        return (INT_PTR)addr + 0x12;    // Address of syscall instruction
     }
 }
 
