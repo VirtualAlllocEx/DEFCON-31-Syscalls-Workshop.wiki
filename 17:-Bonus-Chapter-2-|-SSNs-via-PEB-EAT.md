@@ -20,9 +20,12 @@ In this tutorial the dynamic retrieval of SSNs will not be done via the Windows 
 ## Exercise Tasks: 
 ### Improve your indirect syscall dropper to dynamically retrieve SSNs via PEB/EAT
 
+### Build Indirect Syscall Dropper
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-|  1         | To implement the dynamic SSN retrieval functionality via PEB/EAT, you will need to complete the following tasks: <ul><li>Complete the missing code in the ``main`` code section</li></ul>  |
+| 1          | Download the indirect syscall dropper poc from the code section of this chapter.                 |
+| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall dropper by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Declare the three missing global variables to hold syscall instruction addresses</li><ul> <ul><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><ul><ul><li</li><ul>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function.  </li></ul>                |
+
 
 ### Analyse the Dropper
 | Task Nr.   | Task Description |
