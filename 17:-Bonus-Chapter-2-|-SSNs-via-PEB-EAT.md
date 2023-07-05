@@ -574,9 +574,10 @@ Then we open x64dbg and attach to the running process, note that if you open the
 <img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/91fdb608-8ae0-4f8a-add7-0b848f0790b2">
 </p>
 <p align="center">
-<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/62d42492-73ca-4124-91a1-2cc64567cce3">
+<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/25d074ae-9f1c-45fa-b9ee-67b400bf1f0e">
 </p>
 </details>
+
 
 #### Task  
 Try to analyse the disassembled code with x64dbg, what parts of the code can you identify?
