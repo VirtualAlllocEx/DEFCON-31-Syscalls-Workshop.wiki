@@ -583,11 +583,11 @@ Try to analyse the disassembled code with x64dbg, what parts of the code can you
 
 For each native function used in the main function, we can identify the code where `GetFunctionAddr` is called to calculate the (absolute) address of the corresponding function in memory of ntdll.dll. Furthermore, we can observe the section where the functions `PrepareSSN` and `PrepareSyscallInst` are called.  
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/b82ece83-4673-4c34-9531-3bce4f3dd928)
+<img width="483" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/18f46b69-e330-4abd-a75b-20a818d33bd5">
 
 We can also identify from the syscalls.asm file the code responsible for preparing and executing the indirect syscalls for each native function. 
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/dbd571c7-27ff-42b0-b9b4-8edffd3dcd49)
+<img width="370" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/cb40e39e-e1ed-43e3-9594-bd21c9c4dc73">
 
 
 </details>
