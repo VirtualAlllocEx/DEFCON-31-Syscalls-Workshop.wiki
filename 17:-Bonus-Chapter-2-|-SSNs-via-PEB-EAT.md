@@ -548,8 +548,8 @@ WORD GetsyscallNum(LPVOID addr) {
 
 ```
 
-
-     
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/24af69e9-44d1-49d0-93f6-9505a465dd84)
+   
 </details>
 
 
