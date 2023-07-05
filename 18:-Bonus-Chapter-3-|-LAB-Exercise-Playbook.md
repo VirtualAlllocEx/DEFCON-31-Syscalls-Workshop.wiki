@@ -637,11 +637,12 @@ You will also need to use x64dbg to find out the length of the `x64 syscall stub
 ```
 
 <p align="center">
-<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f9e83f4a-30c3-4cfd-91d9-2484fa2f26c1"> 
-    </p>
+<img width="482" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/5a27823c-57ba-4c7e-bba3-281847e4ba1a">
+</p>
 
-
+<p align="center">
 <img width="876" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4843f1c3-d2e0-4be9-b40f-0fc122b003e1">
+</p>
 
 </details>
 
