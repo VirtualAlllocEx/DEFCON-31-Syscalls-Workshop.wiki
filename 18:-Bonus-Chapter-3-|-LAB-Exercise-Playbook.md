@@ -1,8 +1,6 @@
-## LAB Exercise: Hooked SSNs
+## LAB Exercise: Indirect Syscalls and Hooked SSNs
 
-Section is still in progress and must be finished.
-
-In the last bonus chapter we used the POCs Hell's Gate and Hell's Hall and saw how it is possible to get the System Service Numbers (SSNs) dynamically by a combination of walking the PEB and then parsing the functions of EAT from ntdll.dll. Compared to the indirect syscall dropper which uses ``GetProcAddress`` to get the SSNs, the problem is solved when ``GetProcAddress`` is hooked by the EDR. But what if the EDR hooks one of our native functions or all the native functions we use in our indirect syscall dropper POC? In this case we need to rethink our strategy. 
+In the last bonus chapter we used the POCs Hell's Gate and Hell's Hall and saw how it is possible to get the System Service Numbers (SSNs) dynamically by a combination of walking the PEB and then parsing the functions of EAT from ntdll.dll. Compared to the indirect syscall loader which uses ``GetProcAddress`` to get the SSNs, the problem is solved when ``GetProcAddress`` is hooked by the EDR. But what if the EDR hooks one of our native functions or all the native functions we use in our indirect syscall loader POC? In this case we need to rethink our strategy. 
 
 Remember why we use direct or indirect syscalls in the first place? Because if an EDR uses user mode hooks, we want to bypass those hooks. But if we do not hardcode the SSNs in our POC - because we usually do not know which version of Windows is running on our target - we have to retrieve the SSNs dynamically at runtime. But if the EDR hooks some or all of the native functions we use in our POC, we run into a bit of a chicken/egg problem. And why is that? Because if the EDR hooks the native function and we would try to retrieve the SSN dynamically, we would end up running into the hook and not retrieving the SSN. 
 
@@ -15,28 +13,28 @@ In short, compared to Hell's Gate, Halo's Gate makes it possible to dynamically 
 
 The Halos Gate POC is currently not freely available, but there are other POCs that use the same concept to dynamically retrieve SSNs from ntdll.dll, even if the native functions are hooked to an EDR. In the context of direct syscalls we can use the **Tartarus Gate** POC by **trickster0**, which is largely the same as the Halos Gate POC, and in the context of indirect syscalls we can use the **Recyled Gate** POC by **theflink**. 
 
-However, for this tutorial, we will create our own indirect syscall dropper that is able to execute indirect syscalls even if the native functions `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject` are hooked. The **code template** for this tutorial which must be completed by the student can be found **[here](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/Bonus%20Chapter%203%20-%20POC/IDSC_PEB_EAT_HOOKED_SSN)**.
+However, for this tutorial, we will create our own indirect syscall loader that is able to execute indirect syscalls even if the native functions `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject` are hooked. The **code template** for this tutorial which must be completed by the student can be found **[here](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/Bonus%20Chapter%203%20-%20POC/IDSC_PEB_EAT_HOOKED_SSN)**.
 
 ### Prerequisite
 - For a direct syscalls POC [TartarusGate](https://github.com/trickster0/TartarusGate)
 - For an indirect syscalls POC [RecycledGate](https://github.com/thefLink/RecycledGate)
 
 ## Exercise Tasks: 
-### Improve your indirect syscall dropper to dynamically retrieve SSNs via PEB/EAT even if the native functions are hooked by an EDR.
+### Improve your indirect syscall loader to dynamically retrieve SSNs via PEB/EAT even if the native functions are hooked by an EDR.
 
-### Build Indirect Syscall Dropper
+### Build Indirect Syscall Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 1          | Download the indirect syscall dropper poc from the code section of this chapter.                 |
-| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall dropper by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li><li>Fill in the correct byth length for the `UP` and `DOWN` definitions at the top of the code.</ul>                |
+| 1          | Download the indirect syscall loader poc from the code section of this chapter.                 |
+| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall loader by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li><li>Fill in the correct byth length for the `UP` and `DOWN` definitions at the top of the code.</ul>                |
 | 3          | Create a staged x64 meterpreter shellcode with msfvenom, copy it to the poc and compile the poc.                |
 | 4          | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 5          | Run your compiled .exe and check that a stable command and control channel opens.                 |
 
-### Analyse the Dropper
+### Analyse the Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 6          | Use **x64dbg** to debug or analyse the dropper. <ul><li>What differences can you see between this dropper which dynamicall retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the dropper from the chapter before which uses `GetModuleHandleA` and `GetProcAddress` ?</li></ul>                   |
+| 6          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between this loader which dynamicall retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the loader from the chapter before which uses `GetModuleHandleA` and `GetProcAddress` ?</li></ul>                   |
 
 
 
@@ -155,12 +153,12 @@ extern "C" {         // This is to ensure that the names of the functions are no
 ### Assembly Instructions
 Also in case of this indirect syscall POC, we do not want to ask ntdll.dll for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. Because we are creating an indirect syscall POC we also want in this case, that the syscall instruction is executed from the memory of ntdll.dll and by this ntdll.dll for this thread is put onto the top of the callstack after execution. To do this, in this case the `syscall` instruction is replaced by `jmp qword ptr syscallInstr`.
 
-Also in this case, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** also in this indirect syscall poc. To do this, you will find a file called ``syscalls.asm`` in the indirect syscall dropper poc directory, which contains some of the required assembler code. 
+Also in this case, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** also in this indirect syscall poc. To do this, you will find a file called ``syscalls.asm`` in the indirect syscall loader poc directory, which contains some of the required assembler code. 
 
 #### Task 
-It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall dropper project and **complete the assembler code and C code** for the other three missing native APIs ``NtProtectVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
+It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall loader project and **complete the assembler code and C code** for the other three missing native APIs ``NtProtectVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
-If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **indirect syscall dropper poc**.
+If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **indirect syscall loader poc**.
 <details>
     <summary>Solution</summary>
 
@@ -232,7 +230,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 </details>
 
 #### Task
-We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall dropper. We also set Excluded from Build to no and Content to yes. 
+We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set Excluded from Build to no and Content to yes. 
      
 <details>
 <summary>Solution</summary> 
@@ -403,7 +401,7 @@ static LPVOID GetFunctionAddr(HMODULE module, DWORD myHash) {
 
 ### Main Function 
 #### Task 
-In the main function, the code is almost complete, but you need to complete or insert the hashes calculated earlier for the native function in the right place. Look at the code from the main function and check where the hash for each native function needs to be placed. This is very important for the next step or task, so that our indirect syscall dropper is finally able to retrieve the correct SSN for each function.
+In the main function, the code is almost complete, but you need to complete or insert the hashes calculated earlier for the native function in the right place. Look at the code from the main function and check where the hash for each native function needs to be placed. This is very important for the next step or task, so that our indirect syscall loader is finally able to retrieve the correct SSN for each function.
 <details>
 <summary>Code</summary>
     
