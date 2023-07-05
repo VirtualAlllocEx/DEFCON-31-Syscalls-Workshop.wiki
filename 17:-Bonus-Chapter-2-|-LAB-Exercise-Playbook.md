@@ -309,7 +309,7 @@ Based on this script, the idea is to create a file called hash.py and then calcu
 ```
 
 p align="center">
-<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d99c76f5-67de-4774-a941-50f39b02416f"> 
+<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e65c0b18-4ca7-4b8c-a477-298333a3d2c4"> 
     </p>
 </details>
 
@@ -327,7 +327,7 @@ NtWaitForSingleObject = 2060238558140
 ```
 
 <p align="center">
-<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/eddcf53a-38ef-4f35-8cc0-0e54f413e4b3"> 
+<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/54d3f37a-3505-48eb-888d-2d4d54ccc2ef"> 
     </p>
 
 </details>
@@ -558,8 +558,7 @@ INT_PTR GetsyscallInstr(LPVOID addr) {
 
 ```
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/24af69e9-44d1-49d0-93f6-9505a465dd84)
-   
+<img width="858" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1a079cc1-4d60-4cb0-9cb1-b43954562aa6">   
 </details>
 
 
