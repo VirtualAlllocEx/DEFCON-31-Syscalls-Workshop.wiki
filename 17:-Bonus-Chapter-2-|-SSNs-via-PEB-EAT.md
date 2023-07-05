@@ -11,10 +11,7 @@ There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically.
 
 In short, Hell's Gate and Hell's Hall go through the Process Environment Block (PEB) to get the base address from ntdll.dll without using the Windows APIs `GetModuleHandleA`. Then, at runtime, they dynamically retrieve the addresses from the native functions in ntdll.dll by parsing them from the Export Address Table (EAT) from ntdll.dll. In detail, the procedures and code is more complicated and needs to dig deeper into PEB etc. If you want to learn more about how Hell's Gate dynamically retrieves SSNs, I highly recommend taking a look at the official [Hell's Gater paper](https://github.com/am0nsec/HellsGate/blob/master/hells-gate.pdf) and also check out the following amazing [blog post](https://alice.climent-pommeret.red/posts/direct-syscalls-hells-halos-syswhispers2/) by Alice Clemment-Pommeret. You can also check out my blog post [Exploring Hell's Gate](https://redops.at/en/blog/exploring-hells-gate), which gives an in-depth look at the code of Hell's Gate step-by-step.
 
-In this tutorial the dynamic retrieval of SSNs will not be done via the Windows APIs `GetModuleHandleA` and `GetProcAddress`, instead we will use a combination of going through the Process Environment Block (PEB) and parsing the function addresses from the export directory of ntdll.dll. The same principle is used in Hell's Gate, but for the execution of direct syscalls, we will stay with indirect syscalls and build or complete the code for our own indirect syscall dropper.
-
-### Prerequisite
-- The code template for this tutorial to be completed by the student can be found here.
+In this tutorial the **dynamic retrieval of SSNs** will not be done via the Windows APIs `GetModuleHandleA` and `GetProcAddress`, instead we will use a combination of **going through the Process Environment Block (PEB)** and **parsing the function addresses from the export directory of ntdll.dll**. The same principle is used in Hell's Gate, but for the execution of direct syscalls, we will stay with indirect syscalls and build or complete the code for our own indirect syscall dropper. The code template for this tutorial can be found here. 
 
 
 ## Exercise Tasks: 
@@ -40,10 +37,10 @@ To get a better understanding of the code template, let's go through it step by 
 
 
 ### Header File
-Like the direct syscall and indirect syscall droppers from the previous chapters, we **no longer ask ntdll.dll** for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called **syscalls.h**. Additionally, if you look at the code for `syscalls.h` from this indirect syscall dropper, you will see that an addtional structure is defined for `LDR_MODULE`. 
+Again, we **no longer ask ntdll.dll** for the function definition of the native APIs we are using. Therefore, as we already know, we need to define or **directly implement** the structure for all four native functions in a header file. Again, the header file should be named **syscalls.h**. If you look at the code for `syscalls.h` from this Indirect Syscall POC and compare it with the Indirect Syscall POCs from the previous chapters, you will see that an additional structure is defined for `LDR_MODULE`, which is needed for the PEB walk.  
 
 #### Task
-The code for **syscalls.h** is already completed, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
+The code for **syscalls.h** is already complete and can be found in this code section, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
 
 <details>
 <summary>Code</summary>
@@ -153,7 +150,7 @@ extern "C" {         // This is to ensure that the names of the functions are no
 
 
 ### Assembly Instructions
-As in the direct syscall dropper, we do not want to ask ntdll.dll for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself.
+Also in case of this indirect syscall POC, we do not want to ask ntdll.dll for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. Because we are creating an indirect syscall POC we also want in this case, that the syscall instruction is executed from the memory of ntdll.dll and by this ntdll.dll for this thread is put onto the top of the callstack after execution. To do this, in this case the `syscall` instruction is replaced by `jmp qword ptr syscallInstr`.
 
 #### Task 
 Also in this case, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** also in this indirect syscall poc. To do this, you will find a file called ``syscalls.asm`` in the indirect syscall dropper poc directory, which contains some of the required assembler code. 
