@@ -25,4 +25,4 @@ From Red Team's perspective, the usermode hooking technique results in EDR makin
 - Indirect syscalls 
 - Direct syscalls 
 
-In this workshop we will focus on the **direct syscall** and **indirect syscall** technique, i.e. we will create a direct syscall and an indirect syscall shellcode dropper step by step. The basics of direct syscalls and usermode hookings should now be clear, and the development of the direct syscall dropper can begin. 
+In this workshop we will focus on the **direct syscall** and **indirect syscall** technique, i.e. we will create a direct syscall and an indirect syscall shellcode loader step by step. The basics of direct syscalls and usermode hookings should now be clear, and the development of the direct syscall loader can begin. 
