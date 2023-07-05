@@ -1,29 +1,29 @@
 ## LAB Exercise: Dynamically Retrieving SSNs via APIs
 
-In the first bonus chapter we want to improve our indirect syscall dropper. Until now, we had the limitation that our dropper would only work in the context of the Windows version that was used to debug the system service numbers (SSNs) for the used native functions ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. Why? Because to get the basics for direct and indirect syscalls, we have implemented the SSNs as hardcoded values in our assembly resource file. But normally, when we are preparing for a red team engagement, we do not know the Windows version of our target client. So we want to make our indirect syscall dropper a bit more flexible and instead of hardcoding the SSNs, we want to retrieve them dynamically at runtime from ntdll.dll. 
+In the first bonus chapter we want to improve our indirect syscall loader. Until now, we had the limitation that our loader would only work in the context of the Windows version that was used to debug the system service numbers (SSNs) for the used native functions ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. Why? Because to get the basics for direct and indirect syscalls, we have implemented the SSNs as hardcoded values in our assembly resource file. But normally, when we are preparing for a red team engagement, we do not know the Windows version of our target client. So we want to make our indirect syscall loader a bit more flexible and instead of hardcoding the SSNs, we want to retrieve them dynamically at runtime from ntdll.dll. 
 
-In this tutorial the dynamic retrieval of SSNs is done using the Windows APIs `GetModuleHandleA` and `GetProcAddress`. We have already used both APIs for the first time in the indirect syscall dropper with hardcoded SSNs to dynamically retrieve the address from the syscall instruction in the syscall stub from a function. In this case, we will use it to additionally dynamically retrieve the SSN for each native function we use in the code.
+In this tutorial the dynamic retrieval of SSNs is done using the Windows APIs `GetModuleHandleA` and `GetProcAddress`. We have already used both APIs for the first time in the indirect syscall loader with hardcoded SSNs to dynamically retrieve the address from the syscall instruction in the syscall stub from a function. In this case, we will use it to additionally dynamically retrieve the SSN for each native function we use in the code.
 
 ### Prerequisite 
 - Chapter 7 has been completed and you already have a working indirect syscall poc that currently uses hardcoded SSNs.
   
 
 ## Exercise Tasks: 
-### Improve your indirect syscall dropper to dynamically retrieve SSNs.
+### Improve your indirect syscall loader to dynamically retrieve SSNs.
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 |  1         | To implement the dynamic SSN retrieval functionality, you will need to complete the following tasks: <ul><li>Complete the missing code in the ``main`` code section</li><li>Complete the missing code in the ``syscalls.asm`` file</li></ul>                  |
 
-### Analyse the Dropper
+### Analyse the Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 2          | Use **x64dbg** to debug or analyse the dropper. <ul><li>What differences can you see between a dropper with hardcoded SSNs and a dropper that dynamically retrieves SSNs at runtime?</li></ul>                |
+| 2          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between a loader with hardcoded SSNs and a loader that dynamically retrieves SSNs at runtime?</li></ul>                |
 
 ## Visual Studio
-As mentioned, you will need an already working indirect syscall dropper poc by the end of chapter 7. Based on this, we want to improve our indirect syscall dropper to retrieve the SSNs dynamically at runtime, rather than hardcoding them.  
+As mentioned, you will need an already working indirect syscall loader poc by the end of chapter 7. Based on this, we want to improve our indirect syscall loader to retrieve the SSNs dynamically at runtime, rather than hardcoding them.  
   
 ### Start Address Native Function
-In order to be able to dynamically retrieve the SSN for each of the native functions used in our code, we first need to define a pointer to a function that holds the start address of that function. If you remember, this part of the code was already implemented in the chapter where we built the indirect syscall dropper, because we used the same principle to get the address for the syscall instruction of each function. That part of the code in the main code is already implemented.  
+In order to be able to dynamically retrieve the SSN for each of the native functions used in our code, we first need to define a pointer to a function that holds the start address of that function. If you remember, this part of the code was already implemented in the chapter where we built the indirect syscall loader, because we used the same principle to get the address for the syscall instruction of each function. That part of the code in the main code is already implemented.  
 <details>
 <summary>Code</summary>
     
@@ -134,9 +134,9 @@ END  ; End of the module
 </details>
 
 #### Task  
-It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall dropper project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
+It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall loader project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
-If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **direct syscall dropper poc**. 
+If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **direct syscall loader poc**. 
     
 <details>
     <summary>Solution</summary>
@@ -195,9 +195,9 @@ END  ; End of the module
 
   
 
-## Dropper Analysis: x64dbg 
-The first step is to run your direct syscall dropper, check that the .exe is running and that a stable meterpreter C2 channel is open. 
-Then we open x64dbg and attach to the running process, note that if you open the indirect syscall dropper directly in x64dbg, you need to run the assembly first.
+## Loader Analysis: x64dbg 
+The first step is to run your direct syscall loader, check that the .exe is running and that a stable meterpreter C2 channel is open. 
+Then we open x64dbg and attach to the running process, note that if you open the indirect syscall loader directly in x64dbg, you need to run the assembly first.
      
 <details>
 <p align="center">
@@ -209,7 +209,7 @@ Then we open x64dbg and attach to the running process, note that if you open the
 </details>
 
 #### Task  
-Now we want to analyse the dropper with x64dbg. We also want to compare the results with the dropper that uses hardcoded SSNs. What results do you expect?
+Now we want to analyse the loader with x64dbg. We also want to compare the results with the loader that uses hardcoded SSNs. What results do you expect?
 <details>
 <summary>Results</summary>
 
