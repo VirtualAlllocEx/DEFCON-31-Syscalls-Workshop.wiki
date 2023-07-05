@@ -581,6 +581,7 @@ Then we open x64dbg and attach to the running process, note that if you open the
 #### Task  
 Try to analyse the disassembled code with x64dbg, what parts of the code can you identify?
 <details>
+<summary>Results</summary>
 
 For each native function used in the main function, we can identify the code where `GetFunctionAddr` is called to calculate the (absolute) address of the corresponding function in memory of ntdll.dll. Furthermore, we can observe the section where the functions `PrepareSSN` and `PrepareSyscallInst` are called.  
 
@@ -588,7 +589,6 @@ For each native function used in the main function, we can identify the code whe
 </details>
 
 
-<summary>Results</summary>
 
 ## Summary:
 - Made the transition from dynamically retrieving SSNs via APIs to retrieving them via walking the PEB and EAT parsing of ntdll.dll. 
