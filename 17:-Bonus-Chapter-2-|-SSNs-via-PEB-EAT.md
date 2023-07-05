@@ -328,9 +328,10 @@ NtWaitForSingleObject = 2060238558140
 
 ```
 
-p align=<"center">
+<p align="center">
 <img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/eddcf53a-38ef-4f35-8cc0-0e54f413e4b3"> 
     </p>
+
 </details>
 
 
