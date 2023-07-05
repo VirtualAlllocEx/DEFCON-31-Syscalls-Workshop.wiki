@@ -28,7 +28,7 @@ However, for this tutorial, we will create our own indirect syscall dropper that
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 | 1          | Download the indirect syscall dropper poc from the code section of this chapter.                 |
-| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall dropper by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li><li>Fill in the correct byth length for the `UP' and `DOWN' definitions at the top of the code.</ul>                |
+| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall dropper by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li><li>Fill in the correct byth length for the `UP` and `DOWN` definitions at the top of the code.</ul>                |
 | 3          | Create a staged x64 meterpreter shellcode with msfvenom, copy it to the poc and compile the poc.                |
 | 4          | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 5          | Run your compiled .exe and check that a stable command and control channel opens.                 |
@@ -37,6 +37,124 @@ However, for this tutorial, we will create our own indirect syscall dropper that
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 | 6          | Use **x64dbg** to debug or analyse the dropper. <ul><li>What differences can you see between this dropper which dynamicall retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the dropper from the chapter before which uses `GetModuleHandleA` and `GetProcAddress` ?</li></ul>                   |
+
+
+
+## Visual Studio
+To get a better understanding of the code template, let's go through it step by step. If you need to complete a section of code, it will be marked as a task.
+
+
+### Header File
+Again, we **no longer ask ntdll.dll** for the function definition of the native APIs we are using. Therefore, as we already know, we need to define or **directly implement** the structure for all four native functions in a header file. Again, the header file should be named **syscalls.h**. If you look at the code for `syscalls.h` from this Indirect Syscall POC and compare it with the Indirect Syscall POCs from the previous chapters, you will see that an additional structure is defined for `LDR_MODULE`, which is needed for the PEB walk.  
+
+#### Task
+The code for **syscalls.h** is already complete and can be found in this code section, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
+
+<details>
+<summary>Code</summary>
+
+```C++
+
+#ifndef _SYSCALLS_H  // If _SYSCALLS_H is not defined then define it and the contents below. This is to prevent double inclusion.
+#define _SYSCALLS_H  // Define _SYSCALLS_H
+
+#include <windows.h>  // Include the Windows API header
+
+#ifdef __cplusplus   // If this header file is included in a C++ file, then this section will be true
+extern "C" {         // This is to ensure that the names of the functions are not mangled by the C++ compiler and are in C linkage format
+#endif
+
+    EXTERN_C VOID PrepareSSN(DWORD SSN);
+
+    EXTERN_C NTSTATUS NtAllocateVirtualMemory(
+        HANDLE    ProcessHandle,
+        PVOID* BaseAddress,
+        ULONG_PTR ZeroBits,
+        PSIZE_T   RegionSize,
+        ULONG     AllocationType,
+        ULONG     Protect
+    );
+
+    EXTERN_C NTSTATUS NtProtectVirtualMemory(
+        IN HANDLE ProcessHandle,
+        IN OUT PVOID* BaseAddress,
+        IN OUT PSIZE_T RegionSize,
+        IN ULONG NewProtect,
+        OUT PULONG OldProtect);
+
+    EXTERN_C NTSTATUS NtCreateThreadEx(
+        OUT PHANDLE hThread,
+        IN ACCESS_MASK DesiredAccess,
+        IN PVOID ObjectAttributes,
+        IN HANDLE ProcessHandle,
+        IN PVOID lpStartAddress,
+        IN PVOID lpParameter,
+        IN ULONG Flags,
+        IN SIZE_T StackZeroBits,
+        IN SIZE_T SizeOfStackCommit,
+        IN SIZE_T SizeOfStackReserve,
+        OUT PVOID lpBytesBuffer
+    );
+
+    EXTERN_C NTSTATUS NtWaitForSingleObject(
+        IN HANDLE         Handle,
+        IN BOOLEAN        Alertable,
+        IN PLARGE_INTEGER Timeout
+    );
+
+
+    struct LDR_MODULE {
+        LIST_ENTRY e[3];
+        HMODULE base;
+        void* entry;
+        UINT size;
+        UNICODE_STRING dllPath;
+        UNICODE_STRING dllname;
+    };
+
+    EXTERN_C VOID PrepareSSN(DWORD SSN);
+    EXTERN_C VOID PrepareSyscallInst(INT_PTR syscallInstr);
+
+    EXTERN_C NTSTATUS NtCreateFile(
+        PHANDLE            FileHandle,
+        ACCESS_MASK        DesiredAccess,
+        POBJECT_ATTRIBUTES ObjectAttributes,
+        PIO_STATUS_BLOCK   IoStatusBlock,
+        PLARGE_INTEGER     AllocationSize,
+        ULONG              FileAttributes,
+        ULONG              ShareAccess,
+        ULONG              CreateDisposition,
+        ULONG              CreateOptions,
+        PVOID              EaBuffer,
+        ULONG              EaLength
+    );
+
+#ifdef __cplusplus  // End of the 'extern "C"' block if __cplusplus was defined
+}
+#endif
+
+#endif // _SYSCALLS_H  // End of the _SYSCALLS_H definition
+```
+
+</details> 
+
+
+
+
+<details>
+<summary>Solution</summary>   
+    <p align="center">
+<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f64aaed2-aea6-4999-88ce-875520f435dc"> 
+    </p>
+    <p align="center">   
+    <img width="800" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/b519f980-1b34-4a89-8baf-acafdd45a776">
+    </p>
+    <p align="center">
+    <img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6dd8919f-6594-453c-a9d0-e530df79606f">
+    </p>
+</details> 
+
+
 
 
 
