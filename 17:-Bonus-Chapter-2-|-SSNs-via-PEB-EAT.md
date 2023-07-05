@@ -40,12 +40,10 @@ To get a better understanding of the code template, let's go through it step by 
 
 
 ### Header File
-Like the direct syscall dropper, we **no longer ask ntdll.dll** for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called **syscalls.h**. 
+Like the direct syscall and indirect syscall droppers from the previous chapters, we **no longer ask ntdll.dll** for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called **syscalls.h**.Additionally, if you look at the code for `syscalls.h` from this indirect syscall dropper, you will see that an addtional structure is defined for `LDR_MODULE`. 
 
 #### Task
-The **syscalls.h file does not currently exist** in the syscall poc folder, your **task** is to add a new header file named syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the header ``syscalls.h`` in the main code. 
-     
-Additional information if you want to check the function definition manually should be available in the Microsoft documentation, e.g. for [NtAllocateVirtualMemory](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory). 
+The code for **syscalls.h** is already completed, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
 
 <details>
 <summary>Code</summary>
