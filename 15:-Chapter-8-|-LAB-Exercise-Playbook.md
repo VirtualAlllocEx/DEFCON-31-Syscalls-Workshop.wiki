@@ -1,19 +1,19 @@
 ## LAB Exercise: Stack or Memory Analysis
-In this exercise we will focus on call stack analysis and compare the call stacks of all the droppers. We will compare the techniques of direct and indirect syscalls in the context of EDR evasion. We will look at why direct syscalls can be detected by EDRs (depending on the EDR), how indirect syscalls can help in this case, and the limitations of indirect syscalls. 
+In this exercise we will focus on call stack analysis and compare the call stacks of all the loaders. We will compare the techniques of direct and indirect syscalls in the context of EDR evasion. We will look at why direct syscalls can be detected by EDRs (depending on the EDR), how indirect syscalls can help in this case, and the limitations of indirect syscalls. 
 
-The main part of this exercise is about how EDRs can use or **analyse** the callstack of a dropper, or more precisely a function, to check whether the return address appears to be legitimate or not. In this chapter we will analyse the callstack of each dropper (Win32, Native, Direct Syscalls and Indirect Syscalls). You can use **Process Hacker** to analyse the callstack. For the tasks in this chapter, you can use the droppers you created in the previous chapters. If you were not able to create all the droppers from the previous chapters, you will find all the completed pocs in the code section of this chapter.
+The main part of this exercise is about how EDRs can use or **analyse** the callstack of a loader, or more precisely a function, to check whether the return address appears to be legitimate or not. In this chapter we will analyse the callstack of each loader (Win32, Native, Direct Syscalls and Indirect Syscalls). You can use **Process Hacker** to analyse the callstack. For the tasks in this chapter, you can use the loaders you created in the previous chapters. If you were not able to create all the loaders from the previous chapters, you will find all the completed pocs in the code section of this chapter.
 
 ## Exercise Tasks: 
-### Analyse and Compare Droppers
+### Analyse and Compare Loaders
 | Task Nr.    | Task Description |
 | :---:       | ---              |
 | 1           | Run a standard application such as cmd.exe and analyse the call stack.                 |
-| 2           | Run your win32, native, direct syscall and indirect syscall droppers. Compare their call stacks with each other, and also with cmd.exe's stack. Which do you think has the most legitimate call stack?                  |
-| 3           | Based on your call stack analysis, why might indirect syscalls help bypass return address checking EDRs compared to direct syscall droppers?                 |
-| 4           | Compare the callstack between the native dropper and the indirect syscall dropper. Could the native dropper also be used to bypass EDRs?                  |
+| 2           | Run your win32, native, direct syscall and indirect syscall loaders. Compare their call stacks with each other, and also with cmd.exe's stack. Which do you think has the most legitimate call stack?                  |
+| 3           | Based on your call stack analysis, why might indirect syscalls help bypass return address checking EDRs compared to direct syscall loaders?                 |
+| 4           | Compare the callstack between the native loader and the indirect syscall loader. Could the native loader also be used to bypass EDRs?                  |
 
 ### Reference IOCs
-Before we start the call stack analysis exercises, what are the Indicators of Compromise (IOCs) that might help us identify malware in memory, or that might be used by EDR vendors to identify malware? You can use these IOCs as a guide to identify IOCs in your droppers.
+Before we start the call stack analysis exercises, what are the Indicators of Compromise (IOCs) that might help us identify malware in memory, or that might be used by EDR vendors to identify malware? You can use these IOCs as a guide to identify IOCs in your loaders.
 
 - The syscall and return statement should always be executed from a memory region in ntdll.dll, so that when the shellcode execution is complete, ``ntdll.dll`` is placed on top of the stack as the last element with the lowest memory address.
 
@@ -32,7 +32,7 @@ As additional information, not directly an IOC in the context of the call stack 
 
 ## Default Application Call Stack
 #### Task
-As a first step, we want to compare the call stack of a standard application like cmd.exe with the call stack of the Win32 dropper. So we need to run an instance of cmd.exe and the win32 dropper and take a look at the call stack, more specifically we want to take a look at the stack frames from the main function. As mentioned earlier, we want to use Process Hacker to analyse the call stack. To see how Process Hacker can be used for call stack analysis, check out the detail section below. 
+As a first step, we want to compare the call stack of a standard application like cmd.exe with the call stack of the Win32 loader. So we need to run an instance of cmd.exe and the win32 loader and take a look at the call stack, more specifically we want to take a look at the stack frames from the main function. As mentioned earlier, we want to use Process Hacker to analyse the call stack. To see how Process Hacker can be used for call stack analysis, check out the detail section below. 
 
 <details>
 <p align="center">
@@ -51,18 +51,18 @@ Then we select a thread, again we can double click or right click and select Ins
 Next we can see the stack frames of the thread. At the top of the stack we can see the last element, and at the bottom the first element. When we say that the stack "grows down", it's important to understand that we're talking about the direction in memory addresses, not a physical direction. On most systems, including Windows, the stack grows from higher to lower memory addresses. This is often described as "down" because if you think of memory addresses laid out from lowest to highest (as in a memory map), then the stack grows from the bottom of this diagram to the top.To be clear, the stack in Windows grows from higher to lower memory addresses. This can be described as the stack growing "down" in memory. However, the "top" of the stack is the current end where operations are taking place, which is at a lower memory address than the "bottom" of the stack.
 
 ### Default Application Results
-When analysing the win32 dropper with Process Hacker, we were **unable to identify any IOCs**. This sounds logical, but let's write down our findings anyway. 
+When analysing the win32 loader with Process Hacker, we were **unable to identify any IOCs**. This sounds logical, but let's write down our findings anyway. 
 - No native functions executed outside of ``ntdll.dll`` memory
 - The ntdll.dll is on top of the call stack and is an indicator of a legitimate stack.
 - No unbacked memory regions 
 - No RWX regions in the .text section   
   
-These results from analysing the default application can be used as a **reference or guide** when analysing your shellcode droppers.  
+These results from analysing the default application can be used as a **reference or guide** when analysing your shellcode loaders.  
 </details>
 
-## Win32 Dropper Analysis
+## Win32-API Loader Analysis
 #### Task 
-In this step we want to analyse the call stack from the win32 dropper and compare it with the call stack from cmd.exe in the previous step. Remember that in the win32 dropper the control flow is ``dropper.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? In case of the win32 dropper we want to analyse the main thread (mainCRTStartup). By analysing the win32 dropper and comparing it to cmd.exe, the following results can be observed. 
+In this step we want to analyse the call stack from the Win32-API loader and compare it with the call stack from cmd.exe in the previous step. Remember that in the Win32-API loader the control flow is ``loader.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? In case of the Win32-API loader we want to analyse the main thread (mainCRTStartup). By analysing the Win32-API loader and comparing it to cmd.exe, the following results can be observed. 
 
 <details>
 <summary>Results</summary>
@@ -71,22 +71,22 @@ In this step we want to analyse the call stack from the win32 dropper and compar
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/30c4524d-115d-45a3-8123-bc310d7a08ca" width="45%"/>
 </p>
   
-Due to the technical principle of the Win32 dropper, the call stack or the order of the stack frames looks legitimate. The ``ntdll.dll`` is placed on top of the stack and is an indicator that the return is being executed from memory of the ntdll.dll. Also, the Win32 API is executed from memory of ``kernel32.dll`` or ``kernelbase.dll`` and the native function ``ZwWaitForSingleObject`` is executed from memory of ``ntdll.dll``. Both of these observations are indicators of non-malicious behaviour. 
+Due to the technical principle of the Win32-API loader, the call stack or the order of the stack frames looks legitimate. The ``ntdll.dll`` is placed on top of the stack and is an indicator that the return is being executed from memory of the ntdll.dll. Also, the Win32 API is executed from memory of ``kernel32.dll`` or ``kernelbase.dll`` and the native function ``ZwWaitForSingleObject`` is executed from memory of ``ntdll.dll``. Both of these observations are indicators of non-malicious behaviour. 
   
-From this point of view we could say that this is a stack with high legitimacy and should be good to go to bypass an EDR in the context of the return address check in the call stack. But don't forget that as soon as an EDR uses use mode hooking or a similar mechanism to analyse executed code in the context of APIs - and this is more or less always the case today - your win32 dropper will normally be detected by the EDR.
+From this point of view we could say that this is a stack with high legitimacy and should be good to go to bypass an EDR in the context of the return address check in the call stack. But don't forget that as soon as an EDR uses use mode hooking or a similar mechanism to analyse executed code in the context of APIs - and this is more or less always the case today - your Win32-API loader will normally be detected by the EDR.
   
 ![07](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ee90fc4e-d814-4fbc-b71f-07755409febd) 
   
-Looking at the memory regions of the win32 api dropper, things get more interesting. Perhaps not a strong indicator, but still useful, we can identify the meterpreter payload in memory. The default meterpreter stage is about 4kb and the stage loaded afterwards is about 200kb. By analysing these in-memory regions, we will see that we could identify two clear IOCs that lead to two malicious in-memory behaviours.
+Looking at the memory regions of the Win32-API loader, things get more interesting. Perhaps not a strong indicator, but still useful, we can identify the meterpreter payload in memory. The default meterpreter stage is about 4kb and the stage loaded afterwards is about 200kb. By analysing these in-memory regions, we will see that we could identify two clear IOCs that lead to two malicious in-memory behaviours.
 - Unbacked memory regions
 - RWX commited private memory in .text section
 </details>
 
   
   
-## Native Dropper Analysis
+## NTAPI-Loader Analysis
 #### Task
-In this step we want to analyse the call stack from the native dropper and compare it with the call stack from the win32 dropper in the previous step. Remember that in the native dropper the control flow is ``dropper.exe`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the native dropper, the following results can be observed.  
+In this step we want to analyse the call stack from the NTAPI-Loader and compare it with the call stack from the Win32-API loader in the previous step. Remember that in the NTAPI-Loader the control flow is ``loader.exe`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the NTAPI-Loader, the following results can be observed.  
 <details>
 <summary>Results</summary>
 <p align="center">  
@@ -94,13 +94,13 @@ In this step we want to analyse the call stack from the native dropper and compa
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2a623df0-0cb0-47b8-ac6d-7078a6c1e2f4" width="45%"/>
 </p>
   
-Comparing the call stack from the native dropper with the stack from the Win32 dropper or the default application, the call stack doesn't look totally weird in this case either. In my opinion a possible IOC could be that ``ZwWaitForSingleObject`` is executed directly without or before using the corresponding Win32 API ``WaitForSingleObject``. In the context of ``ZwWaitForSingleObject`` I would say it could be a possible IOC. But in general, it's not uncommon for some native Windows function to be executed directly from ``ntdll.dll`` memory.
+Comparing the call stack from the NTAPI-Loader with the stack from the Win32-API loader or the default application, the call stack doesn't look totally weird in this case either. In my opinion a possible IOC could be that ``ZwWaitForSingleObject`` is executed directly without or before using the corresponding Win32 API ``WaitForSingleObject``. In the context of ``ZwWaitForSingleObject`` I would say it could be a possible IOC. But in general, it's not uncommon for some native Windows function to be executed directly from ``ntdll.dll`` memory.
   
-Also in this case I would say, from this point of view we could say that this is a stack with high legitimacy and should be good to go to bypass an EDR in the context of the return address check in the call stack. But don't forget that as soon as an EDR uses use mode hooking or a similar mechanism to analyse executed code in the context of APIs - and this is more or less always the case today - also your native dropper will normally be detected by the EDR.  
+Also in this case I would say, from this point of view we could say that this is a stack with high legitimacy and should be good to go to bypass an EDR in the context of the return address check in the call stack. But don't forget that as soon as an EDR uses use mode hooking or a similar mechanism to analyse executed code in the context of APIs - and this is more or less always the case today - also your NTAPI-Loader will normally be detected by the EDR.  
        
 ![10](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/dd2a84cd-8af1-434d-96fb-6cab97389a0e)
   
-Also in case of the native dropper, in context of the memory regions we could identify the same IOCs as with the win32 dropper.The default meterpreter stage is about 4kb and the stage loaded afterwards is about 200kb. By analysing these in-memory regions, we will see that we could identify two clear IOCs that lead to two malicious in-memory behaviours.
+Also in case of the NTAPI-Loader, in context of the memory regions we could identify the same IOCs as with the Win32-API loader.The default meterpreter stage is about 4kb and the stage loaded afterwards is about 200kb. By analysing these in-memory regions, we will see that we could identify two clear IOCs that lead to two malicious in-memory behaviours.
 - Unbacked memory regions
 - RWX commited private memory in .text section
 </details>  
@@ -108,9 +108,9 @@ Also in case of the native dropper, in context of the memory regions we could id
 
 
 
-## Direct Syscall Dropper Analysis
+## Direct Syscall Loader Analysis
 #### Task
-In this step we want to analyse the call stack from the direct syscall dropper and compare it. Remember that in the direct syscall dropper the whole syscall stub from the used native function is directly implemented in to the dropper itself and because of this the control flow is ``dropper.exe`` -> ``syscall``. Based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall dropper, the following results can be observed.  
+In this step we want to analyse the call stack from the direct syscall loader and compare it. Remember that in the direct syscall loader the whole syscall stub from the used native function is directly implemented in to the loader itself and because of this the control flow is ``loader.exe`` -> ``syscall``. Based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall loader, the following results can be observed.  
 
 <details>
 <summary>Results</summary>
@@ -123,23 +123,23 @@ In this step we want to analyse the call stack from the direct syscall dropper a
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8f80cb87-3396-42d3-9969-06e9d98a5fc1" width="45%"/>
 </p>  
   
-Comparing the call stack from the direct syscall dropper with the call stack from the win32 dropper or the native dropper, we could observe that the call stack from the direct syscall dropper looks totally weird. The following clear IOCs can be observed.
+Comparing the call stack from the direct syscall loader with the call stack from the Win32-API loader or the NTAPI-Loader, we could observe that the call stack from the direct syscall loader looks totally weird. The following clear IOCs can be observed.
   
 - The return from the native function ``ZwWaitForSingleObject`` is not executed in the memory of ntdll.dll, otherwise we would find ``ntdll.dll`` at the top of the stack, or more precisely we would find the stack frame ``ntdll.dll!ZwWaitForSingleObject`` at the top of the call stack. Instead, the return comes from a memory region in the assembly (.exe) itself, which is a 100% IOC for illegitimate behaviour.
   
 - Furthermore in context of ``ZwWaitForSingleObject`` we are not able to identify the usage from corresponding Win32 API ``WaitForSingleObject`` before the native function is ``ZwWaitForSingleObject`` is executed. 
   
 Based on these IOCs, and depending on the EDR you are facing, your payload will be detected in memory with a very high probability.  
-As we also use the same x64 staged meterpreter payload for the direct syscall dropper, we have the same IOCs in the context of analysing the memory regions. 
+As we also use the same x64 staged meterpreter payload for the direct syscall loader, we have the same IOCs in the context of analysing the memory regions. 
 - Unbacked memory regions
 - RWX commited private memory in .text section
 </details>  
 
 
 
-## Indirect Syscall Dropper Analysis
+## Indirect Syscall Loader Analysis
 #### Task
-In this step we want to analyse and compare the call stack from the indirect syscall dropper. Remember that in the indirect syscall dropper only part of the syscall stub from a native function is implemented directly into the dropper itself. The ``syscall`` instruction is replaced by ``jmp qwrd ptr``, so we jump into memory from ``ntdll.dll`` and execute the syscall and return instruction from that memory region. Based on this, what should we expect or how should the order of the stack frames look like? Again, we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall dropper, the following results can be observed.
+In this step we want to analyse and compare the call stack from the indirect syscall loader. Remember that in the indirect syscall loader only part of the syscall stub from a native function is implemented directly into the loader itself. The ``syscall`` instruction is replaced by ``jmp qwrd ptr``, so we jump into memory from ``ntdll.dll`` and execute the syscall and return instruction from that memory region. Based on this, what should we expect or how should the order of the stack frames look like? Again, we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall loader, the following results can be observed.
 
 <details>
 <summary>Results</summary>
@@ -151,11 +151,11 @@ In this step we want to analyse and compare the call stack from the indirect sys
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/bec55311-557e-4ac6-b5e9-079167543c33" width="45%"/>
 </p>  
   
-If we compare the call stack from the indirect syscall dropper with the call stack from the direct syscall dropper, we can see that the call stack looks completely different. Furthermore, if we compare the indirect syscall call stack with the legitimate stack from cmd.exe, we can see that the stack from the indirect syscall dropper has a good level of legitimacy. Compared to the direct syscall dropper we got rid of the following IOCs. 
+If we compare the call stack from the indirect syscall loader with the call stack from the direct syscall loader, we can see that the call stack looks completely different. Furthermore, if we compare the indirect syscall call stack with the legitimate stack from cmd.exe, we can see that the stack from the indirect syscall loader has a good level of legitimacy. Compared to the direct syscall loader we got rid of the following IOCs. 
 
   - The return from the native function ``ZwWaitForSingleObject`` is executed in the memory of ``ntdll.dll``, so this puts ``ntdll.dll`` at the top of the stack and leads to legitimate behaviour compared to the legitimate stack of cmd.exe.
 
-This means that by replacing direct syscalls with indirect syscalls, we can successfully fake or spoof the return address of a native function that we use in our indirect syscall dropper, and based on that, and depending on the EDR, we can bypass the return address check of an EDR.
+This means that by replacing direct syscalls with indirect syscalls, we can successfully fake or spoof the return address of a native function that we use in our indirect syscall loader, and based on that, and depending on the EDR, we can bypass the return address check of an EDR.
  
 Don`t forget in the context of the meterpreter payload used you will still be using a high proabality detected by the EDR, based on the memory region IOCs from before. 
 - Unbacked memory regions
