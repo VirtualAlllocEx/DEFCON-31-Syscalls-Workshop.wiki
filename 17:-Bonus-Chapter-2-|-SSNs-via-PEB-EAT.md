@@ -38,6 +38,119 @@ In this tutorial the dynamic retrieval of SSNs will not be done via the Windows 
 ## Visual Studio
 To get a better understanding of the code template, let's go through it step by step. If you need to complete a section of code, it will be marked as a task.
 
+
+### Header File
+Like the direct syscall dropper, we **no longer ask ntdll.dll** for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called **syscalls.h**. 
+
+#### Task
+The **syscalls.h file does not currently exist** in the syscall poc folder, your **task** is to add a new header file named syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the header ``syscalls.h`` in the main code. 
+     
+Additional information if you want to check the function definition manually should be available in the Microsoft documentation, e.g. for [NtAllocateVirtualMemory](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory). 
+
+<details>
+<summary>Code</summary>
+
+```C++
+
+#ifndef _SYSCALLS_H  // If _SYSCALLS_H is not defined then define it and the contents below. This is to prevent double inclusion.
+#define _SYSCALLS_H  // Define _SYSCALLS_H
+
+#include <windows.h>  // Include the Windows API header
+
+#ifdef __cplusplus   // If this header file is included in a C++ file, then this section will be true
+extern "C" {         // This is to ensure that the names of the functions are not mangled by the C++ compiler and are in C linkage format
+#endif
+
+    EXTERN_C VOID PrepareSSN(DWORD SSN);
+
+    EXTERN_C NTSTATUS NtAllocateVirtualMemory(
+        HANDLE    ProcessHandle,
+        PVOID* BaseAddress,
+        ULONG_PTR ZeroBits,
+        PSIZE_T   RegionSize,
+        ULONG     AllocationType,
+        ULONG     Protect
+    );
+
+    EXTERN_C NTSTATUS NtProtectVirtualMemory(
+        IN HANDLE ProcessHandle,
+        IN OUT PVOID* BaseAddress,
+        IN OUT PSIZE_T RegionSize,
+        IN ULONG NewProtect,
+        OUT PULONG OldProtect);
+
+    EXTERN_C NTSTATUS NtCreateThreadEx(
+        OUT PHANDLE hThread,
+        IN ACCESS_MASK DesiredAccess,
+        IN PVOID ObjectAttributes,
+        IN HANDLE ProcessHandle,
+        IN PVOID lpStartAddress,
+        IN PVOID lpParameter,
+        IN ULONG Flags,
+        IN SIZE_T StackZeroBits,
+        IN SIZE_T SizeOfStackCommit,
+        IN SIZE_T SizeOfStackReserve,
+        OUT PVOID lpBytesBuffer
+    );
+
+    EXTERN_C NTSTATUS NtWaitForSingleObject(
+        IN HANDLE         Handle,
+        IN BOOLEAN        Alertable,
+        IN PLARGE_INTEGER Timeout
+    );
+
+
+    struct LDR_MODULE {
+        LIST_ENTRY e[3];
+        HMODULE base;
+        void* entry;
+        UINT size;
+        UNICODE_STRING dllPath;
+        UNICODE_STRING dllname;
+    };
+
+    EXTERN_C VOID PrepareSSN(DWORD SSN);
+    EXTERN_C VOID PrepareSyscallInst(INT_PTR syscallInstr);
+
+    EXTERN_C NTSTATUS NtCreateFile(
+        PHANDLE            FileHandle,
+        ACCESS_MASK        DesiredAccess,
+        POBJECT_ATTRIBUTES ObjectAttributes,
+        PIO_STATUS_BLOCK   IoStatusBlock,
+        PLARGE_INTEGER     AllocationSize,
+        ULONG              FileAttributes,
+        ULONG              ShareAccess,
+        ULONG              CreateDisposition,
+        ULONG              CreateOptions,
+        PVOID              EaBuffer,
+        ULONG              EaLength
+    );
+
+#ifdef __cplusplus  // End of the 'extern "C"' block if __cplusplus was defined
+}
+#endif
+
+#endif // _SYSCALLS_H  // End of the _SYSCALLS_H definition
+
+
+<details>
+<summary>Solution</summary>   
+    <p align="center">
+<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f64aaed2-aea6-4999-88ce-875520f435dc"> 
+    </p>
+    <p align="center">   
+    <img width="800" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/b519f980-1b34-4a89-8baf-acafdd45a776">
+    </p>
+    <p align="center">
+    <img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6dd8919f-6594-453c-a9d0-e530df79606f">
+    </p>
+</details> 
+
+
+
+
+
+
 ### NTAPI Name to Hash
 Later in the code, we will see that to get the SSNs from the export directory of ntdll.dll, we need to go through the whole directory and get 
 the names of the functions. To make this quicker, the following hash function is used in the code to convert the function names to hashes later.
