@@ -557,8 +557,9 @@ INT_PTR GetsyscallInstr(LPVOID addr) {
 
 
 ```
-
-<img width="858" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1a079cc1-4d60-4cb0-9cb1-b43954562aa6">   
+<p align="center">
+<img width="900" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/1a079cc1-4d60-4cb0-9cb1-b43954562aa6"> 
+</p>  
 </details>
 
 
