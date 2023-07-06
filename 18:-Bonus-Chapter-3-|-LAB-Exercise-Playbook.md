@@ -4,6 +4,9 @@ In the last bonus chapter we further developed our indirect syscall loader and s
 
 Remember why we use direct or indirect syscalls in the first place? Because if an EDR uses user mode hooks, we want to bypass those hooks. But if we do not hardcode the SSNs in our POC - because we usually do not know which version of Windows is running on our target - we have to retrieve the SSNs dynamically at runtime. But if the EDR hooks some or all of the native functions we use in our POC, we run into a bit of a chicken/egg problem. And why is that? Because if the EDR hooks the native function and we would try to retrieve the SSN dynamically, we would end up running into the hook and not retrieving the SSN. 
 
+<img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/cefdb3e9-cbdc-4e13-bc2a-3d2ebc952610">
+
+
 Therefore smart people developed new techniques or POCs to solve also that problem. 
 - In context of direct syscalls Halos Gate by Reenz0h from @SEKTOR7net
 - In context of direct syscalls [TartarusGate](https://github.com/trickster0/TartarusGate) by trickster0
