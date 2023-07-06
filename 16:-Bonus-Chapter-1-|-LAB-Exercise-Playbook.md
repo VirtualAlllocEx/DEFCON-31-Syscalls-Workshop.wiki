@@ -13,11 +13,14 @@ In this tutorial the dynamic retrieval of SSNs is done using the Windows APIs `G
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 |  1         | To implement the dynamic SSN retrieval functionality, you will need to complete the following tasks: <ul><li>Complete the missing code in the ``main`` code section</li><li>Complete the missing code in the ``syscalls.asm`` file</li></ul>                  |
+| 2          | Create a staged x64 meterpreter shellcode with msfvenom, copy it to the poc and compile the poc.                |
+| 3          | Create and run a staged x64 meterpreter listener using msfconsole.                 |
+| 4          | Run your compiled .exe and check that a stable command and control channel opens.                 |
 
 ### Analyse the Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 2          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between a loader with hardcoded SSNs and a loader that dynamically retrieves SSNs at runtime?</li></ul>                |
+| 5          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between a loader with hardcoded SSNs and a loader that dynamically retrieves SSNs at runtime?</li></ul>                |
 
 ## Visual Studio
 As mentioned, you will need an already working indirect syscall loader poc by the end of chapter 7. Based on this, we want to improve our indirect syscall loader to retrieve the SSNs dynamically at runtime, rather than hardcoding them.  
