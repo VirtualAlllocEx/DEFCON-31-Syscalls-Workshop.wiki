@@ -1,3 +1,3 @@
 <p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/57a510d5-bd26-455c-a050-fdec797f391d" width="250">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4cae475d-b914-491c-bf22-8fc785d495ad" width="230">
 </p>
