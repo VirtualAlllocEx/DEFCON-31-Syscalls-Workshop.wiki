@@ -6,6 +6,8 @@ Related to the Win32-API loader, in this exercise we will make the second modifi
      
 </details>
 
+The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/03_Chapter_3_POC/DSC-Loader).
+
 ## Exercise Tasks: 
 ### Build Direct Syscall Loader
 | Task Nr.  | Task Description |
