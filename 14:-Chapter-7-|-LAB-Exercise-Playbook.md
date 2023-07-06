@@ -7,9 +7,9 @@ That means, our goal is  and implement the required syscalls or syscall stubs fr
 
 ![01](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a501db33-f6d4-429f-947f-4ceefeb91393)
 
-The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/04_Chapter_4_POC/IDSC-Loader).
-
 </details>
+
+The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/04_Chapter_4_POC/IDSC-Loader).
 
 ## Exercise Tasks: 
 ### Build Indirect Syscall Loader
