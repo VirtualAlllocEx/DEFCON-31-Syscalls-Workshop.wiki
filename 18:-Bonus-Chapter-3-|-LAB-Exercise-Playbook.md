@@ -642,6 +642,33 @@ You will also need to use x64dbg to find out the length of the `x64 syscall stub
 
 </details>
 
+
+
+## Loader Analysis: x64dbg 
+The first step is to run your direct syscall loader, check that the .exe is running and that a stable meterpreter C2 channel is open. 
+Then we open x64dbg and attach to the running process, note that if you open the indirect syscall loader directly in x64dbg, you need to run the assembly first.
+     
+<details>
+<p align="center">
+<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/91fdb608-8ae0-4f8a-add7-0b848f0790b2">
+</p>
+<p align="center">
+<img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/62d42492-73ca-4124-91a1-2cc64567cce3">
+</p>
+</details>
+
+#### Task  
+Now we want to analyse the loader with x64dbg. What results do you expect?
+<details>
+<summary>Results</summary>
+
+
+
+
+</details>
+
+
+
 ## Summary 
 - Based on the Halos Gate approach, the POC dynamically retrieves SSNs from ntdll.dll as in bonus chapter 2 via walking PEB and parsing EAT. But the pattern matching section in `GetsyscallNum` `GetsyscallInstr` has been extended in a way that this POC will work even if an EDR would hook the native functions we use in this code.
 
