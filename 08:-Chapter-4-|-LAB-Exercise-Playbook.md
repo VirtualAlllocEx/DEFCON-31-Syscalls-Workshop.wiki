@@ -5,6 +5,8 @@ In this exercise we will create our first shellcode loader based on **high level
 ![01](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c211aee2-a1ee-4928-a61c-c3df8835788b)
 
 </details>
+
+The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/01-Chapter_1_POC/Win32API-Loader).
      
 ## Exercise tasks:
 ### Build Win32-API Loader
