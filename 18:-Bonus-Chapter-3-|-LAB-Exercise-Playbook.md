@@ -15,10 +15,6 @@ The Halos Gate POC is currently not freely available, but there are other POCs t
 
 However, for this tutorial, we will create our own indirect syscall loader that is able to execute indirect syscalls even if the native functions `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject` are hooked. The **code template** for this tutorial which must be completed by the student can be found **[here](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/Bonus%20Chapter%203%20-%20POC/IDSC_PEB_EAT_HOOKED_SSN)**.
 
-### Prerequisite
-- For a direct syscalls POC [TartarusGate](https://github.com/trickster0/TartarusGate)
-- For an indirect syscalls POC [RecycledGate](https://github.com/thefLink/RecycledGate)
-
 ## Exercise Tasks: 
 ### Improve your indirect syscall loader to dynamically retrieve SSNs via PEB/EAT even if the native functions are hooked by an EDR.
 
