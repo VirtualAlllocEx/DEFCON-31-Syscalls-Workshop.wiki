@@ -16,9 +16,9 @@ Both anti-virus (AV) and endpoint detection and response (EDR) products rely on 
 
 Before the introduction of Kernel Patch Protection (KPP) aka Patch Guard, it was possible for antivirus products to implement their hooks in the Windows kernel, e.g. using SSDT hooking. With Patch Guard, this was prevented by Microsoft for reasons of operating system stability. Most of the EDRs I have analysed rely primarily on inline API hooking. Technically, an inline hook is a ``5-byte`` assembly instruction (also called a jump or trampoline) that causes a redirection to the EDR's hooking.dll before the system call is executed in the context of the respective native API. The return from the memory of the EDR's hooking.dll back to the memory of the respective native function in ntdll.dll for the final execution of the sycall instruction only occurs if the code executed in the context of the function was determined by the EDR to be harmless, otherwise the execution of the corresponding system call is prevented by the Endpoint Protection (EPP) component of an EPP/EDR combination. The following diagram provides a simplified illustration of how user-mode API hooking works with EDR.
 
-![02](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/7c69fc4f-3f8d-4110-9deb-5cc6d66182a0)
-
 <img width="1000" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/cefdb3e9-cbdc-4e13-bc2a-3d2ebc952610">
+
+![02](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/7c69fc4f-3f8d-4110-9deb-5cc6d66182a0)
 
 
 Important note! Because ntdll.dll is more or less a common denominator in user space before the transition to kernel mode, many EDRs set their user mode hooks in ntdll.dll. But depending on the EDR, they also set their hooks in other important DLLs in user space. Based on my research by analysing different EDRs, here are some examples where they set their user mode hooks in different DLLs in user space. 
