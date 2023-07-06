@@ -6,6 +6,8 @@ In this exercise we will make the first modification to the Win32-API loader, re
 
 </details>
 
+The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/02_Chapter_2_POC/NTAPI-Loader).
+
 ## Exercice tasks:
 ### Build NTAPI-Loader
 | Task Nr. | Task Description |
