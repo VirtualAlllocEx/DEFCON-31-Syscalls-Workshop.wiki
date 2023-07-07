@@ -634,7 +634,7 @@ You will also need to use x64dbg to find out the length of the `x64 syscall stub
     
 ```C++
 
-#define UP 32 
+#define UP -32 
 #define DOWN 32
 
 ```
