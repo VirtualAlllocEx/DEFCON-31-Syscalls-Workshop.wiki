@@ -4,7 +4,7 @@ Related to the Win32-API loader, in this exercise we will make the third modific
 The main difference between the direct syscall loader and the indirect syscall loader is that **only part of the syscall stub** from a native function is **implemented directly** into the indirect syscall loader itself. This means that we implement and execute ``mov r10, rcx``, ``mov eax, SSN`` and ``jmp qword ptr`` in the direct syscall loader, but unlike the direct syscall loader, we do not execute the syscall and return from the indirect syscall loader's memory. Instead, we use ``jmp qword ptr`` to jump to the syscall address of the native function in ntdll.dll and **execute the syscall and return** from the **memory location of ntdll.dll**. Why this has an advantage over the direct syscall loader is discussed in the next chapter, where we compare the direct syscall and indirect syscall techniques in the context of EDR evasion.
 That means, our goal is  and implement the required syscalls or syscall stubs from each of the four native functions directly into the assembly (loader). 
 
-![01](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a501db33-f6d4-429f-947f-4ceefeb91393)
+![Prinicipal_indirect_syscalls](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ce86bc29-f386-4127-b370-733c19142754)
 
 The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/04_Chapter_4_POC/IDSC-Loader).
 
