@@ -31,7 +31,7 @@ As additional information, not directly an IOC in the context of the call stack 
 
 
 ## Default Application Call Stack
-#### Task
+#### `Task`
 As a first step, we want to compare the call stack of a standard application like cmd.exe with the call stack of the Win32 loader. So we need to run an instance of cmd.exe and the win32 loader and take a look at the call stack, more specifically we want to take a look at the stack frames from the main function. As mentioned earlier, we want to use Process Hacker to analyse the call stack. To see how Process Hacker can be used for call stack analysis, check out the detail section below. 
 
 <details>
@@ -61,7 +61,7 @@ These results from analysing the default application can be used as a **referenc
 </details>
 
 ## Win32-API Loader Analysis
-#### Task 
+#### `Task` 
 In this step we want to analyse the call stack from the Win32-API loader and compare it with the call stack from cmd.exe in the previous step. Remember that in the Win32-API loader the control flow is ``loader.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? In case of the Win32-API loader we want to analyse the main thread (mainCRTStartup). By analysing the Win32-API loader and comparing it to cmd.exe, the following results can be observed. 
 
 <details>
@@ -85,7 +85,7 @@ Looking at the memory regions of the Win32-API loader, things get more interesti
   
   
 ## NTAPI-Loader Analysis
-#### Task
+#### `Task`
 In this step we want to analyse the call stack from the NTAPI-Loader and compare it with the call stack from the Win32-API loader in the previous step. Remember that in the NTAPI-Loader the control flow is ``loader.exe`` -> ``ntdll.dll`` -> ``syscall``, based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the NTAPI-Loader, the following results can be observed.  
 <details>
 <summary>Results</summary>
@@ -109,7 +109,7 @@ Also in case of the NTAPI-Loader, in context of the memory regions we could iden
 
 
 ## Direct Syscall Loader Analysis
-#### Task
+#### `Task`
 In this step we want to analyse the call stack from the direct syscall loader and compare it. Remember that in the direct syscall loader the whole syscall stub from the used native function is directly implemented in to the loader itself and because of this the control flow is ``loader.exe`` -> ``syscall``. Based on that what to expect or how the order of the stack frames should look like? Also in this case we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall loader, the following results can be observed.  
 
 <details>
@@ -138,7 +138,7 @@ As we also use the same x64 staged meterpreter payload for the direct syscall lo
 
 
 ## Indirect Syscall Loader Analysis
-#### Task
+#### `Task`
 In this step we want to analyse and compare the call stack from the indirect syscall loader. Remember that in the indirect syscall loader only part of the syscall stub from a native function is implemented directly into the loader itself. The ``syscall`` instruction is replaced by ``jmp qwrd ptr``, so we jump into memory from ``ntdll.dll`` and execute the syscall and return instruction from that memory region. Based on this, what should we expect or how should the order of the stack frames look like? Again, we want to analyse the main thread (``mainCRTStartup``). When analysing the direct syscall loader, the following results can be observed.
 
 <details>
