@@ -50,7 +50,7 @@ The second step is to get the memory address of each native function from ntdll.
 
 In simple words, ``NtAllocateVirtualMemory`` is declared as a function pointer of type ``PNTALLOCATEVIRTUALMEMORY`` and it holds the memory address of the ``NtAllocateVirtualMemory`` function as it is loaded into the current process from ntdll.dll. So when we call NtAllocateVirtualMemory in the NTAPI-Loader code, we are actually calling the function from ntdll.dll at the memory address stored in the NtAllocateVirtualMemory function pointer.
 
-#### Task
+#### `Task`
 This **code part is not finished** and **must be completed by the workshop attendee**. In the NTAPI-Loader poc you will see, that the code for the native function ``NtAllocateVirtualMemory`` is already written and based on that schema you have to complete it for the other three native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 <details>
     
@@ -144,7 +144,7 @@ int main() {
 
     
 ## Meterpreter Shellcode
-#### Task
+#### `Task`
 Again, we will create our meterpreter shellcode with msfvenom in Kali Linux. To do this, we will use the following command and create x64 staged meterpreter shellcode.
 <details>
     
@@ -165,7 +165,7 @@ The shellcode can then be copied into the NTAPI-Loader poc by replacing the plac
 
 
 ## MSF-Listener
-#### Task
+#### `Task`
 Before we test the functionality of our NTAPI-Loader, we need to create a listener within msfconsole.
 <details>
     
@@ -197,7 +197,7 @@ Once the listener has been successfully started, you can run your compiled NTAPI
 
 
 ## Loader Analysis: Dumpbin
-#### Task 
+#### `Task`
 The Visual Studio tool dumpbin can be used to check which Windows APIs are imported via ``kernel32.dll``. The following command can be used to check the imports. Which results do you expect?
      
 <details>    
@@ -222,7 +222,7 @@ Compared to the Win32-API loader, you can see that the NTAPI-Loader **no longer 
      
      
 ## Loader Analysis: x64dbg
-#### Task
+#### `Task`
 The first step is to run your NTAPI-Loader, check that the .exe is running and that a stable meterpreter C2 channel is open. 
 Then we open x64dbg and attach to the running process, note that if you open the NTAPI-Loader directly in x64dbg you need to run the assembly first.
           
@@ -235,7 +235,7 @@ Then we open x64dbg and attach to the running process, note that if you open the
 </p>      
 </details>    
 
-#### Task
+#### `Task`
 Then we want to check which APIs (Win32 or Native) or if the correct APIs are being imported and from which module or memory location. 
 Remember that no direct syscalls are used in the NTAPI-Loader. What results do you expect?
      
@@ -259,7 +259,7 @@ Furthermore, if we use the symbols register in x64dbg, we can identify the manua
 
 </details>         
      
-#### Task
+#### `Task`
 We also want to check, for example, for ``NtAllocateVirtualMemory``, from which module or memory location the ``syscall`` statement, ``return`` statement or native function code is executed.
      
 <details>
