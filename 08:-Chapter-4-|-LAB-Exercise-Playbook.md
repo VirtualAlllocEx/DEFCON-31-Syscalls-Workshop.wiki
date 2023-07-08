@@ -151,7 +151,7 @@ int main() {
 
     
 ## Meterpreter Shellcode
-#### Task
+#### `Task`
 In this step, we will create our meterpreter shellcode for the Win32-API Loader poc with msfvenom in Kali Linux. To do this, we will use the following command and create x64 staged meterpreter shellcode.
 <details>
     
@@ -171,7 +171,7 @@ The shellcode can then be copied into the Win32-API Loader poc by replacing the 
     
 
 ## MSF-Listener
-#### Task
+#### `Task`
 Before we test the functionality of our Win32-API Loader, we need to create a listener within msfconsole.
 <details>
     
@@ -203,7 +203,7 @@ Once the listener has been successfully started, you can run your compiled Win32
 </details>
 
 ## Loader Analysis: dumpbin
-#### Task
+#### `Task`
 The Visual Studio tool dumpbin can be used to check which Windows APIs are imported via kernel32.dll. The following command can be used to check the imports. Which results do you expect?
 <details>
     
@@ -224,7 +224,7 @@ In the case of the Win32-API Loader, you should see that the Windows APIs Virtua
 
     
 ## Loader Analysis: x64dbg
-#### Task
+#### `Task`
 The first step is to run your Win32-API Loader, check that the .exe is running and that a stable meterpreter C2 channel is open. 
 Then we open x64dbg and attach to the running process, note that if you open the Win32-API Loader directly in x64dbg you need to run the assembly first.
      
@@ -237,7 +237,7 @@ Then we open x64dbg and attach to the running process, note that if you open the
 </p>            
 </details>    
 
-#### Task
+#### `Task`
 Then we want to check which APIs (Win32 or Native) or if the correct APIs are being imported and from which module or memory location. 
 Remember that no direct syscalls or similar are used in the Win32-API Loader. What results do you expect?
      
@@ -267,7 +267,7 @@ Then we use the Follow in dissassembler function again and follow the address th
 As expected, we go the normal way via ``malware.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscall``.     
 </details>     
 
-#### Task
+#### `Task`
 We also want to check from which module or memory location the ``syscall stub`` of the native functions used is implemented, and also check from which module or memory location the ``syscall`` statement and ``return`` statement are executed.
      
 <details>
