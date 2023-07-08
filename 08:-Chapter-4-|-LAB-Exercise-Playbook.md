@@ -1,7 +1,7 @@
 ## Exercise: Win32-API Loader
 In this exercise we will create our first shellcode loader based on **high level APIs** or **Win32 APIs**. This loader will more or less be the reference for further development into a direct syscall and indirect syscall loader. If you look at the figure below, you will see that we do not use direct or indirect syscalls at all. Instead we use the normal legitimate way like ``malware.exe`` -> ``Win32 APIs (kernel32.dll)`` -> ``Native APIs (ntdll.dll)`` -> ``syscall``.  
 
-![01](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c211aee2-a1ee-4928-a61c-c3df8835788b)
+![Prinicipal_Win32-apis](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/115bbe1f-506b-4e9e-b494-de65e7d850cf)
 
 The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/01-Chapter_1_POC/Win32API-Loader).
      
