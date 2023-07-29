@@ -1,5 +1,5 @@
 ## Summary 
-In this workshop we took a closer look at syscalls, direct syscalls and indirect sycalls in the context of shellcode execution. In detail, we covered the following topics 
+In this workshop we took a closer look at syscalls, direct syscalls and indirect sycalls. In detail, we covered the following topics 
 - We learned the necessary basics of the Windows NT architecture to better understand what syscalls are in general and why they are needed in operating systems like Windows 10, which has a user-mode and kernel-mode architecture.
 - We learned about the user-mode API hooking defence mechanism, which is often used by EDRs to intercept the code execution flow associated with different types of APIs.
 - We learned about the concept of direct syscalls, how they can be used from a red team perspective, and their limitations.
