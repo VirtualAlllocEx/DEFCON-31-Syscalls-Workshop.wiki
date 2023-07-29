@@ -3,11 +3,13 @@ In this workshop we took a closer look at syscalls, direct syscalls and indirect
 - We learned the necessary basics of the Windows NT architecture to better understand what syscalls are in general and why they are needed in operating systems like Windows 10, which has a user-mode and kernel-mode architecture.
 - We learned about the user-mode API hooking defence mechanism, which is often used by EDRs to intercept the code execution flow associated with different types of APIs.
 - We learned about the concept of direct syscalls, how they can be used from a red team perspective, and their limitations.
-- Built a Win32 API loader
-- We built a NTAPI loader
-- We built a direct syscall loader based on hardcoded SSNs.
-- Built an indirect syscall loader based on hardcoded SSNs
-- We extended our indirect syscall loader to dynamically retrieve SSNs using Windows APIs.
+- We built a Win32 API loader that was used as a reference loader for further loader development.
+- We went down a level and made the transition from a Win32 API loader to a native API (NTAPI) loader.
+- We went again one level lower and made the transition from NTAPIs to direct sycalls and built a direct syscall loader based on hardcoded SSNs.
+- Finally, we made the transition from direct syscalls to indirect syscalls and built an indirect syscall loader based on hardcoded SSNs.
+
+### Bonus Chapters
+- We have extended our indirect syscall loader to dynamically retrieve SSNs using Windows APIs.
 - Extended our indirect syscall loader to dynamically retrieve SSNs via PEB/EAT
 - We have extended our indirect syscall loader to dynamically retrieve SSNs via PEB/EAT, even if the native functions are hooked by an EDR.
 
