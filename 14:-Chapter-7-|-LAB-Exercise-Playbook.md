@@ -567,7 +567,7 @@ For example, in the context of the native function ``NtAllocateVirtualMemory``, 
 - Only a part of the syscall stub is directly implemented into .text section of the loader itself
 - The syscall- and return statement are executed from memory of ntdll.dll
 - User mode hooks in ntdll.dll and EDR can be bypassed 
-- EDR detection based on checking the return adress in the callstack can be bypassed.
+- EDR detection based on checking the return address in the call stack can be bypassed.
 
 ## Limitations
 - System Service Numbers (SSNs) are hard-coded into the POC.
