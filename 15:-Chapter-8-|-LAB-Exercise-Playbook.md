@@ -1,7 +1,10 @@
 ## LAB Exercise: Call Stack Analysis
 In this exercise we will focus on call stack analysis and compare the call stacks of all the loaders. We will compare the techniques of direct and indirect syscalls in the context of EDR evasion. We will look at why direct syscalls can be detected by EDRs (depending on the EDR), how indirect syscalls can help in this case, and the limitations of indirect syscalls. 
 
-The main part of this exercise is about how EDRs can use or **analyse** the callstack of a loader, or more precisely a function, to check whether the return address appears to be legitimate or not. In this chapter we will analyse the callstack of each loader (Win32, Native, Direct Syscalls and Indirect Syscalls). You can use **Process Hacker** to analyse the callstack. For the tasks in this chapter, you can use the loaders you created in the previous chapters. If you were not able to create all the loaders from the previous chapters, you will find all the completed pocs in the code section of this chapter.
+The main part of this exercise is about how EDRs can use or **analyse** the callstack of a loader, or more precisely a function, to check whether the return address appears to be legitimate or not. In this chapter we will analyse the callstack of each loader (Win32, Native, Direct Syscalls and Indirect Syscalls). You can use **Process Hacker** to analyse the callstack. 
+
+### Prerequisite
+- The tasks in this chapter require you to have completed all the previous chapters, and to use the shellcode loaders you have created. 
 
 ## Exercise Tasks: 
 ### Analyse and Compare Loaders
