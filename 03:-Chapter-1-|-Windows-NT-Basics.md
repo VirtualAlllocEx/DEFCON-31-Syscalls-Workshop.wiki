@@ -43,7 +43,7 @@ A user (whether unprivileged or privileged) interacts with the system mostly in 
 
 Some of the main differences between a process running in user mode and a process running in kernel mode are shown in the following table.
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/77746823-df9f-46b1-9c5a-5527256eb43d)
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/25aec6e9-ddd9-4198-9d6f-46f77203e8ba)
 
 
 ## Windows APIs
