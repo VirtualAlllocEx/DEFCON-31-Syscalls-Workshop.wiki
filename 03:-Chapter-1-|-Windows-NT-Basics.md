@@ -10,10 +10,11 @@ Windows NT, released in 1993 with Windows NT 3.1 brought a paradigm shift with i
 One of the major changes to the Windows NT architecture was to split the operating system into a user mode (ring 3) and kernel mode (ring 0). The decision to split Windows into user mode and kernel mode was primarily driven by the need to increase system stability, reliability and security.
 
 <p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/869bd5dc-33df-48df-9791-d3b28fe92d28" width="350">
-</p>
-<p align="center">
   <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6b901e2d-2a54-4602-92b0-959b11351e6d" width="500">
+</p>
+
+<p align="center">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/869bd5dc-33df-48df-9791-d3b28fe92d28" width="350">
 </p>
 
 
@@ -30,8 +31,15 @@ By maintaining a clear boundary between user mode and kernel mode, Windows ensur
 ### User Mode
 Key components in user mode include the Win32 subsystem, which provides the API used by most Windows applications, and the security subsystem, which handles logins and permissions. At the heart of the NT architecture, User Mode provides a controlled, secure environment in which most software operates. Applications running in this mode do not have direct access to system hardware or memory, but instead interact with the hardware through system calls and APIs, ensuring that system-level resources are protected from potentially damaging operations. User mode is the domain of third-party software, user interfaces, and many of the built-in Windows components such as the shell and Windows services. Key elements within this mode include the Win32 subsystem, which provides the API used by most Windows applications, and the security subsystem, which is responsible for critical security functions such as logins and permissions.
 
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/0791ad90-8f02-40f6-b3ea-cd944852b805)
+
+
+
 ### Kernel Mode
 In contrast, kernel mode is a privileged realm reserved for the core functions of the operating system. Here, code has unrestricted access to the system's hardware and memory, facilitating direct and efficient interaction with the system's resources. It's where the Windows kernel, the hardware abstraction layer (HAL), device drivers, and certain system services reside. Core components in this space include the executive, which manages vital system tasks such as I/O, object security and more; the Windows kernel itself; and the HAL, which abstracts hardware specifics and provides a consistent, platform-independent interface for the kernel.
+
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a01861a6-c8d3-4680-beb0-dbc02d14e2da)
+
 
 ### User Mode vs Kernel Mode
 To get the concept of user mdoe and kernel mode, it is important to understand, that in the Windows operating systems, user mode and kernel mode are not directly related to the privilege level of a user account. Instead, they represent different levels of access to system resources that processes have. In user mode, processes run with limited access to system resources and cannot directly access hardware or reference memory used by other processes or the operating system, providing protection and isolation. This is where applications and most system processes run.In contrast, kernel mode allows full access to all memory and hardware resources on the system, and this is where the core parts of the operating system (such as the kernel, device drivers, etc.) run.
