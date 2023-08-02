@@ -9,13 +9,8 @@ Windows NT, released in 1993 with Windows NT 3.1 brought a paradigm shift with i
 ## User Mode and Kernel Mode
 One of the major changes to the Windows NT architecture was to split the operating system into a user mode (ring 3) and kernel mode (ring 0). The decision to split Windows into user mode and kernel mode was primarily driven by the need to increase system stability, reliability and security.
 
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6b901e2d-2a54-4602-92b0-959b11351e6d" width="500">
-</p>
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/de59b260-7761-4358-8f34-8bf77249f960)
 
-<p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/869bd5dc-33df-48df-9791-d3b28fe92d28" width="350">
-</p>
 
 
 1. **Stability**: By separating user mode from kernel mode, any bugs, crashes, or malfunctions that occur in user mode programs will not directly affect the kernel or other system components. In other words, a crashing user-mode application won't bring down the entire system because the kernel remains isolated and protected.
