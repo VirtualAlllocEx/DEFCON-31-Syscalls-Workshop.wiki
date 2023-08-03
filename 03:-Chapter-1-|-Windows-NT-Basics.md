@@ -15,7 +15,7 @@ One of the major changes to the Windows NT architecture was to split the operati
 
 1. **Stability**: By separating user mode from kernel mode, any bugs, crashes, or malfunctions that occur in user mode programs will not directly affect the kernel or other system components. In other words, a crashing user-mode application won't bring down the entire system because the kernel remains isolated and protected.
 
-2. **Security**: The separation also increases the security of the system. User-mode applications cannot directly access the hardware or memory of other applications or kernel processes. Any access must be through system calls, which can be controlled and monitored e.g. by Av/EPP/EDRs, making unauthorised or malicious actions much more difficult.
+2. **Security**: The separation also increases the security of the system. User-mode applications cannot directly access the hardware or memory of other applications or kernel processes. Any access must be through system calls, which can be controlled and monitored e.g. by AV/EPP/EDRs, making unauthorised or malicious actions much more difficult.
 
 3. **Control and resource management**: The kernel, running in kernel mode, has complete control over the machine's resources. This allows better and more efficient management of these resources. It decides when and how to allocate resources, such as CPU time or memory, to user mode processes.
 
