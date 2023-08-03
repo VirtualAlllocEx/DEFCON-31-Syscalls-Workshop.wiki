@@ -276,6 +276,7 @@ We also want to check from which module or memory location the ``syscall stub`` 
 The following illustration shows, that the ``syscall`` instruction and the ``return`` instruction are executed from a memory region in ``ntdll.dll`` as expected. 
      
 ![15](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/fbd31d8b-975b-421c-a597-5698e2c2a55e)    
+</details>     
 
    
 ## Summary: Win32-API Loader
@@ -283,5 +284,5 @@ The following illustration shows, that the ``syscall`` instruction and the ``ret
 - Win32-API Loader imports Windows APIs from ``kernel32.dll``...
 - ...then accesses or imports the native functions from ``ntdll.dll``...
 - ...and finally executes the code of the corresponding native function, including the syscall instruction.  
-- If an EDR uses user mode hooking in ``kernel32.dl``l or ``ntdll.dll``, the contents of malware.exe are redirected to the EDR's ``hooking.dll``.
+- If an EDR uses user mode hooking in ``kernel32.dll`` or ``ntdll.dll``, the contents of malware.exe are redirected to the EDR's ``hooking.dll``.
 
