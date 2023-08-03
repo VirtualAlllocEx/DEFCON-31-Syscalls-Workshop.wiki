@@ -85,6 +85,6 @@ In the following diagram we can clearly see the transition from user mode to ker
 ## Summary: Windows OS System Calls
 - System call is part of the syscall stub from a native function
 - Every system call has a specific syscall ID and is related to a specific NTAPI
-- Syscall and syscall stub are retrieved and executed from ntdll.dll 
+- Syscall and syscall stub are retrieved and executed from ``ntdll.dll`` 
 - Responsible to initialize transition from user mode to kernel mode
 - Enable temporary access to components or resources in kernel, like file system, drivers etc.  
