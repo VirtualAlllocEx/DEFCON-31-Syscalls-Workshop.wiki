@@ -76,7 +76,7 @@ We can use two filters in procmon to make our lives easier:
 <details>
 <summary>Solution</summary>  
 
-In the following diagram we can clearly see the transition from user mode to kernel mode in the context of saving the file to disk using notepad.exe. First the **Win32 API** ``WriteFile`` is called, then the **native function** ``NtWriteFile`` is called, which includes the syscall stub consisting of syscall ID, syscall etc, and finally the ``syscall`` command itself is executed. The kernel, in turn, needs to interact with the appropriate device driver to actually perform the disk write. This is where IofCallDriver comes in. 
+In the following diagram we can clearly see the transition from user mode to kernel mode in the context of saving the file to disk using notepad.exe. First the **Win32 API** ``WriteFile`` is called, then the **native function** ``NtWriteFile`` is called, which includes the syscall stub consisting of syscall ID, syscall etc, and finally the ``syscall`` command itself is executed. The kernel, in turn, needs to interact with the appropriate device driver to actually do the writing to the disc. This is where ``IofCallDriver`` is called, and is also shown in the figure.
 
 ![06](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/720a3e0a-0850-4c59-9bf5-d7ab9cbe92e5)
 </details>
@@ -87,4 +87,4 @@ In the following diagram we can clearly see the transition from user mode to ker
 - Every system call has a specific syscall ID and is related to a specific NTAPI
 - Syscall and syscall stub are retrieved and executed from ntdll.dll 
 - Responsible to initialize transition from user mode to kernel mode
-- Enable temporary access to components in kernel, like file system, drivers etc.  
+- Enable temporary access to components or resources in kernel, like file system, drivers etc.  
