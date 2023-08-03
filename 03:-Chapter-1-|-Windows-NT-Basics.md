@@ -45,8 +45,10 @@ To understand the concept of user mode and kernel mode, it is important to under
 A user (whether unprivileged or privileged) interacts with the system mostly in user mode, and when system-level operations or hardware access is required, system calls are used to temporarily switch to kernel mode. This switch is managed by the operating system and is transparent to the user (more on this later). 
 
 Some of the main differences between a process running in user mode and a process running in kernel mode are shown in the following table.
+<p align="center">
+<img width="500" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/25aec6e9-ddd9-4198-9d6f-46f77203e8ba">
+</p>
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/25aec6e9-ddd9-4198-9d6f-46f77203e8ba)
 
 
 ## Windows APIs
