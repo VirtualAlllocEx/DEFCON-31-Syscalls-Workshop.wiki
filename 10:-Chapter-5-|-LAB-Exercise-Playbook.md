@@ -237,7 +237,7 @@ Then we open x64dbg and attach to the running process, note that if you open the
 
 #### `Task`
 Then we want to check which APIs (Win32 or Native) or if the correct APIs are being imported and from which module or memory location. 
-Remember that no direct syscalls are used in the NTAPI-Loader. What results do you expect?
+Remember that no Win32 APIs are used in the NTAPI-Loader. What results do you expect?
      
 <details>
     <summary>Results</summary>
