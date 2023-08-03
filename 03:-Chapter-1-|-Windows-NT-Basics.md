@@ -25,16 +25,18 @@ By maintaining a clear boundary between user mode and kernel mode, Windows ensur
 
 ### User Mode
 <p align="center">
-<img width="800" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/0791ad90-8f02-40f6-b3ea-cd944852b805">
+<img width="700" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/0791ad90-8f02-40f6-b3ea-cd944852b805">
 </p>
 
 Key components of User Mode include the Win32 subsystem, which provides the API used by most Windows applications, and the security subsystem, which handles logins and permissions. At the heart of the NT architecture, User Mode provides a controlled, secure environment in which most software operates. Applications running in this mode do not have direct access to system hardware or memory, but instead interact with the hardware through system calls and APIs, ensuring that system-level resources are protected from potentially damaging operations. User mode is the domain of third-party software, user interfaces, and many of the built-in Windows components such as the shell and Windows services. Key elements within this mode include the Win32 subsystem, which provides the API used by most Windows applications, and the security subsystem, which is responsible for critical security functions such as logins and permissions.
 
 
 ### Kernel Mode
-In contrast, kernel mode is a privileged realm reserved for the core functions of the operating system. Here, code has unrestricted access to the system's hardware and memory, allowing it to interact directly and efficiently with the system's resources. It's where the Windows kernel, the hardware abstraction layer (HAL), device drivers, and certain system services reside. Core components in this space include the executive, which manages vital system tasks such as I/O, object security and more; the Windows kernel itself; and the HAL, which abstracts hardware specifics and provides a consistent, platform-independent interface for the kernel.
+<p align="center">
+<img width="700" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a01861a6-c8d3-4680-beb0-dbc02d14e2da">
+</p>
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a01861a6-c8d3-4680-beb0-dbc02d14e2da)
+In contrast, kernel mode is a privileged realm reserved for the core functions of the operating system. Here, code has unrestricted access to the system's hardware and memory, allowing it to interact directly and efficiently with the system's resources. It's where the Windows kernel, the hardware abstraction layer (HAL), device drivers, and certain system services reside. Core components in this space include the executive, which manages vital system tasks such as I/O, object security and more; the Windows kernel itself; and the HAL, which abstracts hardware specifics and provides a consistent, platform-independent interface for the kernel.
 
 
 ### User Mode vs Kernel Mode
