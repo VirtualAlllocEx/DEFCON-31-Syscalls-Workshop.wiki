@@ -21,7 +21,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | 6         | Use **x64dbg** to debug or analyse the Win32-API Loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li><li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li></ul>                 |
 
 ## Visual Studio
-You can download the poc from the code section of this chapter. The technical functionality of the Win32-API Loader is relatively simple and therefore, in my opinion, perfectly suited to rewrite the Win32-API Loader step by step into a Low-Level-Loader using direct- or indirect system calls. In the Win32-API Loader we use the following Win32 APIs: 
+The technical functionality of the Win32-API Loader is relatively simple and therefore, in my opinion, perfectly suited to rewrite the Win32-API Loader step by step into a Low-Level-Loader using direct- or indirect system calls. In the Win32-API Loader we use the following Win32 APIs: 
 - VirtualAlloc
 - WriteProcessMemory
 - CreateThread
@@ -47,7 +47,7 @@ DWORD WINAPI ExecuteShellcode(LPVOID lpParam) {
  </details> 
  
 
-Within the main function, the variable **code** is defined, which is responsible for storing the meterpreter shellcode. The content of "code" is stored in the .text (code) section of the PE structure or, if the shellcode is larger than 255 bytes, the shellcode is stored in the .rdata section.
+Within the main function, the variable ``code`` is defined, which is responsible for storing the meterpreter shellcode. The content of ``code`` is stored in the ``.text`` (code) section of the PE structure or, if the shellcode is larger than ``255 bytes``, the shellcode is stored in the ``.rdata`` section.
 <details>
     
 ```C
@@ -57,7 +57,7 @@ Within the main function, the variable **code** is defined, which is responsible
 </details>
 
     
-The next code block defines the function pointer **void***, which points to the variable **exec** and stores the return address of the allocated memory using the Windows API VirtualAlloc.
+The next code block defines the function pointer ``void``, which points to the variable ``exec`` and stores the ``return`` address of the allocated memory using the Windows API ``VirtualAlloc``.
 <details>
     
 ```C
@@ -68,7 +68,7 @@ The next code block defines the function pointer **void***, which points to the 
  </details>   
 
 
-The meterpreter shellcode is then copied to the allocated memory using the Windows API **WriteProcessMemory**.
+The meterpreter shellcode is then copied to the allocated memory using the Windows API ``WriteProcessMemory``.
 <details>
 
 ```C
@@ -79,7 +79,7 @@ The meterpreter shellcode is then copied to the allocated memory using the Windo
 </details>
     
 
-Next, the Windows API **CreateThread** is used to execute the meterpreter shellcode. This is done by creating a new thread.<p align="center">
+Next, the Windows API ``CreateThread`` is used to execute the shellcode. This is done by creating a new thread.<p align="center">
 <details>
     
 ```C
@@ -91,7 +91,7 @@ Next, the Windows API **CreateThread** is used to execute the meterpreter shellc
 </details>
 
     
-And by using the Windows API **WaitForSingleObject** we need to make sure that the shellcode thread completes its execution before the main thread exits.
+And by using the Windows API ``WaitForSingleObject`` we need to make sure that the shellcode thread completes its execution before the main thread exits.
 <details>  
     
 ```C
@@ -152,7 +152,7 @@ int main() {
     
 ## Meterpreter Shellcode
 #### `Task`
-In this step, we will create our meterpreter shellcode for the Win32-API Loader poc with msfvenom in Kali Linux. To do this, we will use the following command and create x64 staged meterpreter shellcode.
+In this step, we will create our meterpreter shellcode for the Win32-API Loader with msfvenom in Kali Linux. To do this, we will use the following command and create x64 staged meterpreter shellcode.
 <details>
     
 **kali>**       
@@ -194,7 +194,7 @@ run
 </details>
  
     
-Once the listener has been successfully started, you can run your compiled Win32-API Loader. If all goes well, you should see an incoming command and control session 
+Once the listener has been successfully started, you can run your compiled Win32-API Loader. If all goes well, you should see an incoming command and control session.  
 <details>
     
 <p align="center">
@@ -204,7 +204,7 @@ Once the listener has been successfully started, you can run your compiled Win32
 
 ## Loader Analysis: dumpbin
 #### `Task`
-The Visual Studio tool dumpbin can be used to check which Windows APIs are imported via kernel32.dll. The following command can be used to check the imports. Which results do you expect?
+The Visual Studio tool dumpbin can be used to check which Windows APIs are imported via ``kernel32.dll``. The following command can be used to check the imports. Which results do you expect?
 <details>
     
 **cmd>**  
@@ -279,10 +279,9 @@ The following illustration shows, that the ``syscall`` instruction and the ``ret
 
    
 ## Summary: Win32-API Loader
-- No direct system calls at all
-- Syscall execution via normal transition from Win32-API Loader.exe -> kernel32.dll -> kernelbase.dll -> ntdll.dll -> syscall
-- Win32-API Loader imports Windows APIs from kernel32.dll...
-- ...then accesses or imports the native functions from ntdll.dll...
+- Syscall execution via normal transition from ``Win32-API Loader.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscall``
+- Win32-API Loader imports Windows APIs from ``kernel32.dll``...
+- ...then accesses or imports the native functions from ``ntdll.dll``...
 - ...and finally executes the code of the corresponding native function, including the syscall instruction.  
-- If an EDR uses user mode hooking in kernel32.dll or ntdll.dll, the contents of malware.exe are redirected to the EDR's hooking.dll.
+- If an EDR uses user mode hooking in ``kernel32.dl``l or ``ntdll.dll``, the contents of malware.exe are redirected to the EDR's ``hooking.dll``.
 
