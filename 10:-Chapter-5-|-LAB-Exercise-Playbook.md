@@ -48,9 +48,9 @@ typedef NTSTATUS(NTAPI* PNTWAITFORSINGLEOBJECT)(HANDLE, BOOLEAN, PLARGE_INTEGER)
  ```
 </details>
  
-The second step is to get the memory address of each native function from ntdll.dll at runtime. So we use ``GetModuleHandleA`` to open a handle to ntdll.dll in memory. Then we pass the handle and the name e.g. ``NtAllocateVirtualMemory`` to ``GetProcAddress`` to get a pointer to the native function e.g. ``NtAllocateVirtualMemory`` in ntdll.dll. Next we cast this function pointer to the type ``PNTALLOCATEVIRTUALMEMORY`` and assign or store the resulting function pointer to the corresponding variable, e.g. ``NtAllocateVirtualMemory``. 
+The second step is to get the memory address of each native function from ``ntdll.dll`` at runtime. So we use ``GetModuleHandleA`` to open a handle to ``ntdll.dll`` in memory. Then we pass the handle and the name e.g. ``NtAllocateVirtualMemory`` to ``GetProcAddress`` to get a pointer to the native function e.g. ``NtAllocateVirtualMemory`` in ``ntdll.dll``. Next we cast this function pointer to the type ``PNTALLOCATEVIRTUALMEMORY`` and assign or store the resulting function pointer to the corresponding variable, e.g. ``NtAllocateVirtualMemory``. 
 
-In simple words, ``NtAllocateVirtualMemory`` is declared as a function pointer of type ``PNTALLOCATEVIRTUALMEMORY`` and it holds the memory address of the ``NtAllocateVirtualMemory`` function as it is loaded into the current process from ntdll.dll. So when we call NtAllocateVirtualMemory in the NTAPI-Loader code, we are actually calling the function from ntdll.dll at the memory address stored in the NtAllocateVirtualMemory function pointer.
+In simple words, ``NtAllocateVirtualMemory`` is declared as a function pointer of type ``PNTALLOCATEVIRTUALMEMORY`` and it holds the memory address of the ``NtAllocateVirtualMemory`` function as it is loaded into the current process from ``ntdll.dll``. So when we call ``NtAllocateVirtualMemory`` in the NTAPI-Loader code, we are actually calling the function from ``ntdll.dll`` at the memory address stored in the ``NtAllocateVirtualMemory`` function pointer.
 
 #### `Task`
 This **code part is not finished** and **must be completed by the workshop attendee**. In the NTAPI-Loader poc you will see, that the code for the native function ``NtAllocateVirtualMemory`` is already written and based on that schema you have to complete it for the other three native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
@@ -66,7 +66,7 @@ This **code part is not finished** and **must be completed by the workshop atten
 
 <details>
     <summary>Solution</summary>
-If it was at this time not possible for you to complete the code for the three missing native functions, you can use the following code and copy it into the NTAPI-Loader poc. 
+If you were unable to complete the code for the three missing native functions at that time, you can take the code from the solution and use it in your NTAPI loader. 
 
 ```C
 // Here we load the native API functions from ntdll.dll using GetProcAddress, which retrieves the address of an exported function
