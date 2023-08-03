@@ -271,7 +271,6 @@ Because the defined function pointers only hold the memory address of the respec
 
 ## Summary: NTAPI-Loader
 - We made the transition from high-level APIs to medium-level APIs, or from Windows APIs to native APIs.
-- But still no direct use of system calls
-- Syscall execution via NTAPI-Loader.exe -> ntdll.dll -> syscall
-- Loader no longer imports Windows APIs from kernel32.dll
-- In case of EDR would only hook kernel32.dll -> EDR could be bypassed in context of user mode hooks in kernel32.dll
+- Syscall execution via ``NTAPI-Loader.exe`` -> ``ntdll.dll`` -> ``syscall``
+- Loader no longer imports Windows APIs from ``kernel32.dll``
+- In the case of EDR, only ``kernel32.dll`` would hook -> EDR could be bypassed in the context of user mode hooks in ``kernel32.dll``, but normally this is not the case.
