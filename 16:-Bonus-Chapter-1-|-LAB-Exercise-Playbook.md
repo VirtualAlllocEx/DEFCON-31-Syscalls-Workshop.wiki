@@ -41,7 +41,7 @@ In order to be able to dynamically retrieve the SSN for each of the native funct
 </details>
 
 ### GetProcAddress - System Service Number (SSN)
-In the next step, we want to get the effective memory address from the ``SSN`` in the ``syscall stub`` of the native function by adding the necessary offset to the start address of the native function that we retrieved in the previous step. To get the memory address from the SSN, we need to add ``4-bytes``. Why ``4-bytes``? Because this is the offset calculated from the start address of the native function.
+In the next step, we want to get the effective memory address from the ``SSN`` in the ``syscall stub`` of the native function by adding the necessary offset to the start address of the native function that we retrieved in the previous step. To get the memory address from the SSN, we need to add ``4-bytes``. Why ``4-bytes``? Because this is the required offset calculated from the start address of the native function.
 
 <details>
 
@@ -50,7 +50,7 @@ In the next step, we want to get the effective memory address from the ``SSN`` i
 </details>   
 
 #### `Task` 
-This code is shows the concept in context for the native function ``NtAllocateVirtualMemory`` and must be completed by the workshop attendee for the other three native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
+This code shows the concept in context for the native function ``NtAllocateVirtualMemory`` and must be completed by the workshop attendee for the other three native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 <details>
 <summary>Code</summary>
     
@@ -62,7 +62,7 @@ This code is shows the concept in context for the native function ``NtAllocateVi
      
 </details>   
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section. 
+If it was not possible for you to complete this code section, you can find the code in the following solution section. 
 
 <details>
 <summary>Solution</summary>
@@ -79,7 +79,7 @@ If it was not possible for you to complete this code section, don`t worry it wil
 </details>
 
 ### Global Variables
-To store the memory address from the SSN of the respective native function, and also to be able to provide the memory address later for the assembly code in the ``syscalls.asm`` file, we declare a global variable for each SSN address, which is declared as a DWORD. 
+To store the memory address from the SSN of the respective native function, and also to be able to provide the memory address later for the assembly code in the ``syscalls.asm`` file, we declare a global variable for each SSN address, which is declared as a ``DWORD``. 
 
 #### `Task`
 Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
@@ -94,7 +94,7 @@ DWORD wNtAllocateVirtualMemory;
      
 </details>   
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section. 
+If it was not possible for you to complete this code section, you can find the code in the following solution section. 
 
 <details>
 <summary>Solution</summary>
@@ -112,7 +112,7 @@ DWORD wNtWaitForSingleObject;
 
 
 ### Assembly Instructions
-Again, we don't want to ask ntdll for the syscall stub, we want to replace the hardcoded SSN with the variable that holds the SSN for the respective native function. Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.  
+Again, we don't want to ask ``ntdll.dll`` for the syscall stub, we want to replace the hardcoded SSN with the variable that holds the SSN for the respective native function. Again, based on the following code, which shows the concept in the context of the native function ``NtAllocateVirtualMemory``, the workshop attendee will need to complete the code for the other native functions ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.  
   
 <details>
 <summary>Code</summary>
@@ -137,7 +137,7 @@ END  ; End of the module
 </details>
 
 #### `Task`  
-It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall loader project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
+It is **your task** to add the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall loader project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
 If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **direct syscall loader poc**. 
     
@@ -223,7 +223,7 @@ First, by comparing the global variables, we can observe the additional declared
 ![05](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/29b73700-6bec-4c40-8592-43c0a37e9a59)
 
 
-We can also see that the SSNs are no longer hardcoded, instead the SSNs are dynamically retrieved by getting the start address of the function using ``GetProcAddress`` and adding the necessary offset of ``4-bytes``. We also see the global variables starting with ``w*``, which hold the dynamically retrieved SSNs.
+We can also see that the SSNs are no longer hardcoded, instead the SSNs are dynamically retrieved by getting the start address of the function using ``GetProcAddress`` and adding the necessary offset of ``4 bytes``. We also see the global variables starting with ``w*``, which hold the dynamically retrieved SSNs.
 
 ![06](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/17bf5bce-eabb-42c1-937a-5c987a3c7d1e)
 
@@ -240,4 +240,4 @@ We can also see that the SSNs are no longer hardcoded, instead the SSNs are dyna
 - Dynamically retrieved SSNs give us more flexibility in terms of targeting different versions of Windows.
 
 ## Limitations
-- Depending on the EDR, this approach may or may not work if the ``GetModuleHandleA`` and ``GetProcAddress`` functions are hooked. This leads to a bit of a chicken/egg problem, because we use direct or indirect syscalls to get rid of the hooks, but the functions needed to get the SSNs dynamically are themselves hooked. We will look at this in the next chapter.
+- Depending on the EDR, this approach may or may not work if the ``GetModuleHandleA`` and ``GetProcAddress`` functions are hooked. This leads to a bit of a chicken/egg problem, because we use direct or indirect syscalls to get rid of the hooks, but the functions needed to get the SSNs dynamically are themselves hooked. To find a solution or an alternative, we will take a look at the next bonux chapter.
