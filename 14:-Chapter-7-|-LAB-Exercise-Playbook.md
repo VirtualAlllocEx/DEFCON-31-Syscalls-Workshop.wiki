@@ -222,10 +222,10 @@ int main() {
 
     
 ### Header File
-Like the direct syscall loader, we **no longer ask ntdll.dll** for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called **syscalls.h**. 
+Like the direct syscall loader, we no longer ask ``ntdll.dll`` for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called ``syscalls.h``. 
 
 #### `Task`
-The **syscalls.h file does not currently exist** in the syscall poc folder, your **task** is to add a new header file named syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the header ``syscalls.h`` in the main code. 
+The ``syscalls.h`` file does not currently exist in the syscall poc folder, your **task** is to add a new header file named ``syscalls.h`` and implement the required code. The code for the ``syscalls.h`` file can be found in the code section below. You will also need to include the header ``syscalls.h`` in the main code. 
      
 Additional information if you want to check the function definition manually should be available in the Microsoft documentation, e.g. for [NtAllocateVirtualMemory](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory). 
 
@@ -313,12 +313,12 @@ extern "C" {         // This is to ensure that the names of the functions are no
     
 
 ### Assembly Instructions
-As in the direct syscall loader, we do not want to ask ntdll.dll for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. But compared to the direct syscall loader, in the **indirect syscall loader** we only implement a part of the syscall stub directly. That is, we implement ``mov r10, rcx``, ``mov eax, SSN``, but we replace the ``syscall`` instruction with ``jmp qword ptr``. This allows us to jump to the memory address of the syscall instruction in the memory of ntdll.dll, and the syscall- and return-instructions are executed in the memory of ntdll.dll. 
+As in the direct syscall loader, we do not want to ask ``ntdll.dll`` for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. But compared to the direct syscall loader, in the **indirect syscall loader** we only implement a part of the syscall stub directly. That is, we implement ``mov r10, rcx``, ``mov eax, SSN``, but we replace the ``syscall`` instruction with an unconditional jump instruction ``jmp qword ptr``. This allows us to jump to the memory address of the ``syscall`` instruction in the memory of ``ntdll.dll``, and the ``syscall`` and ``return`` instructions are executed in the memory of ``ntdll.dll``. 
      
      
-Also in this case, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** in our indirect syscall poc. To do this, you will find a file called ``syscalls.asm`` in the indirect syscall loader poc directory, which contains some of the required assembler code. Compared to the direct syscall loader poc, in the ``syscalls.asm`` file of the indirect syscall loader poc, we need to be able to call the memory address of the respective syscall. This is necessary to realise the jmp in the memory of ntdll.dll. This is done with the following code for the syscall instructions of ``NtAllocateVirtualMemory``.
+Also in this case, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** in our indirect syscall poc. To do this, you will find a file called ``syscalls.asm`` in the indirect syscall loader poc directory, which contains some of the required assembler code. Compared to the direct syscall loader poc, in the ``syscalls.asm`` file of the indirect syscall loader poc, we need to be able to call the memory address of the respective syscall. This is necessary to realise the jump in the memory of ``ntdll.dll``. This is done with the following code for the syscall instructions of ``NtAllocateVirtualMemory``.
      
-The code below shows the assembler code for the syscall stub of ``NtAllocateVirtualMemory`` which is already implemented in the syscalls.asm file. 
+The code below shows the assembler code for the syscall stub of ``NtAllocateVirtualMemory`` which is already implemented in the ``syscalls.asm`` file. 
 
 <details>
 <summary>Code</summary>
@@ -342,9 +342,10 @@ END  ; End of the module
 </details>
      
 #### `Task` 
-It is **your task** to **add** the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall loader project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
+It is **your task** to add the ``syscalls.asm`` file as a resource (existing item) to the indirect syscall loader project and **complete the assembler code and C code** for the other three missing native APIs ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``.
 
 If you are unable to complete the assembly code at this time, you can use the assembly code from the solution and paste it into the ``syscalls.asm`` file in the **direct syscall loader poc**. **Note** that the syscalls IDs are for **Windows 10 Enterprise 22H2** and may not work for your target. You may need to replace the syscalls IDs with the correct syscalls IDs for your target Windows version.
+
     
 <details>
     <summary>Solution</summary>
@@ -397,7 +398,7 @@ END  ; End of the module
      
     
 ### Microsoft Macro Assembler (MASM)
-We have already implemented all the necessary assembler code in the syscalls.asm file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually. 
+We have already implemented all the necessary assembler code in the ``syscalls.asm`` file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually. 
 
 #### `Task`
 First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in the Visual Studio project by enabling the option in Build Dependencies/Build Customisations.
@@ -411,7 +412,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 </details>
 
 #### `Task`
-We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set Excluded from Build to no and Content to yes. 
+We also need to set the **item type** of the ``syscalls.asm`` file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set "Excluded from Build" to no and "Content" to yes. 
      
 <details>
 <summary>Solution</summary> 
@@ -522,7 +523,7 @@ Checking the imported symbols in our indirect syscall loader, we should again se
      
 ![18](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/26e3f9eb-1d53-4e6d-aedd-44cd60a02f77)
      
-Also, looking at the imported symbols (symbols register), we see that instead of asking ntdll.dll for the code of the four required native functions ``NtAllocateVirutalMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``, these native functions are implemented directly in the .text region of the loader itself. 
+Also, looking at the imported symbols (symbols register), we see that instead of asking ``ntdll.dll`` for the code of the four required native functions ``NtAllocateVirutalMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``, these native functions are implemented directly in the ``.text`` region of the shellcode loader. 
      
 ![19](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/36ea4a95-dc53-4562-80f8-55d692829276)  
      
@@ -531,7 +532,7 @@ We use the "Follow in Disassembler" function to analyse the indirect syscall loa
 ![20](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6b8cfea2-63d0-4df1-8f31-898fa049b4ff)
 ![21](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/65708b83-bccd-4ac7-aeb8-c919a8c27c85)
      
-Furthermore, in the case of the indirect syscall loader, we can identify the lines of code used to open a handle to ntdll.dll using ``GetModuleHandleA``, then get the start address of the native functions using ``GetProcAdress``, and finally calculate the address of the ``syscall`` instruction by adding 12bytes as an offset to the start address of the respective native function.
+Furthermore, in the case of the indirect syscall loader, we can identify the lines of code used to open a handle to ``ntdll.dll`` using ``GetModuleHandleA``, then get the start address of the native functions using ``GetProcAdress``, and finally calculate the address of the ``syscall`` instruction by adding ``12 bytes`` as an offset to the start address of the respective native function.
      
 ![22](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2cac4810-3bcd-42ce-818b-fdf136799d8e)
      
@@ -543,7 +544,7 @@ Also in the case of the indirect syscall loader we want to check in which module
 <details>
     <summary>Results</summary>
      
-For example, in the context of the native function ``NtAllocateVirtualMemory``, we use the "Follow in Disassembler" function and should be able to see that the syscall stub is not fetched from ntdll.dll, but in the case of the indirect syscall loader, only part of the assembly instructions are implemented directly into the .text section of the assembly. Furthermore, we can see that the jmp to the memory of ntdll.dll is done via ``jmp qword ptr`` and that the ``syscall`` statement and the ``return`` statement are executed from the memory location of ntdll.dll.  
+For example, in the context of the native function ``NtAllocateVirtualMemory``, we use the "Follow in Disassembler" function and should be able to see that the syscall stub is not fetched from`` ``ntdll.dll, but in the case of the indirect syscall loader, only part of the assembly instructions are implemented directly into the ``.text`` section of the assembly. Furthermore, we can see that the unconditional jump to the memory of ``ntdll.dll`` is done via ``jmp qword ptr`` and that the ``syscall`` statement and the ``return`` statement are executed from the memory location of ``ntdll.dll``.  
      
 ![23](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8c329c7f-5298-438c-95c0-5fb458905092)
 ![24](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/3067649a-52c9-4a67-b37e-89b4ccdfaed4)
@@ -555,13 +556,13 @@ For example, in the context of the native function ``NtAllocateVirtualMemory``, 
 
 ## Summary:
 - Made transition from direct syscalls to indirect syscalls
-- Loader imports no longer Windows APIs from kernel32.dll
-- Loader imports no longer Native APIs from ntdll.dll
-- Only a part of the syscall stub is directly implemented into .text section of the loader itself
-- The syscall- and return statement are executed from memory of ntdll.dll
-- User mode hooks in ntdll.dll and EDR can be bypassed 
-- EDR detection based on checking the return address in the call stack can be bypassed.
+- Loader imports no longer Windows APIs from ``kernel32.dll``
+- Loader imports no longer Native APIs from ``ntdll.dll``
+- Only a part of the syscall stub is directly implemented into ``.text`` section of the shellcode loader
+- The ``syscall`` and ``return`` statements are executed from the memory of the ``ntdll.dll``.
+- User mode hooks in ``ntdll.dll`` and EDR can be bypassed 
+- EDR detection based on checking the ``syscall`` and ``return`` address in the call stack can be bypassed.
 
 ## Limitations
 - System Service Numbers (SSNs) are hard-coded into the POC.
-- If one or more of the Native APIs used are hooked by the EDR, the execution of the shellcode will fail depending on the EDR.
+- If one or more of the Native APIs used are hooked by the EDR, depending on the EDR, the execution of the shellcode is likely to fail. 
