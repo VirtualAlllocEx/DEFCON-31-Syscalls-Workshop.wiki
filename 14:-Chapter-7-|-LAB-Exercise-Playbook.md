@@ -1,8 +1,7 @@
 ## LAB Exercise 5: Indirect Syscall Loader
-Related to the Win32-API loader, in this exercise we will make the third modification, creating the indirect syscall loader. We will call this the indirect syscall loader. 
+Related to the Win32-API loader, in this exercise we will make the third modification, creating the indirect syscall loader.
 
-The main difference between the direct syscall loader and the indirect syscall loader is that **only part of the syscall stub** from a native function is **implemented directly** into the indirect syscall loader itself. This means that we implement and execute ``mov r10, rcx``, ``mov eax, SSN`` and ``jmp qword ptr`` in the direct syscall loader, but unlike the direct syscall loader, we do not execute the syscall and return from the indirect syscall loader's memory. Instead, we use ``jmp qword ptr`` to jump to the syscall address of the native function in ntdll.dll and **execute the syscall and return** from the **memory location of ntdll.dll**. Why this has an advantage over the direct syscall loader is discussed in the next chapter, where we compare the direct syscall and indirect syscall techniques in the context of EDR evasion.
-That means, our goal is  and implement the required syscalls or syscall stubs from each of the four native functions directly into the assembly (loader). 
+The main difference between the direct syscall loader and the indirect syscall loader is that **only part of the syscall stub** from a native function is **implemented directly** into the indirect syscall loader itself. This means that we implement and execute ``mov r10, rcx``, ``mov eax, SSN`` and ``jmp qword ptr`` in the indirect syscall loader, but unlike the direct syscall loader, we do not execute the ``syscall`` and ``return`` from the indirect syscall loader's memory. Instead, we use an unconditional jump ``jmp qword ptr`` to jump to the ``syscall`` address of the native function in ``ntdll.dll`` and **execute** the ``syscall`` and ``return`` from the memory location of ``ntdll.dll``. Why exactly this is an advantage over direct syscalls in terms of EDR evasion is discussed in detail in Chapter 8, where we compare the call stacks of our various shellcode loaders. 
 
 ![Prinicipal_indirect_syscalls](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ce86bc29-f386-4127-b370-733c19142754)
 
@@ -12,8 +11,8 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 ### Build Indirect Syscall Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 1          | Download the indirect syscall loader poc from the code section of this chapter.                 |
-| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall loader by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Declare the three missing global variables to hold syscall instruction addresses</li></ul>                 |
+| 1          | Download the indirect syscall loader poc for this chapter.                 |
+| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall loader by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for ``syscalls.h``, which follows in this playbook. Also include ``syscalls.h`` in the main code as header ``syscalls.h``.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for ``NtAllocateVirtualMemory``. </li><li>Enable Microsoft Macro Assembler (MASM) in the indirect syscall poc in Visual Studio.</li><li>Declare the three missing global variables to hold syscall instruction addresses</li></ul>                 |
 | 3          | Create a staged x64 meterpreter shellcode with msfvenom, copy it to the poc and compile the poc.                |
 | 4          | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 5          | Run your compiled .exe and check that a stable command and control channel opens.                 |
@@ -21,7 +20,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 ### Analyse Indirect Syscall Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 6          | Use the Visual Studio **dumpbin** tool to analyse the syscall loader. Are any Win32 APIs being imported from kernel32.dll? Is the result what you expected?                   |
+| 6          | Use the Visual Studio **dumpbin** tool to analyse the syscall loader. Are any Win32 APIs being imported from ``kernel32.dll``? Is the result what you expected?                   |
 | 7          | Use **x64dbg** to debug or analyse the loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li> <li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li></ul>                |
 
 ## Visual Studio
@@ -36,13 +35,13 @@ You can download the poc from the code section of this chapter. The code works a
 </details>
 
 ### Syscall and Return 
-As mentioned at the beginning of this chapter, we want to execute the ``syscall`` and ``return`` statements from the syscall stub of the native functions we are using from the memory of ntdll.dll. Therefore, we need to jump from the memory of the indirect loader.exe to the syscall address of the corresponding native function in the memory of ntdll.dll at the right time This is done by executing ``jmp qword ptr`` in the indirect syscall loader after ``mov r10, rcx`` and ``mov eax, SSN`` have been executed. To do this, we need to:
+As mentioned at the beginning of this chapter, we want to execute the ``syscall`` and ``return`` statements from the syscall stub of the native functions we are using from the memory of ``ntdll.dll``. Therefore, we need to jump from the memory of the indirect syscall loader.exe to the ``syscall`` address of the corresponding native function in the memory of ``ntdll.dll`` at the right time. This is done by executing ``jmp qword ptr`` in the indirect syscall loader after ``mov r10, rcx`` and ``mov eax, SSN`` have been executed. To do this using Windows APIs, we need to do the following:
 
-- Open a handle to ntdll.dll at runtime using ``GetModuleHandleA``. 
+- Open a handle to ``ntdll.dll`` at runtime using ``GetModuleHandleA``. 
 
-- Get the start address of the native function in ntdll.dll using ``GetProcAddress`` and store it in a variable declared as a function pointer. 
+- Get the start address of the native function in ``ntdll.dll`` using ``GetProcAddress`` and store it in a variable declared as a function pointer. 
 
-- Get the memory address of the syscall instruction in the syscall stub by adding the required offset and store it in a variable declared as a global variable.
+- Get the memory address of the ``syscall`` instruction in the syscall stub by adding the required offset and store it in a variable declared as a global variable.
 
 #### Handle to ntdll.dll
 First, we want to use the following code which uses the function ``GetModuleHandleA`` to open a handle to ``ntdll.dll`` at runtime. This code is already implemented in the indirect syscall poc.
@@ -58,7 +57,7 @@ First, we want to use the following code which uses the function ``GetModuleHand
 </details>   
 
 #### Start Address Native Function
-Then we want to use the following code which uses the ``GetProcAddress`` function to get the start address of the respective native function in the memory of ntdll.dll and store it in a variable declared as a function pointer. 
+Then we want to use the following code which uses the ``GetProcAddress`` function to get the start address of the respective native function in the memory of ``ntdll.dll`` and store it in a variable declared as a function pointer. 
 
 #### `Task`
 In the indirect syscall poc, this code is implemented only for the native function ``NtAllocateVirtualMemory`` and **must be completed by the workshop attendee** based on the code scheme for ``NtAllocateVirtualMemory`` which can be seen in the code section below.
@@ -73,7 +72,7 @@ In the indirect syscall poc, this code is implemented only for the native functi
      
 </details>   
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section. 
+If it was not possible for you to complete this code section, you can find the code in the following solution section. 
 <details>
 <summary>Solution</summary>
     
@@ -89,7 +88,7 @@ If it was not possible for you to complete this code section, don`t worry it wil
 
 
 #### Memory Address Syscall Instruction
-In the next step, we want to get the effective memory address from the ``syscall`` instruction in the ``syscall stub`` of the native function by adding the necessary offset to the start address of the native function that we retrieved in the previous step. To get the memory address from the syscall instruction, we need to add ``12-bytes``. Why 12-bytes? Because this is the offset calculated from the start address of the native function.
+In the next step, we want to get the effective memory address from the ``syscall`` instruction in the ``syscall stub`` of the native function by adding the necessary offset to the start address of the native function that we retrieved in the previous step. To get the memory address from the ``syscall`` instruction, we need to add ``12-bytes``. Why exactly 12 bytes? This is the necessary offset calculated from the start address of the native function to get the address of the syscall instruction in the syscall stub.
 
 <details>
 
@@ -111,7 +110,7 @@ In the indirect syscall poc, this code is implemented only for the native functi
      
 </details>   
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section. 
+If it was not possible for you to complete this code section, you can find the code in the following solution section. 
 
 <details>
 <summary>Solution</summary>
@@ -130,7 +129,7 @@ If it was not possible for you to complete this code section, don`t worry it wil
 
 
 #### Global Variables
-To store the memory address from the syscall instruction of the respective native function, and also to be able to provide the memory address later for the assembly code in the ``syscalls.asm`` file, we declare a global variable for each syscall address, which is declared as a pointer. 
+To store the memory address from the ``syscall`` instruction of the respective native function, and also to be able to provide the memory address later for the assembly code in the ``syscalls.asm`` file, we declare a global variable for each ``syscall`` address, which is declared as a pointer. 
 
 #### `Task`
 Also in this case in the indirect syscall poc, this code is implemented only for the native function ``NtAllocateVirtualMemory`` and must be **completed by the workshop attendee** based on the code scheme for ``NtAllocateVirtualMemory`` which can be seen in the code section below.
@@ -145,7 +144,7 @@ UINT_PTR sysAddrNtAllocateVirtualMemory;
      
 </details>   
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section. 
+If it was not possible for you to complete this code section, you can find the code in the following solution section. 
 
 <details>
 <summary>Solution</summary>
@@ -162,7 +161,7 @@ UINT_PTR sysAddrNtWaitForSingleObject;
 
 
 
-The full **main code** of the **indirect syscall loader** looks like this, and is already implemented in the poc from this chapter and can be downloaded. Again, we use the same native APIs to allocate memory, write memory, create a new thread and wait for exit.
+The complete **main code** of the **indirect syscall loader** to be completed looks like this, and is already implemented in the poc from this chapter and can be downloaded. Again, we use the same native APIs to allocate memory, write memory, create a new thread and wait for exit.
 
 <details>
 <summary>Code</summary>
@@ -174,9 +173,7 @@ The full **main code** of the **indirect syscall loader** looks like this, and i
 
 // Declare global variables to hold the syscall instruction addresses
 UINT_PTR sysAddrNtAllocateVirtualMemory;
-UINT_PTR sysAddrNtWriteVirtualMemory;
-UINT_PTR sysAddrNtCreateThreadEx;
-UINT_PTR sysAddrNtWaitForSingleObject;
+
 
 
 int main() {
@@ -188,18 +185,14 @@ int main() {
 
     // Declare and initialize a pointer to the NtAllocateVirtualMemory function and get the address of the NtAllocateVirtualMemory function in the ntdll.dll module
     UINT_PTR pNtAllocateVirtualMemory = (UINT_PTR)GetProcAddress(hNtdll, "NtAllocateVirtualMemory");
-    UINT_PTR pNtWriteVirtualMemory = (UINT_PTR)GetProcAddress(hNtdll, "NtWriteVirtualMemory");
-    UINT_PTR pNtCreateThreadEx = (UINT_PTR)GetProcAddress(hNtdll, "NtCreateThreadEx");
-    UINT_PTR pNtWaitForSingleObject = (UINT_PTR)GetProcAddress(hNtdll, "NtWaitForSingleObject");
+    
 
 
     // The syscall stub (actual system call instruction) is some bytes further into the function. 
     // In this case, it's assumed to be 0x12 (18 in decimal) bytes from the start of the function.
     // So we add 0x12 to the function's address to get the address of the system call instruction.
     sysAddrNtAllocateVirtualMemory = pNtAllocateVirtualMemory + 0x12;
-    sysAddrNtWriteVirtualMemory = pNtWriteVirtualMemory + 0x12;
-    sysAddrNtCreateThreadEx = pNtCreateThreadEx + 0x12;
-    sysAddrNtWaitForSingleObject = pNtWaitForSingleObject + 0x12;
+    
 
 
 
@@ -571,3 +564,4 @@ For example, in the context of the native function ``NtAllocateVirtualMemory``, 
 
 ## Limitations
 - System Service Numbers (SSNs) are hard-coded into the POC.
+- If one or more of the Native APIs used are hooked by the EDR, the execution of the shellcode will fail depending on the EDR.
