@@ -95,6 +95,7 @@ In **[Chapter 5](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/
 - On Windows OS based on Windows NT, the kernel has a large shared memory area. 
 - The basics of using Windows on Windows NT kernel build the win32 subsystem. 
 - Least common denominator (before entering the Windows kernel) in user mode builds ``ntdll.dll``. 
-- Windows APIs or Win32 APIs are located in e.g. `kernel32.dll` and normally used by developers 
-- Native APIs or native functions in ``ntdll.dll`` or ``win32u.dll`` can be accessed through Windows APIs or Win32 APIs (wrapper functions9 located in e.g. ``user32.dll``, ``kernel32.dll`` etc. 
+- Windows APIs also called Win32 APIs are located in e.g. `kernel32.dll`, ``user32.dll`` etc. 
+- Windows APIs typically used by developers to interact with the operating system, hardware, etc. 
+- Native APIs or native functions in ``ntdll.dll`` or ``win32u.dll`` can be accessed through Windows APIs or Win32 APIs (wrapper functions)
 - Native APIs are not typically used directly by developers.
