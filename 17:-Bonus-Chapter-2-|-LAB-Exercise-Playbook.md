@@ -1,15 +1,14 @@
 ## LAB Exercise: Dynamically Retrieving SSNs via PEB/EAT
 
-In the first bonus chapter we improved our indirect syscall loader by replacing the hardcoded SSNs with functionality to retrieve them dynamically at runtime from ntdll.dll. So we used ``GetModuleHandle`` to open a handle to ``ntdll.dll`` and ``GetProcAddress`` + offset of ``4 bytes`` to get the SSN of the corresponding native function. 
+In the first bonus chapter we improved our indirect syscall loader by replacing the hardcoded SSNs with functionality to retrieve them dynamically at runtime from ``ntdll.dll``. So we used ``GetModuleHandle`` to open a handle to ``ntdll.dll`` and ``GetProcAddress`` plus an offset of ``4 bytes`` to get the SSN of the corresponding native function. 
 
-This was a first improvement, but depending on the EDR it could be that these two functions are hooked by the EDR and our malware would be detected. 
-So instead of getting the SSNs dynamically via ``GetModuleHandle`` and ``GetProcAddress``, it is possible to get the SSNs dynamically via a combination of PEB walking and EAT parsing. 
+This was a first improvement, but depending on the EDR, these two functions could be hooked by the EDR and our shellcode loader would probably be detected as malicious. So instead of getting the SSNs dynamically via ``GetModuleHandle`` and ``GetProcAddress``, it is possible to get the SSNs dynamically via a combination of walking the Process Environment Block (PEB) and Export Address Table (EAT) parsing. 
 
 There are several POCs that use PEB walking/EAT parsing to get SSNs dynamically. I think the most important one is [**Hell's Gate**](https://github.com/am0nsec/HellsGate) by am0nsec and RtlMateusz, which was published in 2020 and was the first public available POC to use direct syscalls in combination with dynamic SSN retrieval via PEB walking/EAT parsing. A few years later, in the context of indirect syscalls, mrd0x released a combination of Hell's Gate and indirect syscalls called [**Hell's Hall**](https://github.com/Maldev-Academy/HellHall).
 
-In short, Hell's Gate and Hell's Hall go through the Process Environment Block (PEB) to get the base address from ntdll.dll without using the Windows APIs `GetModuleHandleA`. Then, at runtime, they dynamically retrieve the addresses from the native functions in ntdll.dll by parsing them from the Export Address Table (EAT) from ntdll.dll. In detail, the procedures and code is more complicated and needs to dig deeper into PEB etc. If you want to learn more about how Hell's Gate dynamically retrieves SSNs, I highly recommend taking a look at the official [Hell's Gater paper](https://github.com/am0nsec/HellsGate/blob/master/hells-gate.pdf) and also check out the following amazing [blog post](https://alice.climent-pommeret.red/posts/direct-syscalls-hells-halos-syswhispers2/) by Alice Clemment-Pommeret. You can also check out my blog post [Exploring Hell's Gate](https://redops.at/en/blog/exploring-hells-gate), which gives an in-depth look at the code of Hell's Gate step-by-step.
+In short, Hell's Gate and Hell's Hall go through the Process Environment Block (PEB) to get the base address from ``ntdll.dll`` without using the Windows APIs `GetModuleHandleA`. Then, at runtime, they dynamically retrieve the addresses from the native functions in ``ntdll.dll`` by parsing them from the Export Address Table (EAT) from ``ntdll.dll``. In detail, the procedures and code is more complicated and needs to dig deeper into PEB etc. If you want to learn more about how Hell's Gate dynamically retrieves SSNs, I highly recommend taking a look at the official [Hell's Gater paper](https://github.com/am0nsec/HellsGate/blob/master/hells-gate.pdf) and also check out the following amazing [blog post](https://alice.climent-pommeret.red/posts/direct-syscalls-hells-halos-syswhispers2/) by Alice Clemment-Pommeret. You can also check out my blog post [Exploring Hell's Gate](https://redops.at/en/blog/exploring-hells-gate), which gives an in-depth look at the code of Hell's Gate step-by-step.
 
-In this tutorial we built a indirect syscall loader and the **dynamic retrieval of SSNs** will not be done via the Windows APIs `GetModuleHandleA` and `GetProcAddress`, instead we will use a combination of **going through the Process Environment Block (PEB)** and **parsing the function addresses from the export directory of ntdll.dll**. The same principle is used in Hell's Gate, but for the execution of direct syscalls, we will stay with indirect syscalls and build or complete the code for our own indirect syscall loader.
+In this tutorial we built a indirect syscall loader and the **dynamic retrieval of SSNs** will not be done via the Windows APIs `GetModuleHandleA` and `GetProcAddress`, instead we will use a combination of **walking the PEB** and **parsing** the function addresses from the export directory of ``ntdll.dll``**. The same principle is used in Hell's Gate, but for the execution of direct syscalls, we will stay with indirect syscalls and build or complete the code for our own indirect syscall loader.
 
 The **code template** for this tutorial can be found [**here**](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/05_Bonus_Chapter_2_POC/IDSC_PEB_EAT). 
 
@@ -21,7 +20,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 | 1          | Download the indirect syscall loader poc for this chapter.                 |
-| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall loader by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Declare the three missing global variables to hold syscall instruction addresses</li><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li></ul>                |
+| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall loader by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for ``syscalls.h``, which follows in this playbook. Also include ``syscalls.h`` in the main code as header ``syscalls.h``.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for ``NtAllocateVirtualMemory``. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Declare the three missing global variables to hold the ``syscall`` instruction addresses</li><li>Use the python script ``hash.py`` in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li></ul>                |
 | 3          | Create a staged x64 meterpreter shellcode with msfvenom, copy it to the poc and compile the poc.                |
 | 4          | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 5          | Run your compiled .exe and check that a stable command and control channel opens.                 |
@@ -29,7 +28,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 ### Analyse the Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 6          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between this loader which dynamicall retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the loader from the chapter before which uses `GetModuleHandleA` and `GetProcAddress`?</li></ul>                   |
+| 6          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between this loader which dynamically retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the loader from the chapter before which uses `GetModuleHandleA` and `GetProcAddress`?</li></ul>                   |
 
 
 ## Visual Studio
@@ -37,10 +36,10 @@ To get a better understanding of the code template, let's go through it step by 
 
 
 ### Header File
-Again, we **no longer ask ntdll.dll** for the function definition of the native APIs we are using. Therefore, as we already know, we need to define or **directly implement** the structure for all four native functions in a header file. Again, the header file should be named **syscalls.h**. If you look at the code for `syscalls.h` from this Indirect Syscall POC and compare it with the Indirect Syscall POCs from the previous chapters, you will see that an additional structure is defined for `LDR_MODULE`, which is needed for the PEB walk.  
+Again, we no longer ask ``ntdll.dll`` for the function definition of the native APIs we are using. Therefore, as we already know, we need to define or **directly implement** the structure for all four native functions in a header file. Again, the header file should be named ``syscalls.h``. If you look at the code for `syscalls.h` from this Indirect Syscall POC and compare it with the Indirect Syscall POCs from the previous chapters, you will see that an additional structure is defined for `LDR_MODULE`, which is needed for the PEB walk.  
 
 #### `Task`
-The code for **syscalls.h** is already complete and can be found in this code section, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
+The code for ``syscalls.h`` is already complete and can be found in this code section, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called ``syscalls.h`` and implement the required code. The code for the ``syscalls.h`` file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
 
 <details>
 <summary>Code</summary>
@@ -150,7 +149,7 @@ extern "C" {         // This is to ensure that the names of the functions are no
 
 
 ### Assembly Instructions
-Also in case of this indirect syscall POC, we do not want to ask ntdll.dll for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. Because we are creating an indirect syscall POC we also want in this case, that the syscall instruction is executed from the memory of ntdll.dll and by this ntdll.dll for this thread is put onto the top of the callstack after execution. To do this, in this case the `syscall` instruction is replaced by `jmp qword ptr syscallInstr`.
+Also in case of this indirect syscall POC, we do not want to ask ``ntdll.dll`` for the syscall stub or the content of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. Because we are creating an indirect syscall POC we also want in this case, that the ``syscall`` instruction is executed from the memory of ``ntdll.dll`` and by this ``ntdll.dll`` for this thread is put onto the top of the callstack after execution. To do this, in this case the `syscall` instruction is replaced by `jmp qword ptr syscallInstr`.
 
 Also in this case, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** also in this indirect syscall poc. To do this, you will find a file called ``syscalls.asm`` in the indirect syscall loader poc directory, which contains some of the required assembler code. 
 
@@ -215,7 +214,7 @@ end
 
 
 ### Microsoft Macro Assembler (MASM)
-We have already implemented all the necessary assembler code in the syscalls.asm file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually. 
+We have already implemented all the necessary assembler code in the ``syscalls.asm`` file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually by the student. 
 
 #### `Task`
 First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in the Visual Studio project by enabling the option in Build Dependencies/Build Customisations.
@@ -229,7 +228,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 </details>
 
 #### `Task`
-We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set Excluded from Build to no and Content to yes. 
+We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set "Excluded from Build" to no and "Content" to yes. 
      
 <details>
 <summary>Solution</summary> 
@@ -242,7 +241,7 @@ We also need to set the **item type** of the **syscalls.asm** file to Microsoft 
 
 
 ### NTAPI Name to Hash
-Later in the code we will see that to get the addresses of the native functions from the export directory of ntdll.dll we have to loop through the whole directory and get the names of the functions. To make this faster or more efficient, the following hash function is used in the code to convert the function names to hashes later in the `GetFunctionAddr` function.
+Later in the code we will see, to get the addresses of the native functions from the export directory of ``ntdll.dll`` we have to loop through the whole directory and get the names of the functions. To make this faster or more efficient, the following hash function is used in the code to convert the function names to hashes later in the `GetFunctionAddr` function.
 <details>
 <summary>Code</summary>
     
@@ -277,7 +276,7 @@ static DWORD calcHashModule(LDR_MODULE* mdll) {
 
 
 #### `Task` 
-Furthermore, to be able to find the correct function name based on the hash comparison, we need to calculate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. The students task is to use the following Python script and calculate the hash values for the for functions. After calculating them, note or keep all four hashes as we will need them later for the main function task.
+Furthermore, to be able to find the correct function name based on the hash comparison, we need to calculate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. The students task is to use the following Python code and calculate the hash values for the for functions. After calculating them, note or keep all four hashes as we will need them later for the main function task.
 <details>
 <summary>Code</summary>
     
@@ -301,7 +300,7 @@ if __name__ == "__main__":
 ```
 </details>
 
-Based on this script, the idea is to create a file called hash.py and then calculate the hash value based on the following example.
+Based on this script, the idea is to create a file called ``hash.py`` and then calculate the hash value based on the following example.
 <details>
 <summary>Example</summary>
     
@@ -315,7 +314,7 @@ Based on this script, the idea is to create a file called hash.py and then calcu
     </p>
 </details>
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the calculated hashes in the following solution section.
+If it was not possible for you to complete this code section, you can find the calculated hashes in the following solution section.
 <details>
 <summary>Solution</summary>
     
@@ -413,7 +412,7 @@ addr = GetFunctionAddr(ntdll, 18887768681269);
 </details>
 
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section.
+If it was not possible for you to complete this code section, you can find the code in the following solution section.
 <details>
 <summary>Solution</summary>
     
@@ -502,10 +501,10 @@ int main() {
 
 
 ### SSN Retrieval   
-To finally retrieve the correct `SSN` for each native function from the memory of `ntdll.dll`, the calculated (absolute) memory address based on the previous steps is used to search for it in the memory of `ntdll.dll`. Then a simple pattern matching is done to check if we are reading the correct or corresponding `syscall stub` from the corresponding native function, and if so, to finally extract the `System Service Number` (SSN) and store it in the `SSN` variable. 
+To finally retrieve the correct `SSN` for each native function from the memory of `ntdll.dll`, the calculated (absolute) memory address based on the previous steps is used to search for it in the memory of `ntdll.dll`. Then a simple pattern matching is done to check if we are reading the correct or corresponding `syscall stub` from the corresponding native function, and if so, to finally extract the System Service Number (SSN) and store it in the `SSN` variable. 
 
 #### `Task`
-The student's task in this code section is to use x64dbg to look at a (clean, unhooked) syscall stub from a native function, e.g. NtAllocateVirtualMemory, and identify and complete the missing bytes for the opcode comparison in the `GetsyscallNum` and `GetsyscallInstr` functions. Important note, to get the correct opcodes for comparison, you need to check the `1,2,3,6 and 7 byte` starting from `0x4c`, which is the start of each syscall stub of a native function. The `4 and 5` are not needed because these bytes represent the high and low byte for the `SSN` that should be extracted if the opcode comparisons were successful.
+The student's task in this code section is to use x64dbg to look at a (clean, unhooked) syscall stub from a native function, e.g. ``NtAllocateVirtualMemory``, and identify and complete the missing bytes for the opcode comparison in the `GetsyscallNum` and `GetsyscallInstr` functions. Important note, to get the correct opcodes for comparison, you need to check the `1,2,3,6 and 7 byte` starting from `0x4c`, which is the start of each syscall stub of a native function. The `4 and 5` are not needed because these bytes represent the high and low byte for the `SSN` that should be extracted if the opcode comparisons were successful.
 
 If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section.
 <details>
@@ -584,7 +583,7 @@ Try to analyse the disassembled code with x64dbg, what parts of the code can you
 <details>
 <summary>Results</summary>
 
-For each native function used in the main function, we can identify the code where `GetFunctionAddr` is called to calculate the (absolute) address of the corresponding function in memory of ntdll.dll. Furthermore, we can observe the section where the functions `PrepareSSN` and `PrepareSyscallInst` are called.  
+For each native function used in the main function, we can identify the code where `GetFunctionAddr` is called to calculate the (absolute) address of the corresponding function in memory of ``ntdll.dll``. Furthermore, we can observe the section where the functions `PrepareSSN` and `PrepareSyscallInst` are called.  
 <p align="center">
 <img width="800" alt="image" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/18f46b69-e330-4abd-a75b-20a818d33bd5">
 </p>
@@ -599,9 +598,9 @@ We can also identify from the syscalls.asm file the code responsible for prepari
 
 
 ## Summary:
-- Made the transition from dynamically retrieving SSNs via APIs to retrieving them via walking the PEB and EAT parsing of ntdll.dll. 
+- Made the transition from dynamically retrieving SSNs via APIs to retrieving them via walking the PEB and EAT parsing of ``ntdll.dll``. 
 - Better chance of avoiding EDRs, as we do not rely on APIs like `GetModuleHandleA` or `GetProcAddress` that can be hooked by EDRs. 
 
 
 ## Limitations
-Retrieving SSNs dynamically by combining walking the PEB and EAT parsing helps in the case of the EDR using user mode hooks on `GetModuleHandleA` and `GetProcAddress`, but in the case of the EDR hooks also e.g. `NtAllocateVirtualMemory`, `NtWriteVirtualMemory` etc. it runs into a limitation and the SSNs can't be retrieved any longer using this method. To solve this problem, in the next chapter we will take a look at Halos Gate, which is an evolution of Hell's Gate.
+- Retrieving SSNs dynamically by combining walking the PEB and EAT parsing helps in the case of the EDR using user mode hooks on `GetModuleHandleA` and `GetProcAddress`, but in the case of the EDR hooks also e.g. `NtAllocateVirtualMemory`, `NtWriteVirtualMemory` etc. it runs into a limitation and the SSNs can't be retrieved any longer using this method. To solve this problem, in the next chapter we will take a look at Halos Gate, which is an evolution of Hell's Gate.
