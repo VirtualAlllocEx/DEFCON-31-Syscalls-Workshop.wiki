@@ -10,9 +10,9 @@ The main part of this exercise is about how EDRs can use or **analyse** the call
 ### Analyse and Compare Loaders
 | Task Nr.    | Task Description |
 | :---:       | ---              |
-| 1           | Run a standard application such as cmd.exe and analyse the call stack.                 |
+| 1           | Run a standard application such as ``cmd.exe`` and analyse the call stack.                 |
 | 2           | Run your win32, native, direct syscall and indirect syscall loaders. Compare their call stacks with each other, and also with cmd.exe's stack. Which do you think has the most legitimate call stack?                  |
-| 3           | Based on your call stack analysis, why might indirect syscalls help bypass return address checking EDRs compared to direct syscall loaders?                 |
+| 3           | Based on your call stack analysis, why might indirect syscalls help bypass ``syscall`` and ``return`` address checking EDRs compared to direct syscall loaders?                 |
 | 4           | Compare the callstack between the native loader and the indirect syscall loader. Could the native loader also be used to bypass EDRs?                  |
 
 ### Reference IOCs
@@ -35,14 +35,14 @@ As additional information, not directly an IOC in the context of the call stack 
 
 ## Default Application Call Stack
 #### `Task`
-As a first step, we want to compare the call stack of a standard application like cmd.exe with the call stack of the Win32 loader. So we need to run an instance of cmd.exe and the win32 loader and take a look at the call stack, more specifically we want to take a look at the stack frames from the main function. As mentioned earlier, we want to use Process Hacker to analyse the call stack. To see how Process Hacker can be used for call stack analysis, check out the detail section below. 
+As a first step, we want to compare the call stack of a standard application like cmd.exe with the call stack of the Win32 loader. So we need to run an instance of ``cmd.exe`` and the win32 loader and take a look at the call stack, more specifically we want to take a look at the stack frames from the main function. As mentioned earlier, we want to use Process Hacker to analyse the call stack. To see how Process Hacker can be used for call stack analysis, check out the detail section below. 
 
 <details>
 <p align="center">
 <img width="450" alt="02" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ef4ab142-7548-4c52-a5a5-5ffbc10b04f9">
 </p>
   
-You can double-click cmd.exe or right-click and select Properties.
+You can double-click ``cmd.exe`` or right-click and select Properties.
 <p align="center"> 
 <img width="500" alt="03" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4ef059c0-71c0-437e-b9ec-6845d7213d58">
 </p>
