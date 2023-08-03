@@ -62,17 +62,20 @@ u 00007ff8`c318d350
 
 ## Procmon
 #### `Task`
-In the secon step we use procmon to analyse the privilege mode switching. Therfore we open notepad.exe, write the file to disk by saving the file and then use Procmon to search for the WriteFile operation in context of notepad.exe
+In the secon step we use procmon to analyse the privilege mode switching. Therfore we open notepad.exe, write the file to disk by saving the file and then use Procmon to search for the WriteFile operation in context of notepad.exe. 
 <details>
-<summary>Solution</summary>  
-
 We can use two filters in procmon to make it easier
      
 - process is notepad.exe
 - operation is WriteFile
  
 ![05](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4fe25366-b4a4-4619-b0b7-48c4c2eb94a5)
-      
+
+</details>
+
+<details>
+<summary>Solution</summary>  
+
 In the following diagram we can clearly see the transition from user mode to kernel mode in the context of saving the file to disk using notepad.exe. First the **Win32 API** ``WriteFile`` is called, then the **native function** ``NtWriteFile`` is called, which includes the syscall stub consisting of syscall ID, syscall etc, and finally the ``syscall`` command itself is executed. The kernel, in turn, needs to interact with the appropriate device driver to actually perform the disk write. This is where IofCallDriver comes in. 
 
 ![06](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/720a3e0a-0850-4c59-9bf5-d7ab9cbe92e5)
