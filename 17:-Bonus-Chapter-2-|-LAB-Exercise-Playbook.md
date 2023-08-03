@@ -29,7 +29,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 ### Analyse the Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 6          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between this loader which dynamicall retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the loader from the chapter before which uses `GetModuleHandleA` and `GetProcAddress` ?</li></ul>                   |
+| 6          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between this loader which dynamicall retrieves the addresses from the native functions via walking the PEB and parsing the EAT compared to the loader from the chapter before which uses `GetModuleHandleA` and `GetProcAddress`?</li></ul>                   |
 
 
 ## Visual Studio
