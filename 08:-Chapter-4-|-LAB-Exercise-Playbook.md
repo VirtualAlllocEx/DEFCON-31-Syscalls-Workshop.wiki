@@ -284,5 +284,5 @@ The following illustration shows, that the ``syscall`` instruction and the ``ret
 - Win32-API Loader imports Windows APIs from ``kernel32.dll``...
 - ...then accesses or imports the native functions from ``ntdll.dll``...
 - ...and finally executes the code of the corresponding native function, including the syscall instruction.  
-- If an EDR uses user mode hooking in ``kernel32.dll`` or ``ntdll.dll``, the contents of malware.exe are redirected to the EDR's ``hooking.dll``.
+- If an EDR uses user mode hooking in ``kernel32.dll`` or ``ntdll.dll``, the contents of ``malware.exe`` are redirected to the EDR's ``hooking.dll``.
 
