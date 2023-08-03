@@ -9,7 +9,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 ### Build Win32-API Loader
 | Task Nr. | Task Description |
 | :---:    | ---              |
-| 1         | Download the Win32-API Loader poc for this chapter from the main repository page.                 |
+| 1         | Download the Win32-API Loader poc for this chapter.                 |
 | 2         | In this case the code is already implemented in the poc. Your task is to create x64 meterpreter shellcode, copy it into the poc and compile it.                 |
 | 3         | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 4         | Run your compiled .exe and check that a stable command and control channel opens.                  |
