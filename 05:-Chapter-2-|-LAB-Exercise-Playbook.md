@@ -1,5 +1,5 @@
 ## LAB Exercise: Warm-Up
-In this exercise we will get a feel for native functions, syscalls, syscall stub, etc. To do this, the student must complete the following tasks.
+In this exercise we will get a feel for user mode, kernel mode, native functions, syscalls, syscall stub, etc. To do this, the student must complete the following tasks.
 
 ## Exercise tasks:
 ### Debug Syscall IDs
