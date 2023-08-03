@@ -22,7 +22,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | 7         | Use **x64dbg** to debug or analyse the NTAPI-Loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li><li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected? </li></ul>                 |
 
 ## Visual Studio
-You can download the poc from the code section of this chapter. In this poc, the four Win32 APIs from the Win32-API loader are replaced with the corresponding native functions.
+In this poc, the four Win32 APIs from the Win32-API loader are replaced with the corresponding native functions.
 - Memory allocation, ``VirtualAlloc`` is replaced by **``NtAllocateVirtualMemory``**.
 - Write shellcode to memory, ``WriteProcessMemory`` is replaced by **``NtWriteVirtualMemory``**.
 - Shellcode execution, ``CreateThread`` is replaced by **``NtCreateThreadEx``**.
