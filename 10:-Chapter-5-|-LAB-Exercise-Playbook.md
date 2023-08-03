@@ -90,7 +90,7 @@ Shellcode declaration same as before in the Win32-API loader.
 
     
      
-Here is the **complete code**, but you can also find it already implemented in the code poc of this chapter.
+Here is the **complete code** to be completed by the student, but you can also find it already implemented in the code poc for this chapter.
 <details>
     
 ```C
@@ -112,9 +112,7 @@ int main() {
     // Here we load the native API functions from ntdll.dll using GetProcAddress, which retrieves the address of an exported function
     // or variable from the specified dynamic-link library (DLL). The return value is then cast to the appropriate function pointer typedef.
     PNTALLOCATEVIRTUALMEMORY NtAllocateVirtualMemory = (PNTALLOCATEVIRTUALMEMORY)GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtAllocateVirtualMemory");
-    PNTWRITEVIRTUALMEMORY NtWriteVirtualMemory = (PNTWRITEVIRTUALMEMORY)GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtWriteVirtualMemory");
-    PNTCREATETHREADEX NtCreateThreadEx = (PNTCREATETHREADEX)GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtCreateThreadEx");
-    PNTWAITFORSINGLEOBJECT NtWaitForSingleObject = (PNTWAITFORSINGLEOBJECT)GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtWaitForSingleObject");
+    
 
     // Allocate a region of virtual memory with PAGE_EXECUTE_READWRITE permissions to store the shellcode.
     // NtAllocateVirtualMemory is a function that reserves, commits, or changes the state of a region of memory within the virtual address space of a specified process.
