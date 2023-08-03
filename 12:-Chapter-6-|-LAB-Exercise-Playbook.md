@@ -247,7 +247,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 </details>
 
 #### `Task`
-We also need to set the **item type** of the ``syscalls.asm`` file to **Microsoft Macro Assembler** (MASM), otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set "**Excluded from Build**" to no and "**Content**" to yes. 
+We also need to set the **item type** of the ``syscalls.asm`` file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set "**Excluded from Build**" to no and "**Content**" to yes. 
 <details>
 <summary>Solution</summary> 
     <p align="center">
@@ -359,7 +359,7 @@ Checking the imported symbols in our direct syscall loader, we should again see 
      
 ![17](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c26f3128-c0e4-4eaa-aeb4-f7e1505ee06c)
      
-Also, looking at the imported symbols (symbols register), we see that instead of asking ntdll.dll for the code of the four required native functions ``NtAllocateVirutalMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``, these native functions are implemented directly in the .text region of the loader itself. 
+Also, looking at the imported symbols (symbols register), we see that instead of asking ``ntdll.dll`` for the code of the four required native functions ``NtAllocateVirutalMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``, these native functions are implemented directly in the ``.text`` region of the loader itself. 
      
 ![18](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2a22bae2-7701-4f2d-9596-317f176bc043)  
      
@@ -377,7 +377,7 @@ We also want to check in which module the syscall stub or the assembler instruct
 <details>
     <summary>Results</summary>
      
- For example, in the context of the native function ``NtAllocateVirtualMemory``, we use the Follow in Disassembler function and should be able to see that the syscall stub is not retrieved from ntdll.dll, instead the stub is implemented directly into the .text section of the assembly. We can also see that the ``syscall`` statement and the ``return`` statement are executed from the memory location of the direct syscall loader assembly.   
+ For example, in the context of the native function ``NtAllocateVirtualMemory``, we use the "Follow in Disassembler" function and should be able to see that the syscall stub is not retrieved from ``ntdll.dll``, instead the stub is implemented directly into the ``.text`` section of the assembly. We can also see that the ``syscall`` statement and the ``return`` statement are executed from the memory location of the direct syscall loader assembly.   
      
 ![21](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c566ec6c-3895-4695-8635-4f63915af264)
 ![22](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8d843ac5-974e-4414-ae09-84454e31c1e7)
@@ -388,10 +388,10 @@ We also want to check in which module the syscall stub or the assembler instruct
 
 ## Summary:
 - Made transition from Native APIs to direct syscalls
-- Loader imports no longer Windows APIs from kernel32.dll
-- Loader imports no longer Native APIs from ntdll.dll
-- Syscalls or syscall stubs are implemented into .text section of the loader itself
-- User mode hooks in ntdll.dll and EDR can be bypassed 
+- Loader imports no longer Windows APIs from ``kernel32.dll``
+- Loader imports no longer Native APIs from ``ntdll.dll``
+- Syscalls or syscall stubs are implemented into ``.text`` section of the loader itself
+- User mode hooks in ``ntdll.dll`` and EDR can be bypassed 
 
 ## Limitations
 - System Service Numbers (SSNs) are hard-coded into the POC.
