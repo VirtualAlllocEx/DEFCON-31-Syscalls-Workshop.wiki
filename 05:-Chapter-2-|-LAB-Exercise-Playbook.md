@@ -7,7 +7,7 @@ In this exercise we will get a feel for user mode, kernel mode, native functions
 | :---:    | ---              |
 | 1        | Use WindDbg on your DEV/LAB machine and open or attach to a process like x64 **notepad.exe**.                  |
 | 2        | Debug the syscall IDs (System Service Numbers SSNs) for the following four native APIs that we will need later in the Direct Syscalls and Indirect Syscalls chapters: ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx``, ``NtWaitForSingleObject``  |
-| 3        | Write down the syscalls ID's, we will need them later |
+| 3        | Make a note of the debugged syscall IDs, we will need them later. |
 
 ### Analyse privilege mode switching
 | Task Nr. | Task Description |
