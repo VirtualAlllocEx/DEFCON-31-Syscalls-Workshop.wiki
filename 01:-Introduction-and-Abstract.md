@@ -2,7 +2,7 @@
 In recent years, more and more **EDR vendors** have implemented the technique of **user-mode hooking**, which, simply put, allows an EDR to redirect code executed in the context of APIs to its own hooking.dll for analysis at runtime. If the code executed does not appear to be malicious to the EDR, the correlated system call will be executed, otherwise the EDR will prevent execution. User-mode hooking makes malware execution more difficult, so attackers (red teams) use various techniques such as API unhooking, direct system calls or indirect system calls to bypass EDRs.
 
 ## Abstract 
-This workshop is designed for new community members or members who want to understand and learn about **system calls** in general and the Red Teaming techniques of **direct system calls** and **indirect system calls** on **Windows OS**. All the content for this workshop, slides, exercises, playbooks etc. can be found in this repository. I hope you enjoy it and it can help you get a fundamental understanding of system calls in general and also about the red teaming techniques of direct syscalls and indirect syscalls. 
+This workshop is designed for new community members or members who want to understand and learn about **system calls** in general and the Red Teaming techniques of **direct system calls** and **indirect system calls** on **Windows OS**. All the content for this workshop, slides, exercises, playbooks etc. can be found in this repository. I hope you enjoy it and it can help you get a fundamental understanding of system calls in general and also about the techniques of direct syscalls and indirect syscalls. 
 
 **Important note!** This workshop **only covers syscalls** in the **context of x64**, x86 syscalls work a bit differently and are not covered here.
 
