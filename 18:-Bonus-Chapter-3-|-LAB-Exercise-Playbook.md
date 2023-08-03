@@ -12,11 +12,11 @@ Therefore smart people developed new techniques or POCs to solve also that probl
 - In context of direct syscalls [TartarusGate](https://github.com/trickster0/TartarusGate) by trickster0
 - In context of indirect syscalls [RecycledGate](https://github.com/thefLink/RecycledGate) by thefLink from @codewhitesec
 
-In short, compared to Hell's Gate, Halo's Gate makes it possible to dynamically retrieve SSNs from native functions in ntdll.dll, even if the native functions are hooked by the EDR. Therefore, Halo's Gate first checks if a SSN is hooked or not. If the SSN is hooked, it checks if the up or down neighboring SSNs are also hooked or not. Based on this and the fact that SSNs follow a linear incrementation/decrementation, it is possible to calculate the correct SSN for the needed native function, even if the function is hooked by an EDR. In detail, the code of Halos Gate is a bit more complex. If you want to learn more about Halos Gate, you can take a look at the [short description](https://blog.sektor7.net/#!res/2021/halosgate.md) of Halo's Gate. In addition, I suggest you take a look at the [RED TEAM Operator: Windows Evasion course](https://institute.sektor7.net/rto-win-evasion) from Sector 7, where the approach to Halo's Gate is discussed in detail. 
+In short, compared to Hell's Gate, Halo's Gate makes it possible to dynamically retrieve SSNs from native functions in ``ntdll.dll``, even if the native functions are hooked by the EDR. Therefore, Halo's Gate first checks if a SSN is hooked or not. If the SSN is hooked, it checks if the up or down neighboring SSNs are also hooked or not. Based on this and the fact that SSNs follow a linear incrementation/decrementation, it is possible to calculate the correct SSN for the needed native function, even if the function is hooked by an EDR. In detail, the code of Halos Gate is a bit more complex. If you want to learn more about Halos Gate, you can take a look at the [short description](https://blog.sektor7.net/#!res/2021/halosgate.md) of Halo's Gate. In addition, I suggest you take a look at the [RED TEAM Operator: Windows Evasion course](https://institute.sektor7.net/rto-win-evasion) from Sector 7, where the approach to Halo's Gate is discussed in detail. 
 
-The Halos Gate POC is currently not freely available, but there are other POCs that use the same concept to dynamically retrieve SSNs from ntdll.dll, even if the native functions are hooked to an EDR. In the context of direct syscalls we can use the **Tartarus Gate** POC by **trickster0**, which is largely the same as the Halos Gate POC, and in the context of indirect syscalls we can use the **Recyled Gate** POC by **theflink**. 
+The Halos Gate POC is currently not freely available, but there are other POCs that use the same concept to dynamically retrieve SSNs from ``ntdll.dll``, even if the native functions are hooked to an EDR. In the context of direct syscalls we can use the **Tartarus Gate** POC by **trickster0**, which is largely the same as the Halos Gate POC, and in the context of indirect syscalls we can use the **Recyled Gate** POC by **theflink**. 
 
-However, for this tutorial, we will create our own **indirect syscall loader** that is able to execute indirect syscalls even if the native functions are hooked. In other words, we want to improve our indirect syscall loader by **implementing the Halos Gate approach** in the context of dynamically retrieving `System Service Numbers` (SSNs).
+However, for this tutorial, we will create our own **indirect syscall loader** that is able to execute indirect syscalls even if the native functions are hooked. In other words, we want to improve our indirect syscall loader by **implementing the Halos Gate approach** in the context of dynamically retrieving System Service Numbers (SSNs).
 
 The **code template** for this tutorial which must be completed by the student can be found **[here](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/tree/main/06_Bonus_Chapter_3_POC/IDSC_PEB_EAT_HOOKED_SSN)**.
 
@@ -26,8 +26,8 @@ The **code template** for this tutorial which must be completed by the student c
 ### Build Indirect Syscall Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 1          | Download the indirect syscall loader poc from the code section of this chapter.                 |
-| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall loader by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for syscalls.h, which follows in this playbook. Also include syscalls.h in the main code as header syscalls.h.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for NtAllocateVirtualMemory. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Use the python script hash.py in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li><li>Fill in the correct byth length for the `UP` and `DOWN` definitions at the top of the code.</ul>                |
+| 1          | Download the indirect syscall loader poc for this chapter.                 |
+| 2          | Most of the code is already implemented in the poc. However, you have to complete the indirect syscall loader by performing the following tasks: <ul><li>Create a new header file ``syscalls.h`` and use the supplied code for ``syscalls.h``, which follows in this playbook. Also include ``syscalls.h`` in the main code as header ``syscalls.h``.</li><li>Import the ``syscalls.asm`` file as a resource and complete the assembly code by adding the missing assembler code for the remaining three native APIs following the scheme of the already implemented code for ``NtAllocateVirtualMemory``. </li><li>Enable Microsoft Macro Assembler (MASM) in the direct syscall poc in Visual Studio.</li><li>Use the python script ``hash.py`` in the code folder of this section and calculate the hash for `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx` and `NtWaitForSingleObject`. Then add the calculated hashes on the correct places in the main function of this code</li><li>Complete the missing bytes for pattern matching in the `GetsyscallNum` and `GetsyscallInstr` function. </li><li>Fill in the correct byth length for the `UP` and `DOWN` definitions at the top of the code.</ul>                |
 | 3          | Create a staged x64 meterpreter shellcode with msfvenom, copy it to the poc and compile the poc.                |
 | 4          | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 5          | Run your compiled .exe and check that a stable command and control channel opens.                 |
@@ -35,7 +35,7 @@ The **code template** for this tutorial which must be completed by the student c
 ### Analyse the Loader
 | Task Nr.   | Task Description |
 | :---:      | ---              |
-| 6          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between this loader which uses the Halos Gate approach and the loader from Bonus chapter 2?</li></ul>                   |
+| 6          | Use **x64dbg** to debug or analyse the loader. <ul><li>What differences can you see between this loader which uses the Halos Gate approach and the shellcode loader from Bonus chapter 2?</li></ul>                   |
 
 
 
@@ -44,10 +44,10 @@ To get a better understanding of the code template, let's go through it step by 
 
 
 ### Header File
-Again, we **no longer ask ntdll.dll** for the function definition of the native APIs we are using. Therefore, as we already know, we need to define or **directly implement** the structure for all four native functions in a header file. Again, the header file should be named **syscalls.h**. If you look at the code for `syscalls.h` from this Indirect Syscall POC and compare it with the Indirect Syscall POCs from the previous chapters, you will see that an additional structure is defined for `LDR_MODULE`, which is needed for the PEB walk.  
+Again, we no longer ask ``ntdll.dll`` for the function definition of the native APIs we are using. Therefore, as we already know, we need to define or **directly implement** the structure for all four native functions in a header file. Again, the header file should be named ``syscalls.h``. If you look at the code for `syscalls.h` from this Indirect Syscall POC and compare it with the Indirect Syscall POCs from the previous chapters, you will see that an additional structure is defined for `LDR_MODULE`, which is needed for the PEB walk.  
 
 #### `Task`
-The code for **syscalls.h** is already complete and can be found in this code section, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
+The code for ``syscalls.h`` is already complete and can be found in this code section, but the **file does not currently exist** in the syscall poc folder, your **task** is to add a new header file called ``syscalls.h`` and implement the required code. The code for the ``syscalls.h`` file can be found in the code section below. You will also need to include the `syscalls.h` header file in the main code. 
 
 <details>
 <summary>Code</summary>
@@ -152,7 +152,7 @@ extern "C" {         // This is to ensure that the names of the functions are no
 
 
 ### Assembly Instructions
-Also in case of this indirect syscall POC, we do not want to ask ntdll.dll for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. Because we are creating an indirect syscall POC we also want in this case, that the syscall instruction is executed from the memory of ntdll.dll and by this ntdll.dll for this thread is put onto the top of the callstack after execution. To do this, in this case the `syscall` instruction is replaced by `jmp qword ptr syscallInstr`.
+Also in case of this indirect syscall POC, we do not want to ask ``ntdll.dll`` for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. Because we are creating an indirect syscall POC we also want in this case, that the ``syscall`` instruction is executed from the memory of ``ntdll.dll`` and by this ``ntdll.dll`` for this thread is put onto the top of the callstack after execution. To do this, in this case the `syscall` instruction is replaced by `jmp qword ptr syscallInstr`.
 
 Also in this case, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** also in this indirect syscall poc. To do this, you will find a file called ``syscalls.asm`` in the indirect syscall loader poc directory, which contains some of the required assembler code. 
 
@@ -231,7 +231,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 </details>
 
 #### `Task`
-We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set Excluded from Build to no and Content to yes. 
+We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set "Excluded from Build" to no and "Content" to yes. 
      
 <details>
 <summary>Solution</summary> 
@@ -244,7 +244,7 @@ We also need to set the **item type** of the **syscalls.asm** file to Microsoft 
 
 
 ### NTAPI Name to Hash
-Later in the code we will see that to get the addresses of the native functions from the export directory of ntdll.dll we have to loop through the whole directory and get the names of the functions. To make this faster or more efficient, the following hash function is used in the code to convert the function names to hashes later in the `GetFunctionAddr` function.
+Later in the code we will see that to get the addresses of the native functions from the export directory of ``ntdll.dll`` we have to loop through the whole directory and get the names of the functions. To make this faster or more efficient, the following hash function is used in the code to convert the function names to hashes later in the `GetFunctionAddr` function.
 <details>
 <summary>Code</summary>
     
@@ -279,7 +279,7 @@ static DWORD calcHashModule(LDR_MODULE* mdll) {
 
 
 #### `Task` 
-Furthermore, to be able to find the correct function name based on the hash comparison, we need to calculate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. The students task is to use the following Python script and calculate the hash values for the for functions. After calculating them, note or keep all four hashes as we will need them later for the main function task.
+Furthermore, to be able to find the correct function name based on the hash comparison, we need to calculate the hash value for the strings or function names `NtAllocateVirtualMemory`, `NtProtectVirtualMemory`, `NtCreateThreadEx`, `NtWaitForSingleObject`. The students task is to use the following Python code and calculate the hash values for the for functions. After calculating them, note or keep all four hashes as we will need them later for the main function task.
 <details>
 <summary>Code</summary>
     
@@ -303,7 +303,7 @@ if __name__ == "__main__":
 ```
 </details>
 
-Based on this script, the idea is to create a file called hash.py and then calculate the hash value based on the following example.
+Based on this python code, the idea is to create a file called ``hash.py`` and then calculate the hash value based on the following example.
 <details>
 <summary>Example</summary>
     
@@ -317,7 +317,7 @@ Based on this script, the idea is to create a file called hash.py and then calcu
     </p>
 </details>
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the calculated hashes in the following solution section.
+If it was not possible for you to complete this code section, you can find the calculated hashes in the following solution section.
 <details>
 <summary>Solution</summary>
     
@@ -507,11 +507,11 @@ int main() {
 To finally retrieve the correct `SSN` for each native function from the memory of `ntdll.dll`, the calculated (absolute) memory address based on the previous steps is used to search for it in the memory of `ntdll.dll`. Then a simple pattern matching is done to check if we are reading the correct or corresponding `syscall stub` from the corresponding native function, and if so, to finally extract the `System Service Number` (SSN) and store it in the `SSN` variable. 
 
 #### `Task`
-The student's task in this code section is to use x64dbg to look at a (clean, unhooked) syscall stub from a native function, e.g. NtAllocateVirtualMemory, and identify and complete the missing bytes for the opcode comparison in the `GetsyscallNum` and `GetsyscallInstr` functions. Important note, to get the correct opcodes for comparison, you need to check the `1,2,3,6 and 7 byte` starting from `0x4c`, which is the start of each syscall stub of a native function. The `4 and 5` are not needed because these bytes represent the high and low byte for the `SSN` that should be extracted if the opcode comparisons were successful. 
+The student's task in this code section is to use x64dbg to look at a (clean, unhooked) syscall stub from a native function, e.g. ``NtAllocateVirtualMemory``, and identify and complete the missing bytes for the opcode comparison in the `GetsyscallNum` and `GetsyscallInstr` functions. Important note, to get the correct opcodes for comparison, you need to check the `1,2,3,6 and 7 byte` starting from `0x4c`, which is the start of each syscall stub of a native function. The `4 and 5` are not needed because these bytes represent the high and low byte for the `SSN` that should be extracted if the opcode comparisons were successful. 
 
 **Note** that compared to the code in Bonus Chapter 2, you must also complete the byte values for the `UP` and `DOWN` neighbours.
 
-If it was not possible for you to complete this code section, don`t worry it will work next time and additionally you can find the complete code in the following solution section.
+If it was not possible for you to complete this code section, you can find the code in the following solution section.
 <details>
 <summary>Solution</summary>
     
@@ -677,10 +677,10 @@ Now we want to analyse the loader with x64dbg. What results do you expect?
 
 
 ## Summary 
-- Based on the Halos Gate approach, the POC dynamically retrieves SSNs from ntdll.dll as in bonus chapter 2 via walking PEB and parsing EAT. But the pattern matching section in `GetsyscallNum` `GetsyscallInstr` has been extended in a way that this POC will work even if an EDR would hook the native functions we use in this code.
+- Based on the Halos Gate approach, the POC dynamically retrieves SSNs from ``ntdll.dll`` as in bonus chapter 2 via walking PEB and parsing EAT. But the pattern matching section in `GetsyscallNum` `GetsyscallInstr` has been extended in a way that this POC will work even if an EDR would hook the native functions we use in this code.
 
 ## Limitations
-I think Halos Gate's concept of using direct or indirect syscalls to execute shellcode is still the way to go at this point. 
+I think the Halos Gate's concept of using direct or indirect syscalls to execute shellcode is still the way to go at this point. 
 Although it solves the problem in case the EDR would hook all or some of the native functions we use in our POC, using only indirect syscalls to bypass user mode hooks of EDRs could or might lead to some limitations. I use the term "might" because it depends a lot on the shellcode you use in combination with your direct or indirect syscall loader. For example, if you were using the Halos Gate technique to run brute-rate shellcode (BRc4), everything would be perfect, because the brute-rate shellcode itself also uses several evasion techniques to get around EDRs. But if you were to use an indirect syscall loader based on Halos Gate's concept (to dynamically retrieve SSNs) to run meterpreter shellcode, you will still get caught with a high probability. Why is that? Because using indirect syscalls in the loader itself has no effect on the evasion capabilities of the meterpreter shellcode. In other words, the meterpreter shellcode itself does not have evasion capabilities like direct syscalls, indirect syscalls, etc. implemented, and in this case builds the restriction. 
 
-If you want to get rid of this problem as well, you need to implement code in your loader that is able to unhook functions that are hooked by the EDR. Compared to using direct or indirect syscalls to bypass the EDR, unhooking has a positive workaround effect on the loader and the shellcode. In other words, if you additionally unhook the hooked functions, it may be possible to use meterpreter shellcode. In detail, it is more complicated because you have to think about other defenses of EDRs like Etw, EtwTi, etc. But that is beyond the scope of this workshop.
+If you want to get rid of this problem as well, you need to implement code in your loader that is able to unhook functions that are hooked by the EDR. Compared to using direct or indirect syscalls to bypass the EDR, unhooking has a positive workaround effect on the loader and the shellcode. In other words, if you additionally unhook the hooked functions, it may be possible to use meterpreter shellcode. In detail, it is more complicated because you have to think about other defenses of EDRs like Etw, EtwTi, etc. But that is beyond the scope of this workshop and maybe a topic for my next workshop ;-).  
