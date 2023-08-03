@@ -18,11 +18,11 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 ### Analyse Direct Syscall Loader
 | Task Nr.  | Task Description |
 | :---:     | ---              |
-| 6         | Use the Visual Studio **dumpbin** tool to analyse the syscall loader. Are any Win32 APIs being imported from kernel32.dll? Is the result what you expected?                   |
+| 6         | Use the Visual Studio **dumpbin** tool to analyse the syscall loader. Are any Win32 APIs being imported from ``kernel32.dll``? Is the result what you expected?                   |
 | 7         | Use **x64dbg** to debug or analyse the loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li><li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li></ul>                 |
 
 ## Visual Studio
-You can download the poc from the code section of this chapter. The code works as follows, shellcode declaration is done as before.
+The code works as follows, shellcode declaration is done as before.
 <details>
     
 ```C
@@ -33,7 +33,7 @@ You can download the poc from the code section of this chapter. The code works a
 </details>
 
 
-The main code of the direct syscall loader looks like the following and is already implemented in the poc. Again, we use the same native APIs to allocate memory, write memory, create a new thread and wait for exit.
+The main code of the direct syscall loader looks like the following and is already implemented. Again, we use the same native APIs to allocate memory, write memory, create a new thread and wait for the new thread to be created.
 <details>
 <summary>Code</summary>
     
@@ -74,10 +74,10 @@ int main() {
 
     
 ### Header File
-Unlike the NTAPI-Loader, we **no longer ask ntdll.dll** for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called **syscalls.h**. 
+Unlike the NTAPI-Loader, we **no longer ask** ``ntdll.dll`` for the function definition of the native APIs we use. But we still want to use the native functions, so we need to define or **directly implement** the structure for all four native functions in a header file. In this case, the header file should be called ``syscalls.h``. 
 
 #### `Task`
-The **syscalls.h file does not currently exist** in the syscall poc folder, **your task** is to add a new header file named syscalls.h and implement the required code. The code for the syscalls.h file can be found in the code section below. You will also need to include the header ``syscalls.h`` in the main code. 
+The ``syscalls.h`` file does not currently exist in the syscall poc folder, **your task** is to add a new header file named ``syscalls.h`` and implement the required code. The code for the ``syscalls.h`` file can be found in the code section below. You will also need to include the header ``syscalls.h`` in the main code. 
      
 Additional information if you want to check the function definition manually should be available in the Microsoft documentation, e.g. for [NtAllocateVirtualMemory](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory). 
 
@@ -166,7 +166,7 @@ extern "C" {         // This is to ensure that the names of the functions are no
     
 
 ### Assembly Instructions
-Furthermore, we do not want to ask ntdll.dll for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. As mentioned above, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** in our direct syscall poc. To do this, you will find a file called ``syscalls.asm`` in the direct syscall loader poc directory, which contains some of the required assembler code. The code below shows the assembler code for the syscall stub of ``NtAllocateVirtualMemory`` which is already implemented in the syscalls.asm file. 
+Furthermore, we do not want to ask ``ntdll.dll`` for the syscall stub or the content or code of the syscall stub (assembly instructions ``mov r10, rcx``, ``mov eax, SSN`` etc.) of the native functions we use, instead we have to implement the necessary assembly code in the assembly itself. As mentioned above, instead of using a tool to create the necessary assembly instructions, for the best learning experience we will **manually implement** the **assembly code** in our direct syscall poc. To do this, you will find a file called ``syscalls.asm`` in the direct syscall loader poc directory, which contains some of the required assembler code. The code below shows the assembler code for the syscall stub of ``NtAllocateVirtualMemory`` which is already implemented in the ``syscalls.asm`` file. 
 
 <details>
 <summary>Code</summary>
@@ -235,7 +235,7 @@ END  ; End of the module
     
     
 ### Microsoft Macro Assembler (MASM)
-We have already implemented all the necessary assembler code in the syscalls.asm file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually. 
+We have already implemented all the necessary assembler code in the ``syscalls.asm`` file. But in order for the code to be interpreted correctly within the direct syscall poc, we need to do a few things. These steps are not done in the downloadable poc and must be done manually. 
 
 #### `Task`
 First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in the Visual Studio project by enabling the option in Build Dependencies/Build Customisations.
@@ -247,7 +247,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 </details>
 
 #### `Task`
-We also need to set the **item type** of the **syscalls.asm** file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set Excluded from Build to no and Content to yes. 
+We also need to set the **item type** of the ``syscalls.asm`` file to **Microsoft Macro Assembler** (MASM), otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set "**Excluded from Build**" to no and "**Content**" to yes. 
 <details>
 <summary>Solution</summary> 
     <p align="center">
