@@ -1,5 +1,5 @@
 ## LAB Exercise: Direct Syscall Loader
-Related to the Win32-API loader, in this exercise we will make the second modification, create the direct syscall loader and implement the required syscalls or syscall stubs from each of the four native functions directly into the assembly (loader). We will call this the direct syscall loader.
+Related to the Win32-API loader, in this exercise we will make the second modification, create the direct syscall loader and implement the required syscalls or syscall stubs from each of the four native functions directly into the assembly (loader).
 
 ![Prinicipal_direct_syscalls](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/39aae510-c5a7-4713-989b-edb5e07228e4)
      
