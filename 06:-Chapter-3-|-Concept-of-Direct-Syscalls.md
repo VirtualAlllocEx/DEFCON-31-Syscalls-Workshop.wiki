@@ -50,7 +50,7 @@ From the Red Team's perspective, the user-mode hooking technique results in EDR 
 - Indirect syscalls 
 - Direct syscalls 
 
-In this workshop we will focus on the **direct syscall** and **indirect syscall** technique, i.e. we will create a direct syscall and an indirect syscall shellcode loader step by step. The basics of direct syscalls and usermode hooks should now be clear, and the journey towards developing our own indirect syscall loader can begin. 
+In this workshop we will focus on the **direct syscall** and **indirect syscall** technique, i.e. we will create a direct syscall and an indirect syscall shellcode loader step by step. The basics of direct syscalls and user mode hooks should now be clear, and the journey towards developing our own indirect syscall loader can begin. 
 
 ## Summary: Direct Syscalls 
 - Direct syscalls were a logical consequence of the EPPs/EDRs starting to implement various forms of user mode API hooking.
