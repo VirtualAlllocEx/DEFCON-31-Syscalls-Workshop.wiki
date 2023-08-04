@@ -1,5 +1,5 @@
 ## What is an Indirect System Call?
-The indirect syscall technique is more or less an evolution of the direct syscall technique. By using indirect syscalls we are able to execute the syscall instruction and return instruction from the memory of ``ntdll.dll`` instead of the memory of the assembly iteself as with direct syscalls. Compared to direct syscalls, indirect syscalls can solve the following EDR evasion problems 
+The indirect syscall technique is an evolution of the direct syscall technique. By using indirect syscalls we can execute the syscall instruction and return instruction from the memory of ``ntdll.dll`` instead of the memory of the assembly itself as with direct syscalls. Compared to direct syscalls, indirect syscalls can solve the following EDR evasion problems 
 
 - Firstly, the execution of the ``syscall`` instruction takes place within the memory of the ``ntdll.dll`` and is therefore (more) legitimate for the EDR compared to direct syscalls.
 - On the other hand, the execution of the ``return`` statement takes place within the memory of the ``ntdll.dll`` and points from the memory of the ``ntdll.dll`` to the memory of the indirect syscall assembly, which is also (more) legitimate for the EDR compared to direct syscalls.
