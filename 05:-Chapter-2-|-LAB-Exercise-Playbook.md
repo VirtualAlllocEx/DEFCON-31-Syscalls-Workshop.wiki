@@ -86,4 +86,4 @@ In the following diagram we can clearly see the transition from user mode to ker
 - We can use a debugger such as WinDbg or x64 to debug the System Service Numbers (SSN) of Native APIs.
 - First we need to extract the memory address of a Native API in ntdll.dll. 
 - Second, we need to disassemble the memory address to get the contents of the syscall stub, which includes the SSN. 
-- We can use Procmon to visualize the privilege mode switch from user mode to kernel.
+- We can use Procmon to visualize the privilege mode switch from user mode to kernel mode.
