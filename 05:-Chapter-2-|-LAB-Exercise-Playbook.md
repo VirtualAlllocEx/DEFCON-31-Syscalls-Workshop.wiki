@@ -62,7 +62,7 @@ u 00007ff8`c318d350
 
 ## Procmon
 #### `Task`
-The second step is to use procmon to analyse the privileged mode switch in the context of the notepad.exe process from user mode to kernel mode. To do this, we open notepad.exe, write the file to disk by saving it, and then use procmon to look for the ``WriteFile`` operation in the context of notepad.exe. 
+The second step is to use Procmon to analyse the privileged mode switch in the context of the notepad.exe process from user mode to kernel mode. To do this, we open notepad.exe, write the file to disk by saving it, and then use Procmon to look for the ``WriteFile`` operation in the context of notepad.exe. 
 <details>
 We can use two filters in procmon to make our lives easier:
      
