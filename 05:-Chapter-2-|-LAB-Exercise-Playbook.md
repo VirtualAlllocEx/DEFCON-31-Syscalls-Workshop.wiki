@@ -82,9 +82,8 @@ In the following diagram we can clearly see the transition from user mode to ker
 </details>
 
     
-## Summary: Windows OS System Calls
-- System call is part of the syscall stub from a native function
-- Every system call has a specific syscall ID and is related to a specific NTAPI
-- Syscall and syscall stub are retrieved and executed from ``ntdll.dll`` 
-- Responsible to initialize transition from user mode to kernel mode
-- Enable temporary access to components or resources in kernel, like file system, drivers etc.  
+## Summary: Warm Up Exercise
+- We can use a debugger such as WinDbg or x64 to debug the System Service Numbers (SSN) of Native APIs.
+- First we need to extract the memory address of a Native API in ntdll.dll. 
+- Second, we need to disassemble the memory address to get the contents of the syscall stub, which includes the SSN. 
+- We can use promon to visualise the privilege mode switch from user mode to kernel.
