@@ -22,7 +22,7 @@ In this exercise we will get a feel for user mode, kernel mode, native functions
 In the first step we will use WinDbg and want to debug the syscall ID's for ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. So we have to use the ``x`` command to extract the memory address from the native API and then use the ``u`` command to unassemble or dissassemble the address to get the contents of the syscall stub from the native function. In this case, **Windows 10 Enterprise 22H2** was used.
 <details>
 
-To start with debbuging, open WinDbg and open the process notepad.exe. 
+To start with debugging, open WinDbg and open the process notepad.exe. 
 
 ![00](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f83b1466-12f2-4209-ab3f-c7fc8bcb1094)
 
