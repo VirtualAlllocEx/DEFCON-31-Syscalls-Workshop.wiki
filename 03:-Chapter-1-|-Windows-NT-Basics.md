@@ -88,11 +88,11 @@ In **[Chapter 5](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/
 
 ## Summary: Windows NT Basics
 - Windows NT was first introduced with Windows NT 3.1. 
-- Before Windows NT, there was no split between user mode and kernel mode, just one big shared memory.
+- Before Windows NT, there was no split between user mode and kernel mode, just one large, shared memory.
 - Before Windows NT, Windows was often unstable and security was not really an issue. 
 - Windows NT then brought the split into user mode and kernel mode. 
 - On Windows OS based on Windows NT in user mode, each user more process has its own separate memory space. 
-- On Windows OS based on Windows NT, the kernel has a large shared memory area. 
+- On Windows OS based on Windows NT, the kernel has a large, shared memory area. 
 - The basics of using Windows on Windows NT kernel build the win32 subsystem. 
 - Least common denominator (before entering the Windows kernel) in user mode builds ``ntdll.dll``. 
 - Windows APIs also called Win32 APIs are located in e.g. `kernel32.dll`, ``user32.dll`` etc. 
