@@ -76,7 +76,7 @@ We can use two filters in procmon to make our lives easier:
 <details>
 <summary>Solution</summary>  
 
-In the following diagram we can clearly see the transition from user mode to kernel mode in the context of saving the file to disk using notepad.exe. First the **Win32 API** ``WriteFile`` is called, then the **native function** ``NtWriteFile`` is called, which includes the syscall stub consisting of syscall ID, syscall etc, and finally the ``syscall`` command itself is executed. The kernel, in turn, needs to interact with the appropriate device driver to actually do the writing to the disc. This is where ``IofCallDriver`` is called, and is also shown in the figure.
+In the following diagram we can clearly see the transition from user mode to kernel mode in the context of saving the file to disk using notepad.exe. First the **Win32 API** ``WriteFile`` is called, then the **native function** ``NtWriteFile`` is called, which includes the syscall stub consisting of syscall ID, syscall etc, and finally the ``syscall`` command itself is executed. The kernel, in turn, needs to interact with the appropriate device driver to do the writing to the disc. This is where ``IofCallDriver`` is called and is also shown in the figure.
 
 ![06](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/720a3e0a-0850-4c59-9bf5-d7ab9cbe92e5)
 </details>
