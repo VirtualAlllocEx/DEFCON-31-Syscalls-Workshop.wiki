@@ -20,9 +20,6 @@ This workshop is designed for new community members or members who want to under
 | **Chapter 7**     | Indirect Syscalls | We will create a shellcode loader based on the indirect syscalls (low Level APIs) and we will also analyse it.                      |
 | **Chapter 8**     | Call Stack Analysis | We will analyse and compare the call stacks of all loaders.                      |
 | **Chapter 9**     | Summary | Workshop summary and closing|
-| **Bonus Chapter 1**    | Dynamically Retrieving SSN GetProcAddress | We want to improve our indirect syscall loader and retrieve SSNs dynamically via GetProcAdress                      |
-| **Bonus Chapter 2**    |Dynamically Retrieving SSN PEB      |We want to further improve our indirect syscall loader and retrieve SSNs dynamically via PEB/EAT parsing|
-| **Bonus Chapter 3**    |  Indirect Syscalls and EDR Hooks | We want to further improve our indirect syscall loader and implement the Halos Gate approach to dynamically retrieve SSNs via PEB/EAT parsing, even if the uses APIs in our loader are hooked to the EDR.                   |
 
 
 
