@@ -6,9 +6,6 @@ This workshop is designed for new community members or members who want to under
 
 **Important note!** This workshop **only covers syscalls** in the **context of x64**, x86 syscalls work a bit differently and are not covered here.
 
-![Timeline](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/cfbf505b-ffc9-4667-a152-a0ac33868550)
-
-
 | Chapter Nr.       |Chapter Name                | Chapter Description | 
 | :---:             | :---:                      |   :---:             |
 | **Chapter 1**     | Windows NT Basics          | We take a look at the basics of Windows NT architecture that are necessary for this workshop. |
