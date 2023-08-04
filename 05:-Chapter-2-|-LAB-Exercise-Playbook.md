@@ -19,7 +19,7 @@ In this exercise we will get a feel for user mode, kernel mode, native functions
 
 ## WinDbg
 #### `Task`
-In the first step we will use WinDbg and want to debug the syscall ID's for ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. So we have to use the ``x`` command to extract the memory address from the native API and then use the ``u`` command to unassemble or dissassemble the address to get the contents of the syscall stub from the native function. In this case, **Windows 10 Enterprise 22H2** was used.
+In the first step we will use WinDbg and want to debug the syscall ID's for ``NtAllocateVirtualMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``. So we have to use the ``x`` command to extract the memory address from the native API and then use the ``u`` command to unassemble or disassemble the address to get the contents of the syscall stub from the native function. In this case, **Windows 10 Enterprise 22H2** was used.
 <details>
 
 To start with debugging, open WinDbg and open the process notepad.exe. 
