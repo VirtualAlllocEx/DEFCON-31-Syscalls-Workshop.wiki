@@ -255,6 +255,18 @@ The following illustration shows, that the ``syscall`` instruction and the ``ret
 ![15](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/fbd31d8b-975b-421c-a597-5698e2c2a55e)    
 </details>     
 
+
+#### `Task`
+At the very least, we want to identify the meterpreter shellcode in the .text section of the shellcode loader. To do this, have a look at the dissassembled code of Win32API-Loader.exe.
+     
+<details>
+    <summary>Results</summary>
+     
+By using the "Follow in Disassembler" on the loader module, we can jump to the disassembled code from the shellcode loader. In my case, at the very top we can identify the meterpreter shellcode.
+     
+![15](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/fbd31d8b-975b-421c-a597-5698e2c2a55e)    
+</details> 
+
    
 ## Summary: Win32-API Loader
 - Syscall execution via normal transition from ``Win32-API Loader.exe`` -> ``kernel32.dll`` -> ``kernelbase.dll`` -> ``ntdll.dll`` -> ``syscall``
