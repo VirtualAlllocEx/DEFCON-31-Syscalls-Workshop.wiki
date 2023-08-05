@@ -83,7 +83,7 @@ Next, the Windows API ``CreateThread`` is used to execute the shellcode. This is
 <details>
     
 ```C
-// Create a new thread to execute the shellcode
+    // Create a new thread to execute the shellcode
     // Pass the address of the ExecuteShellcode function as the thread function, and 'exec' as its parameter
     // The returned handle of the created thread is stored in hThread
     HANDLE hThread = CreateThread(NULL, 0, ExecuteShellcode, exec, 0, NULL); 
