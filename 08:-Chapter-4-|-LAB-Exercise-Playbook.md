@@ -19,7 +19,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | Task Nr. | Task Description |
 | :---:    | ---              |
 | 6         | Use the Visual Studio **dumpbin** tool to analyse the Win32-API Loader. Are any Win32 APIs being imported from kernel32.dll? Is the result what you expected?                  |
-| 7         | Use **x64dbg** to debug or analyse the Win32-API Loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li><li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li></ul>                 |
+| 7         | Use **x64dbg** to debug or analyse the Win32-API Loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li><li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li><li>etc.</li></ul>                 |
 
 ## Visual Studio
 The technical functionality of the Win32-API Loader is relatively simple and therefore, in my opinion, perfectly suited to rewrite the Win32-API Loader step by step into a Low-Level-Loader using direct- or indirect system calls. In the Win32-API Loader we use the following Win32 APIs: 
