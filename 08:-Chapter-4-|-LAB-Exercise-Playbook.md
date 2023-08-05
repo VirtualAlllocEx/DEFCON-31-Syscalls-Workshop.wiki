@@ -262,7 +262,7 @@ At the very least, we want to identify the meterpreter shellcode in the .text se
 <details>
     <summary>Results</summary>
      
-By using the "Follow in Disassembler" on the loader module, we can jump to the disassembled code from the shellcode loader. In my case, at the very top we can identify the meterpreter shellcode.
+By using the "Follow in Disassembler" on the loader module, we can jump to the disassembled code from the shellcode loader. In my case, at the very top we can identify the meterpreter shellcode. As long as your shellcode size is less than or equal to ``255 bytes``, you will find the shellcode in the ``.text`` section of the shellcode loader. If the shellcode size is greater than ``255 bytes``, the shellcode will be stored in the ``.rdata`` section of the loader.
      
 ![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/0b5477bc-0b33-429b-90d2-718a84331128)
 </details> 
