@@ -357,6 +357,8 @@ Checking the imported symbols in our direct syscall loader, we should again see 
 Instead, we can identify the manually defined native functions in the .text section of the direct syscall loader.
 ![18](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2a22bae2-7701-4f2d-9596-317f176bc043)  
 
+</details>
+
    
 
 #### `Task`    
@@ -370,8 +372,8 @@ We use the "Follow in Disassembler" function to analyse the direct syscall loade
 ![19](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/183d370c-bac5-4734-9712-c7f447f42ded)
 ![20](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/76436572-988f-4cc7-a775-9757f0e73a64)
 
-
 </details>
+
 
 #### `Task`
 We also want to check in which module the syscall stub or the assembler instructions of the native functions are implemented, or more precisely, from which module or memory location the ``syscall`` and ``return`` statements are executed. This will be important later when we compare direct and indirect syscalls. 
