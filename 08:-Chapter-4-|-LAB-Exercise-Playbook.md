@@ -10,7 +10,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | Task Nr. | Task Description |
 | :---:    | ---              |
 | 1         | Download the Win32-API Loader poc for this chapter.                 |
-| 2         | The student's task is to complete the code. They must use the code provided for the four Windows APIs and place them in the correct order in the code. Then you have to create the meterpreter shellcode, paste it into the loader and compile the loader.                |
+| 2         | The code in the poc is partially complete. Following the instructions in this playbook, the student's task is to complete the code. They must use the code provided for the four Windows APIs and place them in the correct order in the code. Then you have to create the meterpreter shellcode, paste it into the loader and compile the loader.                |
 | 3         | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 4         | Run your compiled .exe and check that a stable command and control channel opens.                  |
 
