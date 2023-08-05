@@ -466,6 +466,10 @@ Checking the imported symbols in our indirect syscall loader, we should again se
 Also, looking at the imported symbols (symbols register), we see that instead of asking ``ntdll.dll`` for the code of the four required native functions ``NtAllocateVirutalMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``, these native functions are implemented directly in the ``.text`` region of the shellcode loader. 
      
 ![19](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/36ea4a95-dc53-4562-80f8-55d692829276)  
+
+
+
+
      
 We use the "Follow in Disassembler" function to analyse the indirect syscall loader to identify the lines of code where the calls to the native functions are made. 
      
