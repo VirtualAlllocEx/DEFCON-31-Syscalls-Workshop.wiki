@@ -102,7 +102,7 @@ And by using the Windows API ``WaitForSingleObject`` we need to make sure that t
 </details>    
 
 #### `Task`    
-Use the supplied code for the Windows APIs you need and place it in the POC in the correct order. Remember, we want to allocate memory, copy the shellcode, create a new thread and wait to exit the main thread until the creation of the new thread is complete.
+Use the supplied code for the Windows APIs you need and place it in the POC in the correct order.
 <details>
     
 ```C
