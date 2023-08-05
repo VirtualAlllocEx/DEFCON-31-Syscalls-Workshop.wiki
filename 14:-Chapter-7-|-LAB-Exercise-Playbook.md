@@ -51,7 +51,12 @@ First, we want to use the following code which uses the function ``GetModuleHand
     
 ```C
 // Get a handle to the ntdll.dll library
-    HANDLE hNtdll = GetModuleHandleA("ntdll.dll");     
+    HMODULE hNtdll = GetModuleHandleA("ntdll.dll");
+    if (hNtdll == NULL) {
+        // Handle the error, for example, print an error message and return.
+        printf("Error: the specified module could not be found.");
+        return 1; // Or any other non-zero value, since typically a zero return indicates success
+    }     
 ```
      
 </details>   
