@@ -82,6 +82,20 @@ The ``syscalls.h`` file does not currently exist in the syscall poc folder, **yo
 Additional information if you want to check the function definition manually should be available in the Microsoft documentation, e.g. for [NtAllocateVirtualMemory](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntallocatevirtualmemory). 
 
 <details>
+
+<summary>Details</summary>   
+    <p align="center">
+<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c2db48fc-e58b-4b28-8c7c-a9d937bb1acc"> 
+    </p>
+    <p align="center">   
+    <img width="800" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ed427600-a379-405c-93bf-44d4767bce67">
+    </p>
+
+![04](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/afcf7a88-eccd-4924-aa16-bf0674c9bca7)
+
+</details> 
+
+<details>
 <summary>Code</summary>
 
 ```C
@@ -150,19 +164,7 @@ extern "C" {         // This is to ensure that the names of the functions are no
     
 </details>
     
-<details>
-
-<summary>Solution</summary>   
-    <p align="center">
-<img width="500" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c2db48fc-e58b-4b28-8c7c-a9d937bb1acc"> 
-    </p>
-    <p align="center">   
-    <img width="800" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/ed427600-a379-405c-93bf-44d4767bce67">
-    </p>
-
-![04](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/afcf7a88-eccd-4924-aa16-bf0674c9bca7)
-
-</details>     
+    
     
 
 ### Assembly Instructions
