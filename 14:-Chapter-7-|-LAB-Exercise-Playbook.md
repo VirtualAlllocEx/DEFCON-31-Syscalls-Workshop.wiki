@@ -466,17 +466,19 @@ Checking the imported symbols in our indirect syscall loader, we should again se
 Also, looking at the imported symbols (symbols register), we see that instead of asking ``ntdll.dll`` for the code of the four required native functions ``NtAllocateVirutalMemory``, ``NtWriteVirtualMemory``, ``NtCreateThreadEx`` and ``NtWaitForSingleObject``, these native functions are implemented directly in the ``.text`` region of the shellcode loader. 
      
 ![19](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/36ea4a95-dc53-4562-80f8-55d692829276)  
-
-
-
-
      
 We use the "Follow in Disassembler" function to analyse the indirect syscall loader to identify the lines of code where the calls to the native functions are made. 
      
 ![20](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/6b8cfea2-63d0-4df1-8f31-898fa049b4ff)
 ![21](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/65708b83-bccd-4ac7-aeb8-c919a8c27c85)
+</details>
+
+
+We also want to identify the disassembled lines of code where ``GetModuleHandleA`` is used to open a handle to ``ntdll.dll`` and ``GetProcAdress`` is used to get the start address from the native function. We also want to identify the disassembled code where the address is calculated from the respective syscall by adding ``12 bytes`` as an offset to the start address.
+<details>
+    <summary>Results</summary>
      
-Furthermore, in the case of the indirect syscall loader, we can identify the lines of code used to open a handle to ``ntdll.dll`` using ``GetModuleHandleA``, then get the start address of the native functions using ``GetProcAdress``, and finally calculate the address of the ``syscall`` instruction by adding ``12 bytes`` as an offset to the start address of the respective native function.
+We can identify the lines of code used to open a handle to ``ntdll.dll`` using ``GetModuleHandleA``, then get the start address of the native functions using ``GetProcAdress``, and finally calculate the address of the ``syscall`` instruction by adding ``12 bytes`` as an offset to the start address of the respective native function.
      
 ![22](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2cac4810-3bcd-42ce-818b-fdf136799d8e)
      
