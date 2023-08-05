@@ -257,7 +257,7 @@ The following illustration shows, that the ``syscall`` instruction and the ``ret
 
 
 #### `Task`
-At the very least, we want to identify the meterpreter shellcode in the .text section of the shellcode loader. To do this, have a look at the dissassembled code of Win32API-Loader.exe.
+At the very least, we want to identify the meterpreter shellcode in the ``.text`` section of the shellcode loader. To do this, have a look at the dissassembled code of Win32API-Loader.exe.
      
 <details>
     <summary>Results</summary>
