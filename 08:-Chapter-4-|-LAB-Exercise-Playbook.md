@@ -103,8 +103,9 @@ And by using the Windows API ``WaitForSingleObject`` we need to make sure that t
 </details>    
 
 #### `Task`    
-Use the supplied code for the Windows APIs you need and place it in the POC in the correct order.
+Your task now is to complete the Win32 API loader poc by using the following code for the required Windows APIs. Remember that a correct order is required, allocate memory, copy shellcode into memory, execute in a new thread, and wait to exit the main thread until the new thread has been created.
 <details>
+    <summary>Code </summary>
     
 ```C
 // Create a new thread to execute the shellcode
