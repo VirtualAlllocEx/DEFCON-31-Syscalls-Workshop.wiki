@@ -21,7 +21,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | Task Nr.   | Task Description |
 | :---:      | ---              |
 | 6          | Use the Visual Studio **dumpbin** tool to analyse the syscall loader. Are any Win32 APIs being imported from ``kernel32.dll``? Is the result what you expected?                   |
-| 7          | Use **x64dbg** to debug or analyse the loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li> <li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li></ul>                |
+| 7          | Use **x64dbg** to debug or analyse the loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li> <li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li><li>etc.</li></ul>                |
 
 ## Visual Studio
 You can download the poc from the code section of this chapter. The code works as follows, shellcode declaration is done as before.
