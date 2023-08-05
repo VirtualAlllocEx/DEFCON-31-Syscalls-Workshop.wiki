@@ -264,7 +264,7 @@ At the very least, we want to identify the meterpreter shellcode in the .text se
      
 By using the "Follow in Disassembler" on the loader module, we can jump to the disassembled code from the shellcode loader. In my case, at the very top we can identify the meterpreter shellcode.
      
-![15](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/fbd31d8b-975b-421c-a597-5698e2c2a55e)    
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/0b5477bc-0b33-429b-90d2-718a84331128)
 </details> 
 
    
