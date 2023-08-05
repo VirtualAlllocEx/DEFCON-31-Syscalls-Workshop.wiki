@@ -242,7 +242,7 @@ We have already implemented all the necessary assembler code in the ``syscalls.a
 #### `Task`
 First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in the Visual Studio project by enabling the option in Build Dependencies/Build Customisations.
 <details>
-<summary>Solution</summary> 
+<summary>Details</summary> 
 <p align="center">
 <img width="1278" alt="05" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/10bd7772-e52c-4edf-8a1d-1b3a220ab4ff">
 <img width="590" alt="06" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a180954c-caa3-440c-aa8f-674b52739cb9">
@@ -251,7 +251,7 @@ First, we need to **enable support** for **Microsoft Macro Assembler (MASM)** in
 #### `Task`
 We also need to set the **item type** of the ``syscalls.asm`` file to Microsoft Macro Assembler, otherwise we will get an unresolved symbol error in the context of the native APIs used in the direct syscall loader. We also set "**Excluded from Build**" to no and "**Content**" to yes. 
 <details>
-<summary>Solution</summary> 
+<summary>Details</summary> 
     <p align="center">
 <img width="950" alt="07" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/890bf60a-0665-4382-8963-4d17dd10447d">
 <img width="1237" alt="08" src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/37d09a28-3240-4455-9add-60af6f455a04">
