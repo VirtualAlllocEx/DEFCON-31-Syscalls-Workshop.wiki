@@ -246,6 +246,16 @@ Checking the imported symbols in our NTAPI-Loader, we should see that the Win32 
      
 ![09](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/a05b41aa-ea19-4a2b-8306-3293d969c661)
      
+</details>         
+
+
+
+#### `Task`
+We also want to identify the sections of code where ``GetModuleHandleA`` is used to open a handle to ``ntdll.dll``. We also want to identify the sections where ``GetProcAddress`` is used to get the memory address of each native function. We also want to identify the function pointers used to store the memory address of each native function.
+     
+<details>
+    <summary>Results</summary>
+
 In the case of the NTAPI-Loader, we want to directly access the native functions in ``ntdll.dll``. This is because the functions in ``ntdll.dll`` are not directly available through the standard Windows API headers and libraries. They have to be dynamically loaded at runtime. If we analyse the disassembled code of the NTAPI-Loader (Follow in dissassembler), we can identify the code where for each of the four native functions ``GetModuleHandleA`` is used to open the handle to ``ntdll.dll``, pass the handle to ``GetProcAddress``, get the memory address of the native function e.g. ``NtAllocateVirtualMemory`` and store it into the respective function pointer.
      
 ![10](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/5c58727a-0c77-4911-b426-9e4edf1762ad)
