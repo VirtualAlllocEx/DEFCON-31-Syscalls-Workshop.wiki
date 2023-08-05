@@ -10,7 +10,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | Task Nr. | Task Description |
 | :---:    | ---              |
 | 1         | Download the NTAPI loader poc for this chapter.                 |
-| 2         | The code in the poc is partially complete. Following the instructions in this playbook, you need to finish the part where the four native functions are loaded from ntdll.dll by using ``GetProcAddress``                 |
+| 2         | The code in the poc is partially complete. Following the instructions in this playbook, you need to finish the part where the four native functions are loaded from ntdll.dll by using ``GetProcAddress``.                 |
 | 3         | Then create x64 meterpreter shellcode, copy it into the poc and compile it.                 |
 | 4         | Create and run a staged x64 meterpreter listener using msfconsole.                 |
 | 5         | Run your compiled .exe and check that a stable command and control channel opens.                  |
