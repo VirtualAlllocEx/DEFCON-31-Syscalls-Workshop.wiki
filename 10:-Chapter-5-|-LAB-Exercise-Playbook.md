@@ -1,5 +1,5 @@
 ## Exercise: NTAPI-Loader
-In this exercise we will make the first modification to the Win32-API loader, replacing the Windows APIs (kernel32.dll) with **native APIs** also called **native functions** (ntdll.dll). We will create a shellcode loader based on native APIs and call it **NTAPI-Loader**.
+In this exercise we will make the first modification to the Win32-API loader, replacing the Windows APIs (kernel32.dll) with **Native APIs** also called **native functions** (ntdll.dll). We will create a shellcode loader based on Native APIs and call it **NTAPI-Loader**.
      
 ![Prinicipal_ntapis](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/fb0295e2-e911-4fc5-9460-a99584d93473)
 
