@@ -8,11 +8,6 @@ In this workshop we took a closer look at syscalls, direct syscalls and indirect
 - We went again one level lower and made the transition from NTAPIs to direct sycalls and built a direct syscall loader based on hardcoded SSNs.
 - Finally, we made the transition from direct syscalls to indirect syscalls and built an indirect syscall loader based on hardcoded SSNs.
 
-### Bonus Chapters
-- We have extended our indirect syscall loader to dynamically retrieve SSNs using Windows APIs.
-- Extended our indirect syscall loader to dynamically retrieve SSNs via PEB/EAT
-- We have extended our indirect syscall loader to dynamically retrieve SSNs via PEB/EAT, even if the native functions are hooked by an EDR.
-
 
 ## Limitations
 In general, building a shellcode dropper that uses indirect syscalls could definitely help to bypass EDRs in the context of shellcode execution. However, if your shellcode dropper "only" uses indirect syscalls, there are some limitations. 
