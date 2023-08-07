@@ -68,7 +68,7 @@ The ``VirtualAlloc`` Win32 API is used to reserve, commit, or change the state o
 
 
 ### WriteProcessMemory
-The meterpreter shellcode is then copied to the allocated memory using the Windows API ``WriteProcessMemory``.
+The ``WriteProcessMemory`` function provided by the Windows API writes data to an area of memory in a specified process. The entire area to be written must be accessible (committed memory), and attempts to write to inaccessible memory will result in an error.The meterpreter shellcode is then copied to the allocated memory using the Windows API ``WriteProcessMemory``.
 <details>
 
 ```C
