@@ -68,7 +68,7 @@ The ``VirtualAlloc`` Win32 API is used to reserve, commit, or change the state o
 
 
 ### WriteProcessMemory
-The ``WriteProcessMemory`` function provided by the Windows API writes data to an area of memory in a specified process. The entire area to be written must be accessible (allocated memory, which in our case was previously done by using ``VirtualAlloc``), and attempts to write to inaccessible memory will result in an error. Using ``WriteProcessMemory`` copies the meterpreter shellcode into the allocated or committed memory. For more details about the API or arguments, parameters, etc., see the official [Microsoft] documentation (https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-writeprocessmemory).
+The ``WriteProcessMemory`` function provided by the Windows API writes data to an area of memory in a specified process. The entire area to be written must be accessible (allocated memory, which in our case was previously done by using ``VirtualAlloc``), and attempts to write to inaccessible memory will result in an error. Using ``WriteProcessMemory`` copies the meterpreter shellcode into the allocated or committed memory. For more details about the API or arguments, parameters, etc., see the official [Microsoft documentation](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-writeprocessmemory).
 <details>
 
 ```C
@@ -80,7 +80,7 @@ The ``WriteProcessMemory`` function provided by the Windows API writes data to a
     
 
 ### CreateThread
-The Win32 ``CreateThread`` API allows you to create a new thread of execution within your process. In our case, we are using this API to run our shellcode in a new thread rather than in the main thread.<p align="center">
+The Win32 ``CreateThread`` API allows you to create a new thread of execution within your process. In our case, we are using this API to run our shellcode in a new thread rather than in the main thread. For more details about the API or arguments, parameters, etc., see the official [Microsoft documentation](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread).<p align="center">
 <details>
     
 ```C
@@ -92,7 +92,7 @@ The Win32 ``CreateThread`` API allows you to create a new thread of execution wi
 </details>
 
 ### WaitForSingleObject    
-And by using the Windows API ``WaitForSingleObject``, we must ensure that the shellcode thread completes its execution before the main thread exits. With ``WaitForSingleObject``, the shellcode would still be executed correctly, but when the main thread exits and returns from main(), the process itself may exit, killing all threads that are still running. This includes the shellcode thread, which would be abruptly terminated even if it had not finished executing. This is why ``WaitForSingleObject`` is important and necessary.
+And by using the Windows API ``WaitForSingleObject``, we ensure that the shellcode thread completes its execution before the main thread exits. With ``WaitForSingleObject``, the shellcode would still be executed correctly, but when the main thread exits and returns from main(), the process itself may exit, killing all threads that are still running. This includes the shellcode thread, which would be abruptly terminated even if it had not finished executing. This is why ``WaitForSingleObject`` is important and necessary. For more details about the API or arguments, parameters, etc., see the official [Microsoft documentation](https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject)
 
 <details>  
     
