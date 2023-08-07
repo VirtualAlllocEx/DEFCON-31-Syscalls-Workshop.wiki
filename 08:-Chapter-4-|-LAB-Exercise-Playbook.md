@@ -28,6 +28,7 @@ The technical functionality of the Win32-API Loader is relatively simple and the
 - CreateThread
 - WaitForSingleObject
 
+### Thread Function
 The code works like this. First, we need to define the thread function ``ExecuteShellcode`` which is later needed in the code for executing our shellcode. The ``ExecuteShellcode`` function acts as a thread function. A thread function is a function that is executed when a new thread is started. In Windows, when a new thread is created using ``CreateThread``, it expects a pointer to a function. This function, which we can refer to as the "thread function", is the starting address of the code that will be executed in the new thread.
 <details>
     
@@ -47,7 +48,7 @@ DWORD WINAPI ExecuteShellcode(LPVOID lpParam) {
 ```
  </details> 
  
-
+### Shellcode 
 Within the main function, the variable ``code`` is defined, which is responsible for storing the meterpreter shellcode. The content of ``code`` is stored in the ``.text`` (code) section of the PE structure or, if the shellcode is larger than ``255 bytes``, the shellcode is stored in the ``.rdata`` section.
 <details>
     
@@ -57,7 +58,8 @@ Within the main function, the variable ``code`` is defined, which is responsible
 ```
 </details>
 
-    
+
+### VirtualAlloc    
 The next code block defines the function pointer ``void``, which points to the variable ``exec`` and stores the ``return`` address of the allocated memory using the Windows API ``VirtualAlloc``.
 <details>
     
@@ -69,6 +71,7 @@ The next code block defines the function pointer ``void``, which points to the v
  </details>   
 
 
+### WriteProcessMemory
 The meterpreter shellcode is then copied to the allocated memory using the Windows API ``WriteProcessMemory``.
 <details>
 
@@ -80,6 +83,7 @@ The meterpreter shellcode is then copied to the allocated memory using the Windo
 </details>
     
 
+### CreateThread
 Next, the Windows API ``CreateThread`` is used to execute the shellcode. This is done by creating a new thread.<p align="center">
 <details>
     
@@ -91,7 +95,7 @@ Next, the Windows API ``CreateThread`` is used to execute the shellcode. This is
 ```
 </details>
 
-    
+### WaitForSingleObject    
 And by using the Windows API ``WaitForSingleObject`` we need to make sure that the shellcode thread completes its execution before the main thread exits.
 <details>  
     
