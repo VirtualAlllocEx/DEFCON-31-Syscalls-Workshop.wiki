@@ -28,7 +28,7 @@ The technical functionality of the Win32-API Loader is relatively simple and the
 - CreateThread
 - WaitForSingleObject
 
-The code works like this. First, we need to define the thread function for shellcode execution later in the code.
+The code works like this. First, we need to define the thread function ``ExecuteShellcode`` which is later needed in the code for executing our shellcode. The ``ExecuteShellcode`` function acts as a thread function. A thread function is a function that is executed when a new thread is started. In Windows, when a new thread is created using ``CreateThread``, it expects a pointer to a function. This function, which we can refer to as the "thread function", is the starting address of the code that will be executed in the new thread.
 <details>
     
 ```C
