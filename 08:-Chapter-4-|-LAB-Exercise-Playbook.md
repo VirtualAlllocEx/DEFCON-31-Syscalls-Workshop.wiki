@@ -80,7 +80,7 @@ The meterpreter shellcode is then copied to the allocated memory using the Windo
     
 
 ### CreateThread
-Next, the Windows API ``CreateThread`` is used to execute the shellcode. This is done by creating a new thread.<p align="center">
+The Win32 ``CreateThread`` API allows you to create a new thread of execution within your process. In our case, we are using this API to run our shellcode in a new thread rather than in the main thread.<p align="center">
 <details>
     
 ```C
