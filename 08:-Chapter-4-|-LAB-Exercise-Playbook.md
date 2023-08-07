@@ -92,7 +92,8 @@ Next, the Windows API ``CreateThread`` is used to execute the shellcode. This is
 </details>
 
 ### WaitForSingleObject    
-And by using the Windows API ``WaitForSingleObject`` we need to make sure that the shellcode thread completes its execution before the main thread exits.
+And by using the Windows API ``WaitForSingleObject``, we must ensure that the shellcode thread completes its execution before the main thread exits. With ``WaitForSingleObject``, the shellcode would still be executed correctly, but when the main thread exits and returns from main(), the process itself may exit, killing all threads that are still running. This includes the shellcode thread, which would be abruptly terminated even if it had not finished executing. This is why ``WaitForSingleObject`` is important and necessary.
+
 <details>  
     
 ```C
