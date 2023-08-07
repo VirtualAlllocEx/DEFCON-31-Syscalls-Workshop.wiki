@@ -56,7 +56,7 @@ Within the main function, the variable ``code`` is defined, which is responsible
 
 
 ### VirtualAlloc    
-The ``VirtualAlloc`` Win32 API is used to reserve, commit, or change the state of a region of pages in the virtual address space of the calling process.This code block defines the function pointer ``void``, which points to the variable ``exec`` and stores the ``return`` address of the allocated memory using the Windows API ``VirtualAlloc``.
+The ``VirtualAlloc`` Win32 API is used to reserve, commit, or change the state of a region of pages in the virtual address space of the calling process.This code block defines the function pointer ``void``, which points to the variable ``exec`` and stores the ``return`` address of the allocated memory using the Windows API ``VirtualAlloc``. For more details about the API or arguments, parameters, etc., see the official [Microsoft documentation](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc).
 <details>
     
 ```C
