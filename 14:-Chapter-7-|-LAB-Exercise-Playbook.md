@@ -511,4 +511,5 @@ For example, in the context of the native function ``NtAllocateVirtualMemory``, 
 
 ## Limitations
 - System Service Numbers (SSNs) are hard-coded into the POC.
-- If one or more of the Native APIs used are hooked by the EDR, depending on the EDR, the execution of the shellcode is likely to fail. 
+- If one or more of the Native APIs used are hooked by the EDR, depending on the EDR, the execution of the shellcode is likely to fail.
+- If an EDR does not just check the memory area from which the syscall was executed and/or the return address, but instead checks the entire call stack, then indirect syscalls are likely to fail.  
