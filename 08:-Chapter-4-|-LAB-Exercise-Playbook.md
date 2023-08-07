@@ -22,14 +22,10 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 | 7         | Use **x64dbg** to debug or analyse the Win32-API Loader. <ul><li>Check which Win32 APIs and native APIs are being imported. If they are being imported, from which module or memory location are they being imported? Is the result what you expected?</li><li>Check from which module or memory location the syscalls for the four APIs used are being executed. Is the result what you expected?</li><li>etc.</li></ul>                 |
 
 ## Visual Studio
-The technical functionality of the Win32-API Loader is relatively simple and therefore, in my opinion, perfectly suited to rewrite the Win32-API Loader step by step into a Low-Level-Loader using direct- or indirect system calls. In the Win32-API Loader we use the following Win32 APIs: 
-- VirtualAlloc
-- WriteProcessMemory
-- CreateThread
-- WaitForSingleObject
+The technical functionality of the Win32 API loader is relatively simple and therefore, in my opinion, perfect for rewriting the Win32 API loader step by step into a low level loader using direct or indirect system calls. The code for the Win32 API loader works like this.
 
 ### Thread Function
-The code works like this. First, we need to define the thread function ``ExecuteShellcode`` which is later needed in the code for executing our shellcode. The ``ExecuteShellcode`` function acts as a thread function. A thread function is a function that is executed when a new thread is started. In Windows, when a new thread is created using ``CreateThread``, it expects a pointer to a function. This function, which we can refer to as the "thread function", is the starting address of the code that will be executed in the new thread.
+First, we need to define the thread function ``ExecuteShellcode`` which is later needed in the code for executing our shellcode. The ``ExecuteShellcode`` function acts as a thread function. A thread function is a function that is executed when a new thread is started. In Windows, when a new thread is created using ``CreateThread``, it expects a pointer to a function. This function, which we can refer to as the "thread function", is the starting address of the code that will be executed in the new thread.
 <details>
     
 ```C
