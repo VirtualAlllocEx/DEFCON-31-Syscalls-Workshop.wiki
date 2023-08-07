@@ -398,4 +398,4 @@ We also want to check in which module the syscall stub or the assembler instruct
 
 ## Limitations
 - System Service Numbers (SSNs) are hard-coded into the POC.
-- Direct syscalls can be detected when an EDR uses ETW to check the return address of a function.
+- Direct syscalls can be detected if an EDR uses Event Tracing for Windows (ETW) or Event Tracing for Windows Threat Intelligence (EtwTi) to check from which memory area the syscall instruction or function return address was executed, or more specifically if the execution was outside of ntdll.dll memory.
