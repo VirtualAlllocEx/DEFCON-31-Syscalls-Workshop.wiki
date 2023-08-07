@@ -25,7 +25,7 @@ The **code template** for this tutorial can be found [**here**](https://github.c
 The technical functionality of the Win32 API loader is relatively simple and therefore, in my opinion, perfect for rewriting the Win32 API loader step by step into a low level loader using direct or indirect system calls. The code for the Win32 API loader works like this.
 
 ### Thread Function
-First, we need to define the thread function ``ExecuteShellcode`` which is later needed in the code for executing our shellcode. A thread function is a function that is executed when a new thread is started. In Windows, when a new thread is created using ``CreateThread``, it expects a pointer to a function. This function, which we can refer to as the "thread function", is the starting address of the code that will be executed in the new thread.
+First, we need to define the thread function ``ExecuteShellcode`` which is later needed in the code for executing our shellcode. A thread function is a function that is executed when a new thread is started. In Windows, when a new thread is created using ``CreateThread``, it expects a pointer to a function. This function, which we can refer to as the "thread function", is the starting address of the code (our shellcode) that will be executed in the new thread.
 <details>
     
 ```C
