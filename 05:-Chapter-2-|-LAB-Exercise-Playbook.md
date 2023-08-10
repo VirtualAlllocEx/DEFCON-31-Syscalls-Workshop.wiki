@@ -24,7 +24,7 @@ In the first step we will use WinDbg and want to debug the syscall ID's for ``Nt
 
 To begin debugging, run notepad.exe, open WindDbg, and attach to the notepad.exe process.
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d1df465d-66c8-4dd3-af40-7e447a29b77c)
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/039c6c6d-939c-4f7e-9b1b-d131fd6e7a6f)
 
 Then we can start debugging the SSN for the first API, e.g. ``NtAllocateVirtualMemory``. First we need to extract the necessary information for the API from ``ntdll.dll``. Why ``ntdll.dll``? Remember that many or most native APIs are located in ``ntdll.dll``. 
 
@@ -39,7 +39,7 @@ x ntdll!NtAllocateVirtualMemory
 
 ```
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8f564ba8-30d9-444f-acbd-a84c9270ff5c)
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/e0d942f9-407d-49e7-95b9-2426064ccbca)
 
 Then, in the second step, we use the memory address from the respective native API, e.g. ``NtAllocateMemory``, to unassemble or disassemble the memory and thereby show the assembly instructions for the syscall stub, which also includes the System Service Number (SSN). 
 
@@ -55,7 +55,7 @@ u 00007ff8`c318d350
 
 ```
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2c0cf075-af42-408e-a66a-feebac52ad55)
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/463be0b7-b6fd-46d7-9d99-d4d119fa0842)
 
 
 
@@ -89,11 +89,12 @@ We can use two filters in procmon to make our lives easier:
 - Operation is WriteFile
 
 <p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/34854b0d-d5fa-4187-874a-cf1b721b6cd3" width="750">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/59232d19-3ab7-4476-a87c-2d90c355fe38" width="750">
 </p>
 
+
 <p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8c580a76-29d5-4bed-83e9-a43e37828961="600">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8e92cad2-c2cd-4045-850c-bb35228e8fd9="600">
 </p>
 
  
