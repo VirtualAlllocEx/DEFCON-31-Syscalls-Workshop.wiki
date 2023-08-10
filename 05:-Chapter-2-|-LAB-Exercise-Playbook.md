@@ -55,11 +55,8 @@ u 00007ff8`c318d350
 
 ```
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/133b82c6-20b1-433b-a1c6-3411310e8c13)
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/2c0cf075-af42-408e-a66a-feebac52ad55)
 
-
-
-![001](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c1956c80-133f-4c42-8e5a-d960fc1b5827)
 
 
 </details>
