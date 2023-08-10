@@ -26,19 +26,38 @@ To begin debugging, run notepad.exe, open WindDbg, and attach to the notepad.exe
 
 ![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d1df465d-66c8-4dd3-af40-7e447a29b77c)
 
-
-![00](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/f83b1466-12f2-4209-ab3f-c7fc8bcb1094)
-
-Then you can start with extracting information from ntdll.dll by using the following commands.  
+Then we can start debugging the SSN for the first API, e.g. ``NtAllocateVirtualMemory``. First we need to extract the necessary information for the API from ``ntdll.dll``. Why ``ntdll.dll``? Remember that many or most native APIs are located in ``ntdll.dll``. 
 
 ```
 x ntdll!NtAPI
-u memory address 
+
 ```
+
 ```
+
 x ntdll!NtAllocateVirtualMemory
-u 00007ff8`c318d350
+
 ```
+
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8f564ba8-30d9-444f-acbd-a84c9270ff5c)
+
+Then, in the second step, we use the memory address from the respective native API, e.g. ``NtAllocateMemory``, to unassemble or disassemble the memory and thereby show the assembly instructions for the syscall stub, which also includes the System Service Number (SSN). 
+
+
+```
+u memory address 
+
+```
+
+```
+
+u 00007ff8`c318d350
+
+```
+
+![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/133b82c6-20b1-433b-a1c6-3411310e8c13)
+
+
 
 ![001](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/c1956c80-133f-4c42-8e5a-d960fc1b5827)
 
