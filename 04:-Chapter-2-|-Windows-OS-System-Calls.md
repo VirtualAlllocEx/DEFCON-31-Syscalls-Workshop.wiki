@@ -9,7 +9,7 @@ What are some key facts about the syscall stub from native functions?
 - Important, the syscall instruction is a separate instruction and not the syscall ID itself.
 - The syscall ID or more precisely the opcode ``mov`` in the codeline ``mov eax SSN`` can be hooked by an EDR, but the syscall instruction ``syscall`` itself can't be hooked by an EDR (important later for indirect syscalls).
 
-In the following screenshot we can see that the ``syscall ID 18`` is related to the native API (NTAPI) ``NtAllocateVirtualMemory``, but as already mentioned, the System Service Number (SSN) can change. Additional information, these alterations occur not solely because Microsoft intermittently adds or removes system services, but also due to the frequent randomization and reshuffling of the table, a strategy aimed at thwarting attacks that rely on hardcoded system call numbers (Windows Internals 7th, Part 2). 
+In the following screenshot we can see that the ``syscall ID 18`` is related to the native API (NTAPI) ``NtAllocateVirtualMemory``, but as already mentioned, the System Service Number (SSN) can change. Additional information, these alterations occur not solely because Microsoft intermittently adds or removes system services, but also due to the frequent randomization and reshuffling of the table, a strategy aimed at thwarting attacks that rely on hardcoded system call numbers (Windows Internals 7th, Part 2, S. 96). 
 
 ![syscallstub](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/150951a9-1ab7-40bd-ba00-9cc5d9b36b2b)
 
