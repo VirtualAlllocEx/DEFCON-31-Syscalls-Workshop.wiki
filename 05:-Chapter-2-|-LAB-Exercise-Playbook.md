@@ -89,7 +89,11 @@ We can use two filters in procmon to make our lives easier:
 - Operation is WriteFile
 
 <p align="center">
-  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/34854b0d-d5fa-4187-874a-cf1b721b6cd3" width="800">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/34854b0d-d5fa-4187-874a-cf1b721b6cd3" width="600">
+</p>
+
+<p align="center">
+  <img src="https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/8c580a76-29d5-4bed-83e9-a43e37828961="600">
 </p>
 
  
