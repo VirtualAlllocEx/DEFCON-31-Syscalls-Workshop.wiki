@@ -88,10 +88,10 @@ We can use two filters in procmon to make our lives easier:
 - Process Name is notepad.exe
 - Operation is WriteFile
 
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/34854b0d-d5fa-4187-874a-cf1b721b6cd3)
-
-![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/d3358e8f-87f9-471f-8a24-535337896587)
-
+<p align="center">
+  <img src="![image](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/34854b0d-d5fa-4187-874a-cf1b721b6cd3)
+" width="800">
+</p>
 
  
 ![05](https://github.com/VirtualAlllocEx/DEFCON-31-Syscalls-Workshop/assets/50073731/4fe25366-b4a4-4619-b0b7-48c4c2eb94a5)
