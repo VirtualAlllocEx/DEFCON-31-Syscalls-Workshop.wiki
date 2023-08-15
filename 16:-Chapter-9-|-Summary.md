@@ -10,7 +10,7 @@ In this workshop we took a closer look at syscalls, direct syscalls and indirect
 
 
 ## Limitations
-In general, building a shellcode dropper that uses indirect syscalls could definitely help to bypass EDRs in the context of shellcode execution. However, if your shellcode dropper "only" uses indirect syscalls, there are some limitations. 
+In general, building a shellcode loader that uses indirect syscalls could definitely help to bypass EDRs in the context of shellcode execution. However, if your shellcode loader "only" uses indirect syscalls, there are some limitations. 
 - Using indirect syscalls puts `ntdll.dll` on top of the stack, and the stack looks much more legitimate compared to a direct syscall dropper. However, this does not help in the case of an EDR that analyzes the entire call stack. So spoofing the whole call stack would be necessary. 
 
 - Indirect syscalls have no impact at all on solving problems with unlegitimate `RWX` regions or `unbacked` memory regions. I think the module stomping technique can help solve this problem. 
