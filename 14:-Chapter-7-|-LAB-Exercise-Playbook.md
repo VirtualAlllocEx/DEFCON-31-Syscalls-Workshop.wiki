@@ -271,7 +271,7 @@ EXTERN sysAddrNtAllocateVirtualMemory:QWORD         ; The actual address of the 
 ; Procedure for the NtAllocateVirtualMemory syscall
 NtAllocateVirtualMemory PROC
     mov r10, rcx                                    ; Move the contents of rcx to r10. This is necessary because the syscall instruction in 64-bit Windows expects the parameters to be in the r10 and rdx registers.
-    mov eax, 18h                                    ; Move the syscall number into the eax register.
+    mov eax, 18                                     ; Move the syscall number into the eax register.
     jmp QWORD PTR [sysAddrNtAllocateVirtualMemory]  ; Jump to the actual syscall.
 NtAllocateVirtualMemory ENDP                     	; End of the procedure.     
      
@@ -302,7 +302,7 @@ EXTERN sysAddrNtWaitForSingleObject:QWORD           ; The actual address of the 
 ; Procedure for the NtAllocateVirtualMemory syscall
 NtAllocateVirtualMemory PROC
     mov r10, rcx                                    ; Move the contents of rcx to r10. This is necessary because the syscall instruction in 64-bit Windows expects the parameters to be in the r10 and rdx registers.
-    mov eax, 18h                                    ; Move the syscall number into the eax register.
+    mov eax, 18                                     ; Move the syscall number into the eax register.
     jmp QWORD PTR [sysAddrNtAllocateVirtualMemory]  ; Jump to the actual syscall.
 NtAllocateVirtualMemory ENDP                     	; End of the procedure.
 
@@ -310,7 +310,7 @@ NtAllocateVirtualMemory ENDP                     	; End of the procedure.
 ; Similar procedures for NtWriteVirtualMemory syscalls
 NtWriteVirtualMemory PROC
     mov r10, rcx
-    mov eax, 3AH
+    mov eax, 3A
     jmp QWORD PTR [sysAddrNtWriteVirtualMemory]
 NtWriteVirtualMemory ENDP
 
@@ -318,7 +318,7 @@ NtWriteVirtualMemory ENDP
 ; Similar procedures for NtCreateThreadEx syscalls
 NtCreateThreadEx PROC
     mov r10, rcx
-    mov eax, 0C2h
+    mov eax, 0C2
     jmp QWORD PTR [sysAddrNtCreateThreadEx]
 NtCreateThreadEx ENDP
 
