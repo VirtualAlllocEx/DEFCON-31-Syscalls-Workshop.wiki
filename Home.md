@@ -3,7 +3,7 @@
 </p>
 
 # (In)direct Syscalls: A journey from high to low  
-## DEFCON 31 | Red Team Village | RedOps
+## RedOps | Red Team Village | DEF CON 31
 
 Welcome to the DEFCON-31-Syscalls-Workshop wiki! 
 
